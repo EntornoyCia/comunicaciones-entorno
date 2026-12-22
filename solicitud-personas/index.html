@@ -119,7 +119,7 @@ main{max-width:860px;margin:0 auto;padding:24px 20px 70px}
 <section class="card" id="gracias" hidden aria-live="polite">
   <h2 id="gTitulo">¡Listo! Recibimos tu solicitud</h2>
   <div class="cod" id="gCodigo"></div>
-  <p class="ayuda" style="margin:-8px 0 14px">Te confirmaremos el número completo cuando te respondamos.</p>
+  <p class="ayuda" id="gNota" style="margin:-8px 0 14px">Te confirmaremos el número completo cuando te respondamos.</p>
   <p id="gTexto"></p>
   <div class="resumen" id="gResumen"></div>
   <div class="acc">
@@ -211,6 +211,17 @@ const hoyISO = () => { const d = new Date(); return d.getFullYear() + '-' + Stri
 const codigo = () => 'SE-' + hoyISO().slice(2).replace(/-/g, '');
 // Identificador interno para que el panel no guarde dos veces la misma solicitud
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+// Contador común del consecutivo (herramientas/contador.gs). Vacío = la solicitud sale solo con la fecha.
+const CONTADOR = '';
+async function pedirCodigo(id, respaldo) {
+  if (!CONTADOR) return respaldo();
+  try {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 8000);
+    const r = await fetch(CONTADOR + '?uid=' + encodeURIComponent(id), { signal: c.signal }).finally(() => clearTimeout(t));
+    const j = await r.json();
+    return /^SE-\d{6}-\d{4,}$/.test(j.codigo) ? j.codigo : respaldo();
+  } catch (e) { return respaldo(); }
+}
 const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
 const val = (id) => $(id).value.trim();
 
@@ -247,13 +258,13 @@ $('form').addEventListener('submit', async (e) => {
   if (archivo && archivo.size > 5 * 1024 * 1024) { err.textContent = 'El archivo pesa más de 5 MB: envíalo mejor por WhatsApp.'; return; }
   if (archivo) campos.archivo = 'Adjunto: ' + archivo.name;
 
-  const cod = codigo();
-  const reg = { v: 2, uid: uid(), code: cod, tipo: st.op[0], quien: QMAP[st.quien], campos, nombre: val('nombre'), canalPref: canal, wa4: val('wa4'), correo, ciudadOrigen: val('ciudadOrigen'), ciudadServicio: val('ciudadServicio'), asesor: val('asesor'), medio: $('medio').value, notas: val('notas'), copia: $('copia').checked, fecha: hoyISO() };
+  const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
+  const id = uid(), cod = await pedirCodigo(id, codigo);
+  const reg = { v: 2, uid: id, code: cod, tipo: st.op[0], quien: QMAP[st.quien], campos, nombre: val('nombre'), canalPref: canal, wa4: val('wa4'), correo, ciudadOrigen: val('ciudadOrigen'), ciudadServicio: val('ciudadServicio'), asesor: val('asesor'), medio: $('medio').value, notas: val('notas'), copia: $('copia').checked, fecha: hoyISO() };
   const etq = {}; st.op[3].forEach((c) => (etq[c[0]] = c[1]));
   const lineas = Object.entries(campos).map(([k, v]) => '- ' + (etq[k] || k) + ': ' + v);
   const resumen = ['Solicitud ' + cod, '', '- Servicio: ' + st.op[1], ...lineas, '- Ciudad del servicio: ' + reg.ciudadServicio, reg.ciudadOrigen ? '- Escribe desde: ' + reg.ciudadOrigen : '', '- Nombre: ' + reg.nombre, '- Prefieres que te contactemos por: ' + canal, reg.wa4 ? '- WhatsApp terminado en: ' + reg.wa4 : '', correo ? '- Correo: ' + correo : '', reg.asesor ? '- Te asesora: ' + reg.asesor : '', reg.medio ? '- Nos conociste por: ' + reg.medio : '', reg.notas ? '- Notas: ' + reg.notas : ''].filter((x) => x !== '').join('\n');
 
-  const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
   let ok = false;
   try {
     const fd = new FormData();
@@ -272,6 +283,7 @@ $('form').addEventListener('submit', async (e) => {
 
   const wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, acabo de enviar la solicitud ' + cod + '.\n\n' + resumen + (archivo ? '\n\nTe envío aquí la foto del documento.' : ''));
   $('gWa').href = wa;
+  $('gNota').textContent = /-\d{6}-\d{4,}$/.test(cod) ? 'Guárdalo: con este código encontramos tu solicitud.' : 'Te confirmaremos el número completo cuando te respondamos.';
   $('gCodigo').textContent = 'Código de tu solicitud: ' + cod;
   $('gResumen').textContent = resumen;
   if (ok) {

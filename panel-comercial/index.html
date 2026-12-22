@@ -359,6 +359,20 @@ function siguienteCodigo(fecha) {
   ultimo[k] = Math.max(ultimo[k] || 0, 0, ...usados) + 1;
   return 'SE-' + f.slice(2).replace(/-/g, '') + '-' + q + String(ultimo[k]).padStart(3, '0');
 }
+// Contador común del consecutivo (herramientas/contador.gs). Vacío = la solicitud sale solo con la fecha.
+const CONTADOR = '';
+async function pedirCodigo(id, respaldo) {
+  if (!CONTADOR) return respaldo();
+  try {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 8000);
+    const r = await fetch(CONTADOR + '?uid=' + encodeURIComponent(id), { signal: c.signal }).finally(() => clearTimeout(t));
+    const j = await r.json();
+    return /^SE-\d{6}-\d{4,}$/.test(j.codigo) ? j.codigo : respaldo();
+  } catch (e) { return respaldo(); }
+}
+const idNuevo = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+// Respeta el número que ya trae la solicitud; si no trae o está repetido, asigna el siguiente
+const codigoDe = (r) => (/^SE-\d{6}-\d{4,}$/.test(r.code || '') && !filas.some((d) => d.code === r.code) ? r.code : siguienteCodigo(r.fecha));
 // Solicitudes guardadas antes de estos cambios
 const normaliza = (d) => {
   const r = { ...d, campos: { ...(d.campos || {}) } };
@@ -476,9 +490,9 @@ $('guardar').addEventListener('click', async () => {
   const quiereCopia = $('fCopia').checked;
   if (quiereCopia && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(comunes.correo)) { $('f-correo').focus(); toast('Escriba el correo del solicitante'); return; }
   const t = TIPOS[st.tipo];
-  const d = { code: siguienteCodigo(hoy()), origen: 'panel', tipo: st.tipo, ruta: t.r, quien: st.quien, ...comunes, campos, copia: quiereCopia, estado: 'Nueva', seguimiento: SEG[st.tipo] ? masDias(SEG[st.tipo]) : (t.r === 'asesorada' ? masDias(2) : ''), fecha: hoy(), creado: Date.now(), actualizado: Date.now() };
-  d.completo = completo(st.tipo, campos, d);
   $('guardar').disabled = true;
+  const d = { code: await pedirCodigo(idNuevo(), () => siguienteCodigo(hoy())), origen: 'panel', tipo: st.tipo, ruta: t.r, quien: st.quien, ...comunes, campos, copia: quiereCopia, estado: 'Nueva', seguimiento: SEG[st.tipo] ? masDias(SEG[st.tipo]) : (t.r === 'asesorada' ? masDias(2) : ''), fecha: hoy(), creado: Date.now(), actualizado: Date.now() };
+  d.completo = completo(st.tipo, campos, d);
   const ok = await guardarDoc(d);
   $('guardar').disabled = false;
   if (ok) { toast('Guardada como ' + d.code); limpiar(); if (quiereCopia) mostrarCopia(resumenCliente(d), d.correo); }
@@ -505,7 +519,7 @@ $('impGuardar').addEventListener('click', async () => {
   $('impGuardar').disabled = true; let n = 0;
   for (const r of pendientes) {
     const t = TIPOS[r.tipo];
-    const d = { code: siguienteCodigo(r.fecha), uid: claveDe(r), origen: 'formulario', tipo: r.tipo, ruta: t.r, quien: r.quien, canal: 'Formulario web', nombre: r.nombre || '', canalPref: r.canalPref || '', wa4: r.wa4 || '', correo: r.correo || '', ciudadOrigen: r.ciudadOrigen || '', ciudadServicio: r.ciudadServicio || '', asesor: r.asesor || '', medio: r.medio || '', notas: r.notas || '', campos: r.campos || {}, copia: !!r.copia, estado: 'Nueva', seguimiento: SEG[r.tipo] ? masDias(SEG[r.tipo]) : (t.r === 'asesorada' ? masDias(2) : ''), fecha: r.fecha || hoy(), creado: Date.now(), actualizado: Date.now() };
+    const d = { code: codigoDe(r), uid: claveDe(r), origen: 'formulario', tipo: r.tipo, ruta: t.r, quien: r.quien, canal: 'Formulario web', nombre: r.nombre || '', canalPref: r.canalPref || '', wa4: r.wa4 || '', correo: r.correo || '', ciudadOrigen: r.ciudadOrigen || '', ciudadServicio: r.ciudadServicio || '', asesor: r.asesor || '', medio: r.medio || '', notas: r.notas || '', campos: r.campos || {}, copia: !!r.copia, estado: 'Nueva', seguimiento: SEG[r.tipo] ? masDias(SEG[r.tipo]) : (t.r === 'asesorada' ? masDias(2) : ''), fecha: r.fecha || hoy(), creado: Date.now(), actualizado: Date.now() };
     d.completo = completo(r.tipo, d.campos, d);
     if (await guardarDoc(d)) n++; else break;
   }

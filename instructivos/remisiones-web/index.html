@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agendar remisiones web</title>
+<meta name="claude:search" content="Instructivo interactivo con voz para que las empresas clientes de una IPS agenden la cita de exámenes de sus colaboradores en el portal web. Siete pasos narrados, con una simulación del portal donde se hace clic y se practica, texto resaltado al ritmo del audio y contactos de ayuda. También: tutorial guiado, paso a paso, manual de usuario.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1d24);--ink:light-dark(#2c4b5b,#e4eef1);--mute:light-dark(#566b76,#a3b7c0);--line:light-dark(#d5dedc,#2b434d);--tur:light-dark(#0d627b,#5cc0da);--ver:#129365;--soft:light-dark(#e6f1ee,#17322f);--piz:light-dark(#2c4b5b,#16303c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:900;text-wrap:balance}
+p{margin:0}img{max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--tur)}
+:focus-visible{outline:3px solid #5fe0ae;outline-offset:3px}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+
+/* Escenario */
+.esc{background:var(--piz);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px 10px}
+.top img{height:36px;width:auto;display:block}
+.top a{color:#fff;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+.pasos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.pasos button{width:100%;min-height:44px;background:none;border:0;padding:8px 0;text-align:left;color:#c9dae1;font-size:14px;line-height:1.2;display:flex;flex-direction:column;gap:7px}
+.pasos i{display:block;width:100%;height:6px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden}
+.pasos i b{display:block;height:100%;width:0;background:#3fcf98;border-radius:9px}
+.pasos .hecho i b{width:100%}
+.pasos [aria-current]{color:#fff;font-weight:700}
+.dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);padding-block:clamp(16px,2.6vw,36px) clamp(28px,4vw,52px);align-items:center}
+.txt{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.txt small{font-size:15px;color:#a8e6cd;font-weight:700}
+.txt h1{font-size:clamp(32px,4.2vw,50px)}
+.voz{font-size:18px;color:#d6e4e9;min-height:7.6em}
+.voz span{cursor:pointer;border-radius:5px;transition:background .2s,color .2s;padding:1px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.voz .on{background:#a8e6cd;color:#12313d;box-shadow:0 0 0 3px #a8e6cd}
+.tel{display:inline-flex;align-items:center;gap:12px;color:#fff;font-size:clamp(28px,3.4vw,38px);font-weight:900;line-height:1.1;text-decoration:none;min-height:52px;border-radius:10px;white-space:nowrap}
+.tel svg{width:46px;height:46px;padding:9px;border-radius:50%;background:#25d366;fill:#fff;flex:none}
+.tel.suena svg{animation:tel .7s infinite}@keyframes tel{50%{transform:scale(1.14)}}
+.nota{font-size:15px;color:#d6e4e9;border-top:1px solid rgba(255,255,255,.22);padding-top:12px;width:100%}
+.nota a{color:#fff;font-weight:700}
+.btn{border:0;border-radius:12px;min-height:52px;padding:12px 22px;font-weight:900;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#a8e6cd;color:#12313d;text-decoration:none}
+.btn.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn svg,.ctl svg{width:22px;height:22px;fill:currentColor;flex:none}
+.inicio{display:flex;flex-wrap:wrap;gap:12px}
+.ctl{display:flex;gap:10px;align-items:center;width:100%;flex-wrap:wrap}
+.red{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;flex:none}
+.red.pl{background:#a8e6cd;color:#12313d;width:60px;height:60px}
+.red:disabled{opacity:.35;cursor:default}
+.vel{width:auto;padding:0 16px;border-radius:99px;height:44px;font-weight:700;font-size:15px}
+.ctl .btn{margin-left:auto}
+
+.sub{display:none}
+
+/* Simulación: siempre clara, como el portal */
+.pc{color-scheme:light;background:#fff;color:#2c4b5b;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px -18px rgba(0,0,0,.55);font-size:15px;line-height:1.4}
+.barra{display:flex;align-items:center;gap:7px;background:#e3eaed;padding:10px 14px}
+.barra i{width:11px;height:11px;border-radius:50%;background:#b3c2c9}
+.barra span{margin-left:8px;flex:1;background:#fff;border-radius:99px;padding:4px 14px;font-size:14px;color:#566b76}
+.pant{height:470px;overflow:auto;position:relative;scroll-behavior:smooth}
+.pie{font-size:13px;color:#c9dae1;margin-top:10px;text-align:center}
+.web header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px}
+.web header img{height:32px;width:auto}
+.web .cta{background:#14a514;color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:700;line-height:1.15;min-height:46px;font-size:15px}
+.web .foto{height:390px;background:linear-gradient(90deg,rgba(18,49,61,.72),rgba(18,49,61,.05) 75%),url(img/consulta.webp) 60% 30%/cover;color:#fff;padding:92px 26px}
+.web .foto b{font-size:34px;line-height:1.05;display:block;max-width:7em}
+.por{background:#eaf5fb;min-height:100%}
+.por>header{background:#fff;border-bottom:2px solid #6fdcec;padding:14px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.por>header img{height:30px;width:auto}
+.por>header b{color:#1d2f7c;font-size:17px}
+.cuerpo{padding:18px}
+.caja{background:#fff;border:4px solid #dbe5ea;border-radius:6px;padding:14px}
+.faja{background:#62bdf7;color:#16364a;font-weight:700;text-align:center;padding:7px 10px;border-radius:3px;margin-bottom:12px}
+.login{max-width:300px;margin:44px auto 0}
+.campo{display:block;font-size:14px;font-weight:700;border-radius:6px}
+.campo span{display:block;border:1px solid #b9c8cf;background:#fff;border-radius:4px;min-height:34px;padding:6px 10px;font-weight:400;font-size:15px;margin-top:3px;overflow-wrap:anywhere}
+.login .campo{margin-bottom:12px}
+.pb{border:1px solid #a9c9d6;background:linear-gradient(#f4fafc,#d3e6ee);color:#23566b;border-radius:99px;padding:8px 16px;font-weight:700;font-size:14px;min-height:38px}
+span.pb{display:inline-block}
+.menu{display:grid;gap:0}
+.menu div{display:flex;flex-wrap:wrap;gap:8px;padding:11px 4px;border-bottom:1px solid #e1eaee}
+.menu div:last-child{border:0}
+.saludo{text-align:center;font-size:14px;margin-bottom:14px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.form .a{grid-column:1/-1}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.ex label{display:flex;gap:9px;align-items:center;font-size:14px;min-height:38px;cursor:pointer;line-height:1.2}
+.ex input{width:19px;height:19px;accent-color:#129365;flex:none;margin:0}
+.res{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:15px}
+.res dt{color:#566b76}.res dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.mail{padding:22px}.mail h3{font-size:21px;margin-bottom:14px}
+.de{display:flex;gap:12px;align-items:center;margin-bottom:16px;font-size:14px}
+.de i{width:42px;height:42px;border-radius:50%;background:#129365;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900;flex:none}
+.mail .res{margin-top:14px;padding-top:14px;border-top:1px solid #dbe5ea}
+.fin{display:grid;place-items:center;text-align:center;min-height:470px;padding:28px;background:#e6f1ee}
+.fin svg{width:120px;height:120px}
+.fin b{display:block;font-size:26px;line-height:1.15;margin:16px 0 8px}
+.foco{position:relative;z-index:1;outline:4px solid #ff5a4f!important;outline-offset:4px;border-radius:9px}
+button.foco,label.foco{animation:lat 1.3s infinite}
+@keyframes lat{50%{outline-offset:9px;outline-color:rgba(255,90,79,.35)}}
+.pulsa{transform:scale(.93);transition:transform .15s}
+
+/* Debajo */
+.sec2{padding-block:clamp(36px,5vw,68px)}
+.sec2 h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:22px}
+.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:0 32px}
+.lista li{border-top:1px solid var(--line);padding:16px 0 20px}
+.lista h3{font-size:20px;color:var(--tur);margin-bottom:6px}
+.ayu{background:var(--soft)}
+.con{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 40px}
+.con h3{font-size:18px}.con strong{display:block;font-size:28px;font-weight:900;color:var(--tur);line-height:1.3;margin-top:4px}
+.con a{overflow-wrap:anywhere}
+.con .wa{margin-top:10px;background:#0f7a53;color:#fff}.con .cor{display:block;font-size:21px;font-weight:900;margin-top:6px;line-height:1.3}
+.hor{margin-top:26px;color:var(--mute)}
+
+@media(max-width:900px){
+ .dos{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:14px}
+ .pasos span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .pasos button{justify-content:center}
+ .guia .txt{display:contents}
+ .guia .txt small{order:0;margin-bottom:-14px}.guia .txt h1{order:1}.guia .tel{order:1}.guia .sim{order:2}.guia .voz{order:3;min-height:0}.guia .nota{order:4}
+ .guia .ctl{order:5;position:sticky;bottom:0;background:var(--piz);padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:5}
+ .voz .on{background:none;color:#fff;box-shadow:none}
+ .sub{display:block;flex:0 0 100%;font-size:17px;line-height:1.35;font-weight:700;color:#a8e6cd}
+ .por>header{padding:10px 18px;gap:4px 14px}.por>header img{height:24px}.por>header b{font-size:15px}.login{margin-top:14px}
+ .guia .txt h1{font-size:30px}
+ .pant{height:330px}.web .foto{height:290px;padding-block:60px}.fin{min-height:360px}
+}
+@media(max-width:480px){
+ .top img{height:29px}
+ .form,.ex{grid-template-columns:minmax(0,1fr)}.form .a{grid-column:auto}
+ .vel{padding:0 12px}.red{width:44px;height:44px}.red.pl{width:52px;height:52px}
+ .ctl{gap:8px}.ctl .btn{padding:10px 14px}
+ .inicio .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="esc"><div class="in">
+  <div class="top"><img src="img/logo-h-blanco.webp" alt="Entorno y Compañía, la IPS de las Buenas Empresas"><a href="#ayuda">¿Necesitas ayuda?</a></div>
+  <ol class="pasos" id="pasos" aria-label="Pasos del instructivo"></ol>
+  <main class="dos" id="dos">
+    <div class="txt">
+      <small id="num">Instructivo para empresas</small>
+      <h1 id="tit" tabindex="-1">Agenda tus remisiones web en 7 pasos</h1>
+      <a class="tel" id="tel" href="https://wa.me/573134130279?text=Hola%2C%20tengo%20una%20duda%20para%20agendar%20una%20remisi%C3%B3n%20web" target="_blank" rel="noopener" aria-label="WhatsApp 313 413 0279" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>313 413 0279</a>
+      <p class="voz" id="voz"></p>
+      <div class="nota" id="nota"></div>
+      <div class="inicio" id="inicio">
+        <button class="btn" id="oir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Escuchar y ver (2 minutos)</button>
+        <button class="btn sec" id="leer">Ir a mi ritmo, sin voz</button>
+      </div>
+      <div class="ctl" id="ctl" hidden>
+        <p class="sub" id="sub" aria-hidden="true" hidden></p>
+        <button class="red" id="ant" aria-label="Paso anterior"><svg viewBox="0 0 24 24"><path d="M15.5 4 7.5 12l8 8 2-2-6-6 6-6z"/></svg></button>
+        <button class="red pl" id="play" aria-label="Escuchar"></button>
+        <button class="red vel" id="vel" aria-label="Velocidad de la voz: normal">1x</button>
+        <button class="btn" id="sig">Siguiente</button>
+      </div>
+    </div>
+    <div class="sim">
+      <div class="pc"><div class="barra"><i></i><i></i><i></i><span id="url"></span></div><div class="pant" id="pant" tabindex="0" role="region" aria-label="Simulación de la pantalla"></div></div>
+      <p class="pie" id="pie">Simulación para practicar: nada de lo que hagas aquí se envía. Los datos son de ejemplo.</p>
+    </div>
+  </main>
+</div></div>
+
+<section class="sec2"><div class="in">
+  <h2>Los 7 pasos, para tenerlos a la mano</h2>
+  <ol class="lista" id="lista"></ol>
+</div></section>
+
+<section class="sec2 ayu" id="ayuda"><div class="in">
+  <h2>¿Te quedó una duda? Te acompañamos</h2>
+  <div class="con">
+    <div><h3>Chat de WhatsApp</h3><strong>313 413 0279</strong><a class="btn wa" id="wa" href="https://wa.me/573134130279?text=Hola%2C%20tengo%20una%20duda%20para%20agendar%20una%20remisi%C3%B3n%20web" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Escríbenos por WhatsApp</a></div>
+    <div><h3>Correo de gestión comercial</h3><a class="cor" href="mailto:gestioncomercial@entornoycia.co">gestioncomercial@<wbr>entornoycia.co</a></div>
+    <div><h3>Visítanos</h3><p>Transversal 19 A # 98-28, piso 4, Bogotá</p><a href="https://entornoycia.co/" target="_blank" rel="noopener">entornoycia.co</a></div>
+  </div>
+  <p class="hor">Te atendemos de lunes a viernes, de 7:00 a. m. a 4:00 p. m.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const IC={play:'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',pausa:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'};
+
+/* ---------- Pantallas de la simulación ---------- */
+const campo=(id,l,v,c='')=>`<div class="campo ${c}" id="${id}">${l}<span>${v}</span></div>`;
+const portal=h=>`<div class="por"><header><img src="img/logo-h.webp" alt=""><b>Certificado en línea</b></header><div class="cuerpo">${h}</div></div>`;
+const EX=[['Audiometría',1],['Optometría',0],['Glicemia',1],['Hemograma IV',1],['Perfil lipídico',1],['Colesterol total',0],['Anexo alturas',0],['Anexo osteomuscular',0],['Anexo cardiovascular',0],['Anexo respiratorio',0],['Consulta por psicología',0],['Coprológico',0]];
+const resumen=`<dl class="res"><dt>Nombre</dt><dd>Pepito Suárez Pérez</dd><dt>Documento</dt><dd>C. C. 1234567890</dd><dt>Correo</dt><dd>pepito@ejemplo.com</dd><dt>Tipo de examen</dt><dd>Ingreso</dd><dt>Cargo</dt><dd>Auxiliar administrativo</dd><dt>Fecha y hora</dt><dd>15 de enero, 8:00 a. m.</dd><dt>Exámenes</dt><dd>Audiometría, glicemia, hemograma IV, perfil lipídico</dd></dl>`;
+const P={
+web:`<div class="web"><header><img src="img/logo-h.webp" alt="Entorno y Compañía"><button class="cta" id="b-cert">Certificados<br>y Citas</button></header><div class="foto"><b>Centro médico</b></div></div>`,
+login:portal(`<div class="caja login"><div class="faja">Acceder</div>${campo('c-usu','Usuario','miempresa')}${campo('c-cla','Contraseña','••••••••')}<button class="pb" id="b-ent">Entrar</button></div>`),
+menu:portal(`<p class="saludo">Bienvenido: <b>Tu empresa</b></p><div class="caja menu"><div><span class="pb">Salida segura</span><span class="pb">Cambio de clave</span></div><div><span class="pb">Certificados</span></div><div><span class="pb">Consulta</span><span class="pb">Tiempo real</span><span class="pb">Documentos</span></div><div><button class="pb" id="b-rem">Remisiones</button><span class="pb">C. costo</span></div><div><span class="pb">Laboratorios</span><span class="pb">Paraclínicos</span></div></div>`),
+form:portal(`<div class="faja">Ingresa los datos del paciente a remitir</div><div class="form">${campo('f-nom','Nombres','Pepito')}${campo('f-ape','Apellidos','Suárez Pérez')}${campo('f-cel','Número celular','300 000 0000')}${campo('f-cor','Correo electrónico','pepito@ejemplo.com')}${campo('f-doc','Tipo y número de identificación','Cédula de ciudadanía · 1234567890','a')}${campo('f-tip','Tipo de examen','Ingreso')}${campo('f-enf','Énfasis','Evaluación médico ocupacional')}${campo('f-emp','Empresa para certificado','Tu empresa')}${campo('f-car','Cargo','Auxiliar administrativo')}${campo('f-fec','Fecha de atención y hora','15 de enero · 8:00 a. m.')}${campo('f-paq','Paquete','Sin paquete')}${campo('f-obs','Observaciones','Si lo necesitas','a')}</div>`),
+exam:portal(`<div class="faja">Selecciona los exámenes diferentes al paquete</div><div class="ex" id="x-lis">${EX.map((e,i)=>`<label><input type="checkbox" id="x${i}" ${e[1]?'checked':''}>${e[0]}</label>`).join('')}</div>`),
+valida:portal(`<div class="ex">${EX.slice(6).map((e,i)=>`<label><input type="checkbox" id="y${i}">${e[0]}</label>`).join('')}</div><p style="text-align:center;margin-top:26px"><button class="pb" id="b-val">Validar Datos</button></p>`),
+datos:portal(`<div class="caja" id="r-dat"><div class="faja">Datos a remitir</div>${resumen}</div>`),
+mail:`<div class="mail"><h3>Notificación de tu cita</h3><div class="de"><i>E</i><span><b>Citas Entorno IPS</b><br>citas@entornoycia.co</span></div><p>Señor(a) <b>Pepito Suárez</b>:</p><p>Tu empresa te ha programado los siguientes exámenes médicos ocupacionales.</p><dl class="res" id="m-dat"><dt>Fecha</dt><dd>15 de enero</dd><dt>Hora</dt><dd>8:00 a. m.</dd><dt>Dirección</dt><dd>Sede principal</dd><dt>Tipo de examen</dt><dd>Ingreso</dd><dt>Exámenes</dt><dd>Audiometría, glicemia, hemograma IV, perfil lipídico</dd></dl></div>`,
+fin:`<div class="fin"><div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#129365"/><path d="M34 62l18 18 36-40" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Ya sabes cómo hacerlo</b>Ahora te toca a ti, en el portal real.</div></div>`};
+
+/* ---------- Contenido: para otro instructivo se cambian P y PASOS ----------
+   voz: [segundo en que empieza, frase]
+   foco: [segundo, id que se resalta, pantalla nueva (opcional)]
+   clic: botón que lleva al siguiente paso */
+const WEB='https://entornoycia.co/';
+const PASOS=[
+{t:'Agenda tus remisiones web en 7 pasos',url:'entornoycia.co',p:'web',voz:[[0,'¡Hola! Te damos la bienvenida a Entorno y Compañía.'],[3.6,'En siete pasos vas a aprender a agendar la cita de exámenes de tus colaboradores desde nuestro portal web.'],[9.68,'Ten a la mano el usuario y la contraseña de tu empresa, y los datos de la persona que vas a remitir.'],[15.33,'¡Empecemos!']],nota:'Sube el volumen o usa audífonos. También puedes seguirlo solo con el texto.',foco:[]},
+{c:'Entrar',t:'Entra a nuestra página web',url:'entornoycia.co',p:'web',clic:'b-cert',voz:[[0,'Paso uno.'],[.8,'Entra a nuestra página web: entornoycia.co.'],[5.44,'Arriba, a la derecha, vas a ver un botón verde que dice «Certificados y Citas».'],[10.84,'Haz clic ahí.']],nota:`¿Quieres hacerlo de una vez? <a href="${WEB}" target="_blank" rel="noopener">Abre entornoycia.co</a> y sigue los pasos desde aquí.`,foco:[[0,'b-cert']],res:'Entra a entornoycia.co y haz clic en el botón verde «Certificados y Citas», arriba a la derecha.'},
+{c:'Acceder',t:'Escribe tu usuario y contraseña',url:'Portal de Entorno y Compañía',p:'login',clic:'b-ent',voz:[[0,'Paso dos.'],[.92,'Se abre el portal.'],[2.48,'Escribe el usuario y la contraseña que le asignamos a tu empresa, y haz clic en «Entrar».'],[7.68,'Recuerda: esos datos son solo de tu empresa. No los compartas.']],nota:'¿No puedes entrar? <a href="https://wa.me/573134130279?text=Hola%2C%20tengo%20una%20duda%20para%20agendar%20una%20remisi%C3%B3n%20web" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y te ayudamos.',foco:[[0,'b-ent'],[3.2,'c-usu'],[3.76,'c-cla'],[6,'b-ent']],res:'Escribe el usuario y la contraseña asignados a tu empresa y haz clic en «Entrar». No los compartas.'},
+{c:'Remisiones',t:'Busca la opción Remisiones',url:'Portal de Entorno y Compañía',p:'menu',clic:'b-rem',voz:[[0,'Paso tres.'],[1.28,'Ya estás en el perfil de tu empresa.'],[3.44,'En el menú, busca la opción «Remisiones», y haz clic.']],nota:'Cuando termines todo, cierra tu sesión con «Salida segura». Está en este mismo menú.',foco:[[0,'b-rem']],res:'En el menú de tu empresa, haz clic en «Remisiones». Al terminar, cierra con «Salida segura».'},
+{c:'Datos',t:'Completa los datos de la persona',url:'Portal de Entorno y Compañía',p:'form',voz:[[0,'Paso cuatro.'],[.8,'Completa los datos de la persona que va a la cita:'],[4.24,'nombres y apellidos, celular, correo, documento, tipo de examen, cargo, fecha y hora.'],[11.68,'Revisa muy bien el correo, porque allí llega la notificación de la cita.'],[16.03,'Y si necesitas contarnos algo más, escríbelo en «Observaciones».']],nota:'Un correo mal escrito es la forma más fácil de que la persona no se entere de su cita.',foco:[[0,'f-cor'],[.8,'f-nom'],[4.76,'f-ape'],[5.72,'f-cel'],[6.76,'f-cor'],[7.64,'f-doc'],[8.36,'f-tip'],[9.76,'f-car'],[10.44,'f-fec'],[11.68,'f-cor'],[17,'f-obs']],res:'Nombres, apellidos, celular, correo, documento, tipo de examen, cargo, fecha y hora. Revisa bien el correo: allí llega la notificación.'},
+{c:'Exámenes',t:'Marca los exámenes que necesita',url:'Portal de Entorno y Compañía',p:'exam',voz:[[0,'Paso cinco.'],[1.36,'Más abajo está la lista de exámenes.'],[4,'Marca los que necesita esta persona.'],[6.32,'Si ya elegiste un paquete, marca solo los exámenes que no vienen incluidos en él.']],nota:'Practica: marca y desmarca los exámenes en la pantalla. La lista del portal es más larga.',foco:[[0,'x-lis']],res:'Marca los que necesita la persona. Si elegiste un paquete, marca solo los que no vienen incluidos.'},
+{c:'Validar',t:'Valida y revisa el resumen',url:'Portal de Entorno y Compañía',p:'valida',voz:[[0,'Paso seis.'],[.96,'Al final de la página, haz clic en «Validar Datos».'],[4.88,'Vas a ver un cuadro con el resumen de la remisión.'],[7.76,'Léelo con calma.'],[9.28,'Si algo no está bien, corrígelo antes de continuar.']],nota:'Mira con atención el nombre, el documento, la fecha y los exámenes.',foco:[[0,'b-val'],[4.7,'r-dat','datos']],res:'Haz clic en «Validar Datos», al final de la página. Lee el resumen y corrige lo que haga falta.'},
+{c:'Correo',t:'Revisa la notificación en el correo',url:'Correo electrónico',p:'mail',voz:[[0,'Paso siete. ¡Listo!'],[2.08,'Al correo que escribiste llega la notificación de la cita, con la fecha, la hora, la dirección y los exámenes programados.'],[9.76,'Si no la ves, revisa la carpeta de correo no deseado.']],nota:'La notificación llega desde citas@entornoycia.co.',foco:[[0,'m-dat']],res:'Llega de citas@entornoycia.co con fecha, hora, dirección y exámenes. Si no la ves, mira en correo no deseado.'},
+{t:'¡Lo lograste!',url:'Portal de Entorno y Compañía',p:'fin',voz:[[0,'¡Lo lograste!'],[1.36,'Ya sabes agendar una remisión.'],[3.48,'Si te queda alguna duda, escríbenos por WhatsApp al 313 413 0279.'],[9.8,'Con gusto te acompañamos.']],nota:`<a href="${WEB}" target="_blank" rel="noopener">Ir a entornoycia.co</a> para agendar tu primera remisión, o <a href="#ayuda">ver los contactos</a>.`,foco:[]}];
+const N=PASOS.length-1;
+
+/* ---------- Motor ---------- */
+const au=new Audio();au.preload='auto';
+let k=0,conVoz=false,vel=1,pant='',foco='',reloj=0,cargado=-1;
+const url=i=>i===0?'':i===N?'#final':'#paso-'+i;
+
+$('pasos').innerHTML=PASOS.slice(1,N).map((s,i)=>`<li><button data-i="${i+1}" aria-label="Paso ${i+1}: ${s.t}"><i><b></b></i><span>${i+1}. ${s.c}</span></button></li>`).join('');
+$('lista').innerHTML='<li><h3>Antes de empezar</h3><p>Ten a la mano el usuario y la contraseña de tu empresa, y los datos de la persona que vas a remitir.</p></li>'+PASOS.slice(1,N).map((s,i)=>`<li><h3>${i+1}. ${s.t}</h3><p>${s.res}</p></li>`).join('');
+
+function pinta(p){if(p===pant)return;pant=p;foco='';$('pant').innerHTML=P[p];$('pant').scrollTop=0}
+function enfoca(id){
+  if(id===foco)return;foco=id;
+  $('pant').querySelectorAll('.foco').forEach(e=>e.classList.remove('foco'));
+  const e=id&&$(id);if(!e)return;e.classList.add('foco');
+  const c=$('pant'),r=e.getBoundingClientRect(),q=c.getBoundingClientRect();
+  if(r.top<q.top+14||r.bottom>q.bottom-14)c.scrollTop+=r.height>q.height-40?r.top-q.top-16:r.top-q.top-(q.height-r.height)/2;
+}
+function sinc(t){
+  const s=PASOS[k];let f=null;
+  for(const x of s.foco)if(x[0]<=t)f=x;
+  if(f){pinta(f[2]||s.p);enfoca(f[1])}
+  let n=-1;s.voz.forEach((v,i)=>{if(v[0]<=t)n=i});
+  [...$('voz').children].forEach((e,i)=>e.classList.toggle('on',i===n&&(!au.paused||t>0)&&cargado===k&&!au.ended));
+  const o=$('voz').querySelector('.on');$('sub').hidden=!o;if(o&&$('sub').textContent!==o.textContent)$('sub').textContent=o.textContent;
+  $('tel').classList.toggle('suena',k===N&&!au.paused&&t>=5.4&&t<9.8);
+  const b=$('pasos').querySelector(`[data-i="${k}"] b`);
+  if(b)b.style.width=(cargado===k&&au.duration?Math.min(100,t/au.duration*100):0)+'%';
+}
+function boton(){const s=!au.paused&&!au.ended;$('play').innerHTML=s?IC.pausa:IC.play;$('play').setAttribute('aria-label',s?'Pausar la voz':'Escuchar este paso')}
+function suena(desde){
+  clearTimeout(reloj);
+  if(cargado!==k){cargado=k;au.src='audio/'+k+'.mp3'}
+  au.playbackRate=vel;au.defaultPlaybackRate=vel;
+  if(desde!=null)au.currentTime=desde;
+  au.play().catch(()=>{boton()});
+}
+function ir(i,hash=true){
+  clearTimeout(reloj);au.pause();cargado=-1;
+  k=Math.max(0,Math.min(N,i));const s=PASOS[k];
+  $('num').textContent=k===0?'Instructivo para empresas':k===N?'Instructivo terminado':`Paso ${k} de ${N-1}`;
+  $('tit').textContent=s.t;
+  $('voz').innerHTML=s.voz.map(v=>`<span data-t="${v[0]}">${v[1]}</span>`).join(' ');
+  $('nota').innerHTML=s.nota;$('url').textContent=s.url;
+  $('tel').hidden=k!==N;
+  const ini=k===0&&!conVoz;
+  $('inicio').hidden=!ini;$('ctl').hidden=ini;$('dos').classList.toggle('guia',!ini);
+  $('ant').disabled=k===0;$('sig').textContent=k===N?'Repetir':k===0?'Empezar':'Siguiente';
+  $('pasos').querySelectorAll('button').forEach(b=>{const n=+b.dataset.i;b.classList.toggle('hecho',n<k);n===k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.querySelector('b').style.width=''});
+  pant='';foco='';pinta(s.p);sinc(0);boton();
+  if(hash){try{history.replaceState(null,'',url(k)||location.pathname+location.search)}catch(e){}}
+  if(conVoz)suena(0);
+}
+function sigue(){if(k===N){ir(0)}else ir(k+1)}
+
+au.addEventListener('timeupdate',()=>cargado===k&&sinc(au.currentTime));
+for(const x of['play','pause'])au.addEventListener(x,boton);
+au.addEventListener('ended',()=>{
+  $('tel').classList.remove('suena');boton();[...$('voz').children].forEach(e=>e.classList.remove('on'));$('sub').hidden=true;
+  if(!conVoz||k===N)return;
+  const b=PASOS[k].clic&&$(PASOS[k].clic);if(b)b.classList.add('pulsa');
+  reloj=setTimeout(()=>ir(k+1),1100);
+});
+$('oir').addEventListener('click',()=>{conVoz=true;ir(0);$('play').focus({preventScroll:true})});
+$('leer').addEventListener('click',()=>{conVoz=false;ir(1);$('tit').focus({preventScroll:true})});
+$('play').addEventListener('click',()=>{
+  if(!au.paused&&!au.ended){conVoz=false;clearTimeout(reloj);au.pause()}
+  else{conVoz=true;suena(cargado===k&&!au.ended?null:0)}
+});
+$('ant').addEventListener('click',()=>ir(k-1));
+$('sig').addEventListener('click',sigue);
+$('vel').addEventListener('click',()=>{vel=vel===1?1.25:vel===1.25?.8:1;au.playbackRate=au.defaultPlaybackRate=vel;$('vel').textContent=String(vel).replace('.',',')+'x';$('vel').setAttribute('aria-label','Velocidad de la voz: '+(vel===1?'normal':vel>1?'más rápida':'más lenta'))});
+$('pasos').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ir(+b.dataset.i)});
+$('voz').addEventListener('click',e=>{const s=e.target.closest('span');if(s&&(conVoz||cargado===k)){conVoz=true;suena(+s.dataset.t)}});
+$('pant').addEventListener('click',e=>{
+  if(!e.target.closest('button'))return;
+  const id=e.target.closest('button').id;
+  if(id==='b-val'){if(conVoz&&cargado===k&&!au.ended)suena(4.88);else{pinta('datos');enfoca('r-dat')}}
+  else ir(k===0?2:k+1);
+});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,#pant')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowRight'&&k<N)ir(k+1);if(e.key==='ArrowLeft'&&k>0)ir(k-1)});
+function deHash(){const m=location.hash.match(/^#paso-([1-7])$/);if(m)ir(+m[1],false);else if(location.hash==='#final')ir(N,false);else if(!pant)ir(0,false)}
+addEventListener('hashchange',deHash);deHash();
+}
+</script>
+</body>
+</html>

@@ -11,6 +11,7 @@ Páginas de los servicios de Entorno y Compañía.
 | `personas/` | Portafolio para personas |
 | `salud-mental/` | Portafolio de salud mental |
 | `biomecanico/` | Portafolio de riesgo biomecánico |
+| `instructivos/remisiones-web/` | Instructivo con voz: cómo agendan las empresas una remisión en el portal |
 | `manual-de-marca/` | Manual de marca; las descargas de logos están cifradas y piden código de acceso |
 | `adn/` | Modelo 5E, guía de inducción y reinducción |
 

@@ -67,8 +67,7 @@ a{color:var(--tur)}
 .web header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px}
 .web header img{height:32px;width:auto}
 .web .cta{background:#14a514;color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:700;line-height:1.15;min-height:46px;font-size:15px}
-.web .foto{height:390px;background:linear-gradient(90deg,rgba(18,49,61,.72),rgba(18,49,61,.05) 75%),url(img/consulta.webp) 60% 30%/cover;color:#fff;padding:92px 26px}
-.web .foto b{font-size:34px;line-height:1.05;display:block;max-width:7em}
+.web .foto{height:390px;background:url(img/g-espera.webp) 50% 60%/cover}
 .por{background:#eaf5fb;min-height:100%}
 .por>header{background:#fff;border-bottom:2px solid #6fdcec;padding:14px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .por>header img{height:30px;width:auto}
@@ -135,7 +134,7 @@ button.foco,label.foco{animation:lat 1.3s infinite}
  .sub{display:block;flex:0 0 100%;font-size:17px;line-height:1.35;font-weight:700;color:#a8e6cd}
  .por>header{padding:10px 18px;gap:4px 14px}.por>header img{height:24px}.por>header b{font-size:15px}.login{margin-top:14px}
  .guia .txt h1{font-size:30px}
- .pant{height:330px}.web .foto{height:290px;padding-block:60px}.fin{min-height:360px}
+ .pant{height:330px}.web .foto{height:260px}.fin{min-height:360px}
 }
 @media(max-width:480px){
  .top img{height:29px}
@@ -211,7 +210,7 @@ const portal=h=>`<div class="por"><header><img src="img/logo-h.webp" alt=""><b>C
 const EX=[['Audiometría',1],['Optometría',0],['Glicemia',1],['Hemograma IV',1],['Perfil lipídico',1],['Colesterol total',0],['Anexo alturas',0],['Anexo osteomuscular',0],['Anexo cardiovascular',0],['Anexo respiratorio',0],['Consulta por psicología',0],['Coprológico',0]];
 const resumen=`<dl class="res"><dt>Nombre</dt><dd>Pepito Suárez Pérez</dd><dt>Documento</dt><dd>C. C. 1234567890</dd><dt>Correo</dt><dd>pepito@ejemplo.com</dd><dt>Tipo de examen</dt><dd>Ingreso</dd><dt>Cargo</dt><dd>Auxiliar administrativo</dd><dt>Ciudad y sede</dt><dd>Bogotá, sede principal</dd><dt>Fecha y franja</dt><dd>15 de enero, 8:00 a. m.</dd><dt>Exámenes</dt><dd>Audiometría, glicemia, hemograma IV, perfil lipídico</dd></dl>`;
 const P={
-web:`<div class="web"><header><img src="img/logo-h.webp" alt="Entorno y Compañía"><button class="cta" id="b-cert">Certificados<br>y Citas</button></header><div class="foto"><b>Centro médico</b></div></div>`,
+web:`<div class="web"><header><img src="img/logo-h.webp" alt="Entorno y Compañía"><button class="cta" id="b-cert">Certificados<br>y Citas</button></header><div class="foto"></div></div>`,
 login:portal(`<div class="caja login"><div class="faja">Acceder</div>${campo('c-usu','Usuario','miempresa')}${campo('c-cla','Contraseña','••••••••')}<button class="pb" id="b-ent">Entrar</button></div>`),
 menu:portal(`<p class="saludo">Bienvenido: <b>Tu empresa</b></p><div class="caja menu"><div><span class="pb">Salida segura</span><span class="pb">Cambio de clave</span></div><div><span class="pb">Certificados</span></div><div><span class="pb">Consulta</span><span class="pb">Tiempo real</span><span class="pb">Documentos</span></div><div><button class="pb" id="b-rem">Remisiones</button><span class="pb">C. costo</span></div><div><span class="pb">Laboratorios</span><span class="pb">Paraclínicos</span></div></div>`),
 form:portal(`<div class="faja">Ingresa los datos del paciente a remitir</div><div class="form">${campo('f-nom','Nombres','Pepito')}${campo('f-ape','Apellidos','Suárez Pérez')}${campo('f-cel','Número celular','300 000 0000')}${campo('f-cor','Correo electrónico','pepito@ejemplo.com')}${campo('f-doc','Tipo y número de identificación <small>(sin puntos, comas ni apóstrofes)</small>','Cédula de ciudadanía · 1234567890','a')}${campo('f-tip','Tipo de examen','Ingreso')}${campo('f-enf','Énfasis','Evaluación médico ocupacional')}${campo('f-cos','Centro de costo','Tu empresa')}${campo('f-emp','Empresa para certificado','Tu empresa')}${campo('f-car','Cargo','Auxiliar administrativo','a')}${campo('f-ciu','Ciudad','Bogotá')}${campo('f-fec','Fecha de atención','15 de enero')}${campo('f-sed','Sede','Sede principal')}${campo('f-fra','Franja','8:00 a. m.')}${campo('f-paq','Paquete','Sin paquete','a')}${campo('f-obs','Observaciones','Si lo necesitas','a')}</div>`),

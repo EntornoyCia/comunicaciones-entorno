@@ -13,6 +13,8 @@ Páginas de los servicios de Entorno y Compañía.
 | `biomecanico/` | Portafolio de riesgo biomecánico |
 | `instructivos/remisiones-web/` | Instructivo con voz: cómo agendan las empresas una remisión en el portal |
 | `instructivos/certificados/` | Instructivo con voz: cómo descargan las empresas certificados, recomendaciones y laboratorios |
+| `instructivos/preparacion-rx-columna/` | Instructivo con voz: preparación de pacientes para rayos X de columna, según el grupo de edad |
+| `instructivos/recomendaciones-examenes/` | Instructivo con voz: recomendaciones antes de 5 exámenes, cada uno con su enlace (`#ocupacional`, `#optometria`, `#unas`, `#coprologico`, `#frotis`) |
 | `manual-de-marca/` | Manual de marca; las descargas de logos están cifradas y piden código de acceso |
 | `adn/` | Modelo 5E, guía de inducción y reinducción |
 

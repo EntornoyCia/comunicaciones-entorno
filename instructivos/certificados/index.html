@@ -67,8 +67,7 @@ a{color:var(--tur)}
 .web header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px}
 .web header img{height:32px;width:auto}
 .web .cta{background:#14a514;color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:700;line-height:1.15;min-height:46px;font-size:15px}
-.web .foto{height:390px;background:linear-gradient(90deg,rgba(18,49,61,.72),rgba(18,49,61,.05) 75%),url(img/consulta.webp) 60% 30%/cover;color:#fff;padding:92px 26px}
-.web .foto b{font-size:34px;line-height:1.05;display:block;max-width:7em}
+.web .foto{height:390px;background:url(img/sst.webp) 40% 30%/cover}
 .por{background:#eaf5fb;min-height:100%}
 .por>header{background:#fff;border-bottom:2px solid #6fdcec;padding:14px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .por>header img{height:30px;width:auto}
@@ -148,7 +147,7 @@ button.foco,label.foco{animation:lat 1.3s infinite}
  .sub{display:block;flex:0 0 100%;font-size:17px;line-height:1.35;font-weight:700;color:#a8e6cd}
  .por>header{padding:10px 18px;gap:4px 14px}.por>header img{height:24px}.por>header b{font-size:15px}.login{margin-top:14px}
  .guia .txt h1{font-size:30px}
- .pant{height:330px}.web .foto{height:290px;padding-block:60px}.fin{min-height:360px}
+ .pant{height:330px}.web .foto{height:260px}.fin{min-height:360px}
 }
 @media(max-width:480px){
  .top img{height:29px}
@@ -223,7 +222,7 @@ const opcion=(t,on)=>on===t?`<button class="pb" id="b-men">${t}</button>`:`<span
 const menu=on=>portal(`<p class="saludo">Bienvenido: <b>Tu empresa</b></p><div class="caja menu">${[['Salida segura','Cambio de clave'],['Certificados'],['Consulta','Tiempo real','Documentos'],['Remisiones','C. costo'],['Laboratorios','Paraclínicos','Historias']].map(f=>`<div>${f.map(t=>opcion(t,on)).join('')}</div>`).join('')}</div>`);
 const hoja=(id,t,h)=>`<div class="mail" id="${id}"><p style="font-size:14px;margin-bottom:12px"><span class="pdf">PDF</span> Documento de ejemplo</p><div class="faja">${t}</div><dl class="res" style="border:0;padding:0;margin:0 0 14px"><dt>Paciente</dt><dd>Pepito Suárez Pérez</dd><dt>Identificación</dt><dd>1234567890</dd><dt>Empresa</dt><dd>Tu empresa</dd><dt>Tipo de examen</dt><dd>Ingreso</dd><dt>Fecha</dt><dd>2026/11/10</dd></dl>${h}</div>`;
 const P={
-web:`<div class="web"><header><img src="img/logo-h.webp" alt="Entorno y Compañía"><button class="cta" id="b-cert">Certificados<br>y Citas</button></header><div class="foto"><b>Centro médico</b></div></div>`,
+web:`<div class="web"><header><img src="img/logo-h.webp" alt="Entorno y Compañía"><button class="cta" id="b-cert">Certificados<br>y Citas</button></header><div class="foto"></div></div>`,
 login:portal(`<div class="caja login"><div class="faja">Acceder</div>${campo('c-usu','Usuario','miempresa')}${campo('c-cla','Contraseña','••••••••')}<button class="pb" id="b-ent">Entrar</button></div>`),
 menu:menu('Certificados'),
 buscar:portal(buscador('Descarga de certificados','q')),

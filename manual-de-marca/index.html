@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Manual de marca · Entorno y Compañía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clínico y cálido, como una IPS rigurosa y cercana; aire, pocas tintas.
+   IDEA: un manual de marca impreso que se hojea: bandas de color de la propia marca.
+   PICTURE: el planeta (símbolo) en blanco sobre el degradado azul-verde, en la portada.
+   COLOUR and TYPE: azul pizarra domina, turquesa soporte, verde acento; todo en Lato.
+   LAYOUT: portada a sangre, índice en fila, secciones con láminas a ancho completo y fichas. */
+:root{color-scheme:light dark;--bg:light-dark(#F9F9F7,#0b1f27);--soft:light-dark(#ffffff,#12303a);--ink:light-dark(#22323a,#e4eef0);--mut:light-dark(#4d626b,#a9bfc5);--az:light-dark(#2C4B5B,#7fb8c9);--ve:light-dark(#129365,#3fc995);--line:light-dark(#d5dedc,#24464f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lato,Arial,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:900;color:var(--az);margin-bottom:12px}
+h3{font-size:22px;font-weight:700;color:var(--ve);margin:34px 0 8px}
+p{margin:0 0 14px;max-width:70ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--soft)}
+.hero{background:linear-gradient(120deg,#2C4B5B 0%,#0F6576 45%,#22AD43 100%);color:#fff;position:relative;overflow:hidden;padding-block:clamp(48px,8vw,110px)}
+.hero .planet{position:absolute;right:-6vw;top:50%;transform:translateY(-50%);width:min(56vw,620px);opacity:.16;filter:brightness(0) invert(1)}
+.hero .logo{width:min(520px,80vw);display:block;margin-bottom:clamp(28px,5vw,56px)}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:900;letter-spacing:-.01em}
+.hero p{font-size:clamp(17px,2vw,21px);max-width:44ch;opacity:.95;margin-top:14px}
+.hero .meta{font-size:14px;opacity:.85;margin-top:22px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--az);text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:22px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.lead{font-size:20px;color:var(--mut);max-width:62ch}
+.plate{margin:18px 0 6px;background:#fff;border-radius:16px;padding:clamp(10px,2vw,22px);border:1px solid var(--line)}
+.plate img{display:block;width:100%;height:auto;border-radius:8px}
+.cap{font-size:14px;color:var(--mut);margin-top:6px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.alt .card{background:var(--bg)}
+.card b{display:block;color:var(--az);font-size:18px;margin-bottom:4px}
+.quote{font-size:clamp(22px,3vw,30px);font-weight:300;color:var(--az);border-left:6px solid var(--ve);padding-left:20px;margin:10px 0 22px;max-width:40ch}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:15px}
+th{background:#2C4B5B;color:#fff;text-align:start;padding:10px 12px;font-weight:700}
+td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
+.sw{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:16px}
+.chip{border-radius:16px;color:#fff;padding:20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.chip strong{font-size:22px}.chip span{font-size:14px;opacity:.95;display:block}
+.chip button{align-self:flex-start;margin-top:10px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:8px 14px;font:700 14px Lato,sans-serif;min-height:40px;cursor:pointer}
+.grad{height:90px;border-radius:16px;background:linear-gradient(90deg,#0F6576,#22AD43);margin-top:16px}
+.type{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.spec{background:var(--soft);border-radius:16px;padding:24px}
+.spec .big{font-size:clamp(48px,7vw,72px);line-height:1;color:var(--az)}
+.spec .abc{font-size:28px;margin:10px 0}
+.ok,.no{list-style:none;padding:0;margin:0}
+.ok li,.no li{padding:6px 0 6px 28px;position:relative}
+.ok li::before{content:"✓";position:absolute;left:0;color:var(--ve);font-weight:900}
+#fotografia h4{color:var(--az);font-size:21px;font-weight:900;margin:28px 0 6px}
+#fotografia .card ul:not(.ok):not(.no){margin:6px 0 0;padding-left:20px}
+#fotografia .card ul:not(.ok):not(.no) li{padding:3px 0}
+.no li::before{content:"✕";position:absolute;left:0;color:#c62828;font-weight:900}
+.levels{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:14px}
+.lv{border-radius:16px;padding:22px;color:#fff}
+.lv h4{margin:0 0 6px;font-size:24px;font-weight:900}
+.dl{background:linear-gradient(120deg,#2C4B5B,#0F6576 50%,#22AD43);color:#fff}
+.dl h2{color:#fff}.dl p{color:#fff}
+.lock{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:24px;max-width:620px}
+.lock form{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.lock input{flex:1 1 220px;font:16px Lato,sans-serif;padding:12px 14px;border-radius:12px;border:0;min-height:46px;color:#0b1f27;background:#fff}
+.btn{font:900 16px Lato,sans-serif;padding:12px 20px;border-radius:12px;border:0;min-height:46px;cursor:pointer;background:#fff;color:#0D627B}
+.btn:focus-visible,.lock input:focus-visible,.chip button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.files{display:none;gap:14px;flex-wrap:wrap;margin-top:18px}
+.files.on{display:flex}
+.msg{min-height:24px;margin-top:10px;font-weight:700}
+.deep{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.dc{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dch{color:#fff;padding:18px 20px}.dch span{display:block;font-size:13px;font-weight:700;text-transform:uppercase;opacity:.9}.dch strong{display:block;font-size:22px;font-weight:900}.dch em{font-style:normal;font-size:14px;opacity:.9}
+.dc dl{margin:0;padding:14px 20px}.dc dt{font-weight:700;color:var(--az);font-size:14px;margin-top:8px}.dc dd{margin:2px 0 0;font-size:15px}
+details.gu{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:12px 0}
+details.gu summary{cursor:pointer;font-weight:900;color:var(--az);font-size:18px;padding:16px 0;min-height:44px}
+details.gu h4{color:var(--ve);margin:16px 0 4px;font-size:16px}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--az)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.hero .planet{animation:spin 120s linear infinite}@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header class="band hero">
+  <img class="planet" src="img/simbolo.webp" alt="">
+  <div class="wrap" style="position:relative">
+    <img class="logo" src="img/logo_h_blanco.webp" alt="Entorno y Compañía, la IPS de las Buenas Empresas">
+    <h1>Manual de marca</h1>
+    <p>Cómo se ve, cómo se escribe y cómo suena Entorno y Compañía, para que cada pieza, de una cotización a un estado de WhatsApp, sea reconocible y clara.</p>
+    <div class="meta">Versión 4 · diciembre de 2026 · Simoné Consultoría</div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#adn">ADN</a><a href="#nombre">Nombre</a><a href="#logo">Logo</a><a href="#minimos">Tamaños mínimos</a><a href="#incorrectos">Usos incorrectos</a><a href="#huoli">Huoli (premium)</a><a href="#colores">Colores</a><a href="#tipografia">Tipografía</a><a href="#graficos">Elementos gráficos</a><a href="#fotografia">Fotografía</a><a href="#personalidad">Personalidad</a><a href="#tono">Tono y guiones</a><a href="#eslogan">Eslogan</a><a href="#aplicaciones">Aplicaciones</a><a href="#descargas">Descargas</a>
+</nav>
+
+<section class="band" id="adn"><div class="wrap">
+  <h2>1. ADN de marca</h2>
+  <p class="quote">Cuidar la salud de las personas que trabajan, llevando la prevención de la norma al autocuidado.</p>
+  <p>Entorno y Compañía nació en 1997 como IPS de salud laboral. En 29 años pasó del cumplimiento en Seguridad y Salud en el Trabajo (SST) a la medicina de estilo de vida, base del programa premium Huoli.</p>
+  <div class="grid">
+    <div class="card"><b>Misión</b><p>Nos dedicamos a la prestación de servicios de salud humana enfocada en el asesoramiento y capacitación, en el ámbito de seguridad y salud en el trabajo, medicina del trabajo y laboral, Medicina familiar y del estilo de vida en la comunidad laboral y sus familias en modalidad intramural, extramural, telemedicina y en red nacional con apoyo de aliados estratégicos que cumplen con altos estándares de calidad para garantizar las necesidades y superar las expectativas de nuestros clientes.</p><p>Con un compromiso inquebrantable con la seguridad y el bienestar, que promuevan cambios culturales hacia la prevención y ofreciendo servicios integrales junto con una gestión integral efectiva Con tecnología innovadora y un equipo de profesionales comprometidos que permita la consolidación de nuestra organización en el tiempo.</p><span class="cap">FOR.DIE.020 Misión, versión 6, 18 de octubre de 2026</span></div>
+    <div class="card"><b>Visión</b><p>Nos proyectamos al 2026 como líderes indiscutibles en el ámbito de la evaluación de la aptitud laboral, siendo reconocidos por nuestro compromiso inquebrantable con valores arraigados en la ética y el compromiso con la excelencia.</p><p>Visualizamos un futuro donde nuestra labor contribuya significativamente a la reducción de riesgos laborales y a la promoción de ambientes de trabajo saludables, seguros y productivos.</p><p>Innovaremos con servicios de medicina familiar y de estilo de vida que impacten en la transformación y calidad de vida de las personas.</p><span class="cap">FOR.DIE.026 Visión, versión 7, 18 de octubre de 2026</span></div>
+  </div>
+  <h3>Valores</h3>
+  <p>Los valores corporativos de Entorno y Compañía, articulados con el ADN del Modelo 5E.</p>
+  <table class="stack"><thead><tr><th>Valor</th><th>Qué significa en nuestra IPS</th><th>Cómo se refleja en la marca</th></tr></thead><tbody>
+    <tr><td><strong>Compromiso</strong> con la prevención</td><td>Cuidamos la salud de cada trabajador antes de que aparezca la enfermedad: cumplimos lo que prometemos a empresas y pacientes, y vivimos el autocuidado que promovemos</td><td>Comunicación que anticipa qué hacer antes de que aparezca el riesgo; hábitos saludables reales, también los del equipo</td></tr>
+    <tr><td><strong>Respeto</strong> por cada persona y cada rol</td><td>El paciente vive la atención desde la recepción hasta el informe: respetamos su dignidad, su intimidad y su tiempo, y valoramos por igual a cada compañero</td><td>Imágenes y textos que muestran a todo el equipo, no solo a los médicos</td></tr>
+    <tr><td><strong>Excelencia</strong> en cada resultado</td><td>Cada examen, muestra y concepto médico decide sobre la salud y el trabajo de una persona: seguimos los protocolos, cumplimos la norma de calidad en salud y aprendemos de cada error</td><td>Rigor técnico verificable: normas, protocolos y cifras reales</td></tr>
+    <tr><td><strong>Transparencia</strong> con ética clínica</td><td>Un resultado o un concepto médico nunca se ajusta para complacer: decimos la verdad, protegemos la confidencialidad de la historia clínica y reportamos los eventos</td><td>Mensajes verificables, sin promesas que no podamos cumplir</td></tr>
+    <tr><td><strong>Actitud de servicio</strong> con calidez</td><td>Quien llega a un examen suele llegar con ansiedad: lo recibimos con calidez, le explicamos en palabras sencillas y lo acompañamos hasta resolver</td><td>Rigor técnico explicado en palabras sencillas, con calidez</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="band alt" id="nombre"><div class="wrap">
+  <h2>2. Nuestra identidad</h2>
+  <h3>2.1 Nombre</h3>
+  <p>El nombre oficial es <strong>Entorno y Compañía</strong>, en mayúsculas cuando va como título: ENTORNO Y COMPAÑÍA. Es un solo nombre para todos los servicios y canales.</p>
+  <p class="quote">Lo que se debe cuidar es el entorno laboral. Como asesores de entornos, la empresa acompaña a las empresas.</p>
+  <div class="grid">
+    <div class="card"><b>Entorno</b>El entorno laboral es un factor protector de la salud. Es lo que cuidamos.</div>
+    <div class="card"><b>Compañía</b>La empresa está en compañía de sus clientes: acompaña sus procesos de salud y promueve el autocuidado.</div>
+  </div>
+  <table class="stack"><thead><tr><th>Situación</th><th>Así sí</th><th>Así no</th></tr></thead><tbody>
+    <tr><td>Textos, documentos y correos</td><td>Entorno y Compañía · ENTORNO Y COMPAÑÍA</td><td>Entorno &amp; Cía · EyC · Entorno IPS · Entorno</td></tr>
+    <tr><td>Dentro del logo</td><td>ENTORNO &amp; COMPAÑÍA (el «&amp;» es parte del dibujo)</td><td>Reescribir el logo con otra letra</td></tr>
+    <tr><td>Web y redes</td><td>entornoycia.co solo como dirección</td><td>«entornoycia» como nombre de marca</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="band" id="logo"><div class="wrap">
+  <h3 style="margin-top:0">2.2 Logo</h3>
+  <p><strong>El símbolo es un planeta.</strong> Representa el entorno laboral como factor protector que rodea a las personas. Dentro, la «e» de Entorno y la «c» de Compañía se entrelazan: la empresa acompaña los procesos de salud de sus clientes. El degradado del azul al verde expresa el paso del cuidado técnico al autocuidado.</p>
+  <div class="plate"><img src="img/logotipos.webp" alt="Logo vertical, símbolo, logo horizontal y logotipo con descriptor" loading="lazy"></div>
+  <h3>Estructura</h3>
+  <p>La construcción usa un módulo <strong>x</strong>, igual a la altura de la letra E del logotipo. Vertical: símbolo de 6x, separación de 1x, logotipo de 15,6x de ancho. Horizontal: símbolo de 3,6x de alto y 0,65x de separación.</p>
+  <div class="plate"><img src="img/estructura.webp" alt="Retícula de construcción del logo vertical" loading="lazy"></div>
+  <div class="plate"><img src="img/estructura_h.webp" alt="Proporciones del logo horizontal" loading="lazy"></div>
+  <h3>Variaciones</h3>
+  <table class="stack"><thead><tr><th>Variación</th><th>Cuándo usarla</th></tr></thead><tbody>
+    <tr><td>Vertical (principal)</td><td>Portadas, piezas cuadradas o verticales, avisos, uniformes</td></tr>
+    <tr><td>Horizontal</td><td>Encabezados, firmas de correo, web, cotizaciones, banners</td></tr>
+    <tr><td>Símbolo</td><td>Foto de perfil, favicon, sellos, marca de agua</td></tr>
+    <tr><td>Logotipo con descriptor</td><td>Espacios muy horizontales: bordes y pies de página</td></tr>
+  </tbody></table>
+  <h3>Versiones</h3>
+  <p>La versión a color sobre blanco es la preferida. El negativo va sobre azul pizarra, azul turquesa, el degradado o fotos oscuras; el monocromo, en sellos, bordados y fotocopias.</p>
+  <div class="plate"><img src="img/versiones.webp" alt="Versiones del logo: color, negativo, monocromo y escala de grises" loading="lazy"></div>
+  <div class="plate"><img src="img/sellos.webp" alt="Sellos del símbolo" loading="lazy"></div>
+  <h3>Área de reserva</h3>
+  <p>Alrededor del logo se deja libre un espacio igual a 1x por cada lado. Ahí no entra texto, borde, imagen ni otro logo.</p>
+  <div class="plate"><img src="img/reserva.webp" alt="Área de reserva del logo horizontal" loading="lazy"></div>
+</div></section>
+
+<section class="band alt" id="minimos"><div class="wrap">
+  <h3 style="margin-top:0">Tamaños mínimos en WhatsApp y redes</h3>
+  <p>La marca vive sobre todo en pantallas pequeñas. Los mínimos están pensados sobre lienzos de 1080 px de ancho; por debajo, el descriptor deja de leerse.</p>
+  <div class="plate"><img src="img/minimos.webp" alt="Ejemplos de foto de perfil, post e historia con el logo en tamaño mínimo" loading="lazy"></div>
+  <table class="stack"><thead><tr><th>Uso</th><th>Versión</th><th>Medida mínima</th></tr></thead><tbody>
+    <tr><td>Foto de perfil (WhatsApp Business, Instagram, Facebook, LinkedIn)</td><td>Sello del símbolo, sin texto</td><td>Archivo de 1080 × 1080 px; símbolo al 70 % del círculo</td></tr>
+    <tr><td>Imágenes por WhatsApp y posts (1080 × 1080 o 1080 × 1350 px)</td><td>Horizontal o vertical</td><td>Horizontal 300 px de ancho · vertical 220 px</td></tr>
+    <tr><td>Historias y estados (1080 × 1920 px)</td><td>Horizontal, de preferencia en negativo</td><td>360 px de ancho, fuera de las franjas de 250 px arriba y abajo</td></tr>
+    <tr><td>Marca de agua o esquina de video</td><td>Símbolo solo</td><td>64 px</td></tr>
+  </tbody></table>
+  <p>En foto de perfil nunca se usa el logo con texto: el círculo de la aplicación lo recorta.</p>
+</div></section>
+
+<section class="band" id="incorrectos"><div class="wrap">
+  <h3 style="margin-top:0">Usos incorrectos</h3>
+  <p>El logo se usa siempre desde los archivos originales.</p>
+  <div class="plate"><img src="img/incorrectos.webp" alt="Ocho usos incorrectos del logo" loading="lazy"></div>
+  <ul class="no">
+    <li>Deformar, estirar, rotar o reorganizar los elementos</li>
+    <li>Cambiar los colores o aplicar el degradado al logotipo</li>
+    <li>Agregar sombras, contornos, brillos o efectos</li>
+    <li>Usarlo sobre fondos sin contraste o fotos recargadas</li>
+    <li>Reescribir el nombre con otra tipografía o encerrarlo en marcos</li>
+  </ul>
+</div></section>
+
+<section class="band" id="huoli"><div class="wrap">
+  <h3 style="margin-top:0">Huoli: el servicio premium de Entorno y Compañía</h3>
+  <p class="quote">Huoli no es una marca aparte: es el servicio premium de Entorno y Compañía.</p>
+  <p>Es el nivel «Transformar» de la propuesta de valor, el que lleva a las empresas del cumplimiento al autocuidado con la medicina de estilo de vida. Por eso siempre se presenta bajo la marca madre.</p>
+  <div class="plate"><img src="img/huoli_arquitectura.webp" alt="Entorno y Compañía como marca madre con Cumplir, Gestionar y Transformar; Huoli es el servicio premium de Transformar. Firma conjunta de los dos logos." loading="lazy"></div>
+  <h3>El significado del corazón</h3>
+  <p>La O de HUOLI es un corazón formado por tres hojas que se superponen. Cada hoja es una parte de la promesa de la IPS, y juntas dicen que la salud integral se construye entre todos.</p>
+  <div class="plate"><img src="img/huoli_corazon.webp" alt="El corazón de Huoli: hoja aguamarina Entorno, hoja verde Compañía, hoja verde lima Persona" loading="lazy"></div>
+  <table class="stack"><thead><tr><th>Elemento</th><th>Qué representa</th></tr></thead><tbody>
+    <tr><td>Hoja aguamarina · Entorno</td><td>El entorno laboral como factor protector de la salud. Su tono nace del inicio del degradado del planeta.</td></tr>
+    <tr><td>Hoja verde · Compañía</td><td>El acompañamiento cercano de la IPS en cada proceso de salud de las empresas y sus trabajadores.</td></tr>
+    <tr><td>Hoja verde lima · Persona</td><td>El trabajador que decide cuidarse cada día. Es la hoja más luminosa porque habla de energía y vitalidad.</td></tr>
+    <tr><td>El corazón completo</td><td>El Cuidador del arquetipo: proteger y acompañar. Las hojas traen la medicina de estilo de vida y la huella verde.</td></tr>
+    <tr><td>El corazón en el centro</td><td>Ocupa el lugar de la O, en el centro del nombre: en Huoli la persona es el centro del programa.</td></tr>
+  </tbody></table>
+  <p><strong>Color:</strong> el verde Huoli #05664F es una versión más profunda del verde esmeralda de «&amp; COMPAÑÍA». Huoli nace del extremo verde del planeta, el del autocuidado.</p>
+  <div class="plate"><img src="img/huoli.webp" alt="Logo Huoli, versión con respaldo y versión en negativo" loading="lazy"></div>
+  <ul class="ok">
+    <li><strong>Firma conjunta:</strong> logo de Entorno y Compañía a la izquierda, línea divisoria y Huoli a la derecha, a la misma altura visual.</li>
+    <li><strong>Con respaldo:</strong> cuando la pieza no lleva el logo de la IPS, se usa la versión con «Un programa de Entorno y compañía».</li>
+    <li><strong>Misma identidad:</strong> Lato, la paleta y el tono del Cuidador y del Sabio. El degradado del corazón es su único color propio.</li>
+    <li>Las versiones de Huoli se descargan al final de esta página con el código de acceso.</li>
+  </ul>
+</div></section>
+
+<section class="band alt" id="colores"><div class="wrap">
+  <h3 style="margin-top:0">Colores corporativos</h3>
+  <p>Solidez profesional, confianza y vitalidad orgánica: una transición armónica entre tonos profundos y fríos que hablan de equilibrio y crecimiento. <strong>El azul es el protagonista</strong>; el verde evita la frialdad del azul corporativo tradicional con un toque botánico y regenerador.</p>
+  <div class="sw" id="sw"></div>
+  <div class="grad" role="img" aria-label="Intermedios del degradado del símbolo"></div>
+  <p class="cap">Intermedios del degradado del símbolo: #0F6576 → #22AD43. Neutros: blanco hueso #F9F9F7, gris claro #D0D2D4 y carbón #373435 (solo sello sobre negro).</p>
+<p style="margin-top:22px"><strong>La historia de la paleta.</strong> Los tres colores se leen como un recorrido, de lo más profundo a lo más vivo: el pizarra da la autoridad de la norma, el turquesa abre la conversación clara con la persona y el verde lleva al autocuidado. Es el mismo camino del degradado del planeta: del cuidado técnico a la vida saludable.</p>
+  <div class="deep">
+  <div class="dc"><div class="dch" style="background:#2C4B5B"><span>Ancla y autoridad</span><strong>Azul pizarra oscuro</strong><em>Petróleo apagado · #2C4B5B</em></div><dl><dt>Significado</dt><dd>Aporta seriedad, estructura, elegancia y profundidad. Da peso institucional sin la dureza del negro.</dd><dt>En salud</dt><dd>Respaldo científico, ética y estabilidad: detrás de cada concepto médico hay un sistema serio y verificable.</dd><dt>En el logo</dt><dd>Es el color del descriptor «La IPS de las Buenas Empresas».</dd><dt>Úselo en</dt><dd>Tipografías principales, textos largos en lugar del negro, encabezados, fondos oscuros, informes, uniformes administrativos y directivos.</dd><dt>Evítelo en</dt><dd>Grandes superficies de salas de espera o piezas para pacientes: equilibrarlo siempre con blanco hueso.</dd></dl></div>
+  <div class="dc"><div class="dch" style="background:#0D627B"><span>Puente y claridad</span><strong>Azul turquesa oscuro</strong><em>Azul cerúleo profundo · #0D627B</em></div><dl><dt>Significado</dt><dd>Conecta la sobriedad del pizarra con la frescura del verde. Confianza, serenidad, pensamiento claro y comunicación empática.</dd><dt>En salud</dt><dd>El color de la relación con el paciente: escucha activa, explicaciones claras, calma y orden clínico.</dd><dt>En el logo</dt><dd>Es el color de ENTORNO y del inicio del degradado del planeta: el entorno laboral que se cuida.</dd><dt>Úselo en</dt><dd>Navegación web, iconos médicos, señalética interna, comunicación con pacientes, uniformes asistenciales.</dd><dt>Evítelo en</dt><dd>Textos sobre verde: la combinación no tiene contraste suficiente.</dd></dl></div>
+  <div class="dc"><div class="dch" style="background:#129365"><span>Vitalidad y acción</span><strong>Verde esmeralda</strong><em>Verde bosque · #129365</em></div><dl><dt>Significado</dt><dd>Energía orgánica, renovación, bienestar y cercanía humana: el toque botánico y regenerador que evita la frialdad del azul corporativo.</dd><dt>En salud</dt><dd>Vida, recuperación y prevención: el paso del cumplimiento al autocuidado y a Huoli.</dd><dt>En el logo</dt><dd>Es el color de & COMPAÑÍA y del final del degradado: el acompañamiento que lleva al bienestar.</dd><dt>Úselo en</dt><dd>Botones de agendamiento, llamados a la acción, programas de prevención y bienestar, cifras destacadas, detalles de uniformes asistenciales.</dd><dt>Evítelo en</dt><dd>Fondos grandes y mensajes de alerta. Con texto blanco, solo en letra grande o negrita (contraste 3,9:1).</dd></dl></div>
+  </div>
+  <p class="cap">Contraste del texto blanco: sobre pizarra 9,3:1 y sobre turquesa 6,9:1 (cualquier tamaño); sobre verde 3,9:1 (solo títulos y botones).</p>
+  <h3>Estrategia de aplicación</h3>
+  <p>La paleta funciona en entornos médicos (señalética, historias clínicas, uniformes) y en canales comerciales y digitales (web, redes, papelería). Cada color tiene un rol fijo.</p>
+  <div class="plate"><img src="img/proporcion.webp" alt="Proporción de uso: 60 % neutros, 25 % azul pizarra, 10 % turquesa, 5 % verde" loading="lazy"></div>
+  <table class="stack"><thead><tr><th>Rol</th><th>Color</th><th>Uso</th></tr></thead><tbody>
+    <tr><td>Fondos y aire visual · 60 %</td><td>Blanco hueso #F9F9F7</td><td>Consultorios, documentos y plataformas: asepsia visual, calma y legibilidad sin el deslumbramiento del blanco puro</td></tr>
+    <tr><td>Dominante de marca · 25 %</td><td>Azul pizarra #2C4B5B</td><td>Encabezados, textos largos, logo en una tinta, uniformes administrativos y directivos</td></tr>
+    <tr><td>Soporte · 10 %</td><td>Azul turquesa #0D627B</td><td>Navegación, iconos médicos, señalética y comunicación con pacientes</td></tr>
+    <tr><td>Acento y acción · 5 %</td><td>Verde esmeralda #129365</td><td>Botones de citas, llamados a la acción, prevención y bienestar, detalles de uniformes asistenciales</td></tr>
+  </tbody></table>
+  <p class="cap">CMYK de referencia (FOGRA39). Antes de imprimir en volumen: prueba de color y Pantone con la imprenta.</p>
+</div></section>
+
+<section class="band" id="tipografia"><div class="wrap">
+  <h2>3. Elementos de expresión</h2>
+  <h3>3.1 Tipografía</h3>
+  <div class="type">
+    <div class="spec"><div class="cap">Principal · textos, documentos y web</div><div class="big" style="font-weight:700">Lato</div><div class="abc">Aa Bb Cc Ññ Áá 0123</div><p style="font-weight:300">Light · descriptor y citas</p><p>Regular · textos</p><p style="font-weight:700">Bold · subtítulos</p><p style="font-weight:900;margin:0">Black · cifras y títulos de documento</p></div>
+    <div class="spec" style="font-family:Montserrat,Arial,sans-serif"><div class="cap" style="font-family:Lato,sans-serif">Alterna · titulares de piezas y redes</div><div class="big" style="font-weight:700">Montserrat</div><div class="abc" style="font-weight:500">Aa Bb Cc Ññ Áá 0123</div><p style="font-weight:500">Medium · apoyos</p><p style="font-weight:700">Bold · titulares</p><p style="font-weight:800;margin:0">ExtraBold · portadas</p></div>
+  </div>
+  <p class="cap">Los documentos de la marca se escriben en Lato. Sin Lato disponible (correo, sistemas de terceros), use Arial.</p>
+</div></section>
+
+<section class="band alt" id="graficos"><div class="wrap">
+  <h3 style="margin-top:0">3.2 Elementos gráficos</h3>
+  <p>Los recursos gráficos se derivan del planeta. Uno por pieza es suficiente: arco de entorno como marco, marca de agua al 10–15 % y trazo de camino para unir etapas.</p>
+  <div class="plate"><img src="img/elementos.webp" alt="Arco de entorno, marca de agua y trazo de camino" loading="lazy"></div>
+  <h3>Iconografía</h3><p>30 iconos oficiales en cuatro grupos: los 6 pilares de la medicina de estilo de vida, 5 de servicios, 8 de la evaluación de capacidades por profesionales y 11 de hábitos de vida saludable. Línea continua y redondeada en azul turquesa y verde esmeralda, sobre círculo verde agua claro (#E6F1EE). Siempre con su círculo, al mismo tamaño entre sí y con un mínimo de 48 px; no se recolorean ni se mezclan con otros estilos. <a href="#descargas">El paquete completo se descarga con el código de acceso</a>.</p>
+  <div class="plate"><img src="img/iconos.webp" alt="Los 30 iconos oficiales por grupo" loading="lazy"></div>
+</div></section>
+
+<section class="band" id="fotografia"><div class="wrap">
+  <h3 style="margin-top:0">Fotografía y audiovisuales</h3>
+  <p><strong>Salud que se vive:</strong> personas reales, en su trabajo y en su vida, con luz natural. Es la prueba visible de lo que la marca promete. El Cuidador se ve en la cercanía y el trato; el Sabio, en espacios ordenados, equipos y profesionales que inspiran confianza. El paciente nunca es expuesto.</p>
+  <h4>Tres territorios fotográficos</h4>
+  <p>Toda foto de la marca pertenece a uno de ellos. Una pieza o campaña equilibra los tres según su objetivo.</p>
+  <p><strong>1. Cuidado clínico.</strong> Consulta, laboratorio, audiometría, visión, espirometría y medidas. El profesional en acción, con uniforme completo, y la persona atendida tranquila.</p>
+  <div class="plate"><img src="img/foto_clinica.webp" alt="Cuidado clínico: consulta, laboratorio, audiometría, visión y medidas" loading="lazy"></div>
+  <p class="cap">Cuidado clínico: rigor técnico con calidez humana.</p>
+  <p style="margin-top:18px"><strong>2. Huoli y hábitos.</strong> Yoga y pausas activas, meditación, alimentación consciente, talleres creativos y el jardín como entorno protector. Predominan el verde, la luz del día y los grupos.</p>
+  <div class="plate"><img src="img/foto_huoli.webp" alt="Huoli y hábitos: yoga, alimentación consciente, meditación y talleres" loading="lazy"></div>
+  <p class="cap">Huoli y hábitos: el autocuidado como experiencia compartida.</p>
+  <p style="margin-top:18px"><strong>3. Equipo y espacios.</strong> El equipo completo, la recepción con el logo, las salas de espera y los espacios de trabajo. Transmite trayectoria, orden y respaldo.</p>
+  <div class="plate"><img src="img/foto_equipo.webp" alt="Equipo y espacios de Entorno y Compañía" loading="lazy"></div>
+  <p class="cap">Equipo y espacios: la confianza que se ve.</p>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><b>Composición y encuadre</b><ul><li>Mezclar planos generales, medios y de detalle</li><li>Cámara a la altura de los ojos; vista cenital solo para grupos</li><li>Regla de tercios y aire para titular y logo</li><li>Gestos naturales, sin poses rígidas</li><li>Fondos ordenados, sin cables ni papeles</li></ul></div>
+    <div class="card"><b>Luz y color</b><ul><li>Luz natural o de día suave, sin flash directo</li><li>Balance de blancos neutro</li><li>La paleta está en la escena: uniformes, vegetación, sede</li><li>Edición suave: exposición, contraste, enderezado y recorte</li><li>Sin filtros de color, viñetas fuertes ni blanco y negro</li></ul></div>
+  </div>
+  <h4>Formatos y recortes</h4>
+  <p>Una foto se recorta al canal, nunca se estira. El círculo es un recurso propio porque repite el planeta del símbolo: se usa para retratos y fotos de apoyo.</p>
+  <div class="plate"><img src="img/foto_formatos.webp" alt="Recortes de una misma foto en 16:9, 1:1, 4:5, 9:16 y círculo" loading="lazy"></div>
+  <table class="stack" style="margin-top:12px"><thead><tr><th>Uso</th><th>Formato</th><th>Tamaño mínimo</th></tr></thead><tbody>
+    <tr><td>Presentaciones, web, YouTube y LinkedIn</td><td>16:9 horizontal</td><td>1920 × 1080 px</td></tr>
+    <tr><td>Feed de Instagram y Facebook</td><td>4:5 o 1:1</td><td>1080 × 1350 px</td></tr>
+    <tr><td>Historias y reels</td><td>9:16 vertical</td><td>1080 × 1920 px</td></tr>
+    <tr><td>Retratos del equipo</td><td>Círculo (desde un cuadrado)</td><td>800 × 800 px</td></tr>
+    <tr><td>Piezas impresas</td><td>Según la pieza</td><td>300 ppp al tamaño final</td></tr>
+  </tbody></table>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><b>Personas y privacidad</b><ul><li>Autorización de uso de imagen firmada antes de publicar (Ley 1581 de 2012)</li><li>Nunca historias clínicas, resultados ni pantallas con datos</li><li>Nombres del equipo solo con su autorización</li><li>Menores de edad solo con consentimiento escrito de sus acudientes</li></ul></div>
+    <div class="card"><b>Edición con inteligencia artificial</b><ul><li>Sí: mejorar luz, nitidez o resolución de una foto real</li><li>No: inventar personas, sedes, equipos o resultados</li><li>Revisar manos, rostros, textos y logos antes de publicar</li></ul></div>
+  </div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card"><b>Así sí</b><ul class="ok"><li>Equipo y clientes reales, con autorización firmada</li><li>Luz natural, azules y verdes limpios</li><li>Trabajo, movimiento, pausas, conversación</li><li>Uniforme completo e identificación visible</li><li>Fotos recortadas al formato del canal</li></ul></div>
+    <div class="card"><b>Así no</b><ul class="no"><li>Banco de imágenes obvio o de otros países</li><li>Agujas, sangre o dolor como protagonista</li><li>Filtros saturados o dramáticos</li><li>Datos de pacientes en documentos o pantallas</li><li>Fotos estiradas, pixeladas o con marcas ajenas</li></ul></div>
+  </div>
+  <p style="margin-top:16px"><strong>Video:</strong> 9:16 para reels e historias (15–45 s), 1:1 o 4:5 para el feed, 16:9 para web y LinkedIn. El mensaje en los primeros 3 segundos; subtítulos siempre en Lato Bold; sonido limpio y música con licencia; cierre de 2–3 s con el logo horizontal en negativo. Testimonios solo con autorización firmada.</p>
+  <p class="cap">Banco de fotografía: carpeta FOTOS ENTORNO de redes sociales. Antes de una nueva sesión, comparta esta guía con el fotógrafo.</p>
+</div></section>
+
+<section class="band" id="personalidad"><div class="wrap">
+  <h3 style="margin-top:0">3.3 Personalidad de marca</h3>
+  <p>Si Entorno y Compañía fuera una persona, sería <strong>una profesional de la salud rigurosa y cercana</strong>: dice la verdad con claridad, trata igual al gerente y al paciente, y practica lo que recomienda.</p>
+  <p class="quote">El Cuidador con rasgos del Sabio: el corazón y la mente de la atención.</p>
+  <div class="grid">
+    <div class="card"><b>El Cuidador · el corazón de la atención</b>Se enfoca en proteger, aliviar el sufrimiento y brindar seguridad emocional. En una IPS se traduce en humanización del servicio, trato digno y acompañamiento continuo al paciente y su familia en momentos de vulnerabilidad.</div>
+    <div class="card"><b>El Sabio · la mente clínica</b>Busca la verdad, el conocimiento y la excelencia basada en evidencia. Aporta credibilidad diagnóstica, actualización tecnológica, protocolos clínicos rigurosos y educación clara para que el paciente comprenda su estado de salud.</div>
+  </div>
+  <table class="stack"><thead><tr><th>Dimensión</th><th>Cómo se vive el arquetipo</th></tr></thead><tbody><tr><td>Tono de comunicación</td><td>Cercano, tranquilo y empático, pero preciso y sin tecnicismos innecesarios que confundan al paciente.</td></tr><tr><td>Experiencia del paciente</td><td>Procesos diseñados para reducir la ansiedad (tiempos claros, escucha activa) sumados a diagnósticos certeros y explicaciones pedagógicas.</td></tr><tr><td>Cultura organizacional</td><td>Equipos asistenciales y administrativos que priorizan tanto la vocación de servicio como la formación continua y la seguridad del paciente.</td></tr></tbody></table>
+  <h3>Matriz para el público doble (B2B y B2C)</h3>
+  <table class="stack"><thead><tr><th>Dimensión</th><th>Empresas (gerentes y líderes SST)</th><th>Trabajadores y pacientes</th></tr></thead><tbody><tr><td>Enfoque del Sabio</td><td>Cumplimiento legal riguroso, reducción de riesgos laborales, indicadores de productividad y conceptos de aptitud oportunos.</td><td>Educación clara sobre salud preventiva, resultados comprensibles y medicina basada en evidencia.</td></tr><tr><td>Enfoque del Cuidador</td><td>Aliado estratégico que alivia la carga operativa del SG-SST y protege el capital humano de la organización.</td><td>Trato cálido, ágil y sin fricciones durante los exámenes, con motivación para adoptar hábitos saludables (Huoli).</td></tr><tr><td>Mensaje clave</td><td>«Rigor técnico en SST con calidez humana para la tranquilidad de su empresa».</td><td>«Cuidamos tu salud hoy y te damos herramientas para transformar tus hábitos de vida».</td></tr></tbody></table>
+  <div class="grid">
+    <div class="card"><b>Es</b>Experta, confiable, cercana, respetuosa, preventiva, coherente y clara.</div>
+    <div class="card"><b>No es</b>Fría, complaciente, alarmista, moralista ni técnica en exceso.</div>
+  </div>
+</div></section>
+
+<section class="band alt" id="tono"><div class="wrap">
+  <h3 style="margin-top:0">3.4 Tono de comunicación</h3>
+  <p class="quote">Cercano, tranquilo y empático, pero preciso.</p>
+  <table class="stack"><thead><tr><th>Atributo</th><th>Así sí</th><th>Así no</th></tr></thead><tbody>
+    <tr><td>Riguroso</td><td>«Cumplimos la Resolución 3100 de 2019»</td><td>«Los mejores del país en todo»</td></tr>
+    <tr><td>Cercano</td><td>«Te explicamos cada examen en palabras sencillas»</td><td>«Según el protocolo, el usuario debe…»</td></tr>
+    <tr><td>Claro</td><td>«Exámenes ocupacionales en 68 ciudades y municipios»</td><td>«Soluciones integrales de valor agregado»</td></tr>
+  </tbody></table>
+  <p><strong>Regla de trato: tuteamos siempre, con amabilidad y respeto.</strong> Vale para personas y empresas, y en todos los canales: WhatsApp, correo, formulario de solicitud, mensajes del panel comercial, cotizaciones, tarifarios, portafolios, Instagram, LinkedIn y Facebook. Decimos «te», «tu empresa», «tu equipo»; nunca «usted» ni «su». Una idea por frase, sin tecnicismos innecesarios y sin miedo como argumento. Al hablar y escribir decimos «Entorno y Compañía»: el «&amp;» solo vive dentro del logo.</p>
+  <h3>Guiones de atención</h3>
+  <p><strong>El Cuidador acoge, el Sabio aclara y el Cuidador cierra.</strong> Los guiones son una guía de tono, no un libreto: cada persona los dice con sus palabras y conserva ese orden. Lo que va entre corchetes se reemplaza en cada caso.</p>
+  <details class="gu"><summary>1. Recepción y admisiones (presencial y WhatsApp)</summary><p><strong>Objetivo:</strong> Reducir la ansiedad del trabajador que viene a un examen médico (ingreso, periódico o retiro) con un trato amable e instrucciones claras y ordenadas.</p><h4>A. Bienvenida presencial en la sede</h4><table class="stack"><thead><tr><th>Arquetipo</th><th>Qué decir</th></tr></thead><tbody><tr><td>Cuidador · acogida</td><td>«¡Buenos días, [nombre]! Bienvenido a Entorno y Compañía. Qué gusto tenerte aquí. Mi nombre es [nombre del asesor] y te voy a acompañar en tu ingreso».</td></tr><tr><td>Sabio · claridad y proceso</td><td>«Hoy vamos a realizar tu evaluación de [ingreso / control / retiro] para [empresa]. El recorrido tiene [número] pasos: [ej. laboratorio, optometría y medicina ocupacional] y tomará aproximadamente [tiempo estimado]».</td></tr><tr><td>Cuidador · cierre y tranquilidad</td><td>«Te entrego este turno; por favor toma asiento en la sala. Si tienes alguna duda o necesitas algo mientras esperas, estoy aquí para ayudarte».</td></tr></tbody></table><h4>B. Confirmación de cita por WhatsApp o teléfono</h4><table class="stack"><thead><tr><th>Arquetipo</th><th>Qué decir</th></tr></thead><tbody><tr><td>Cuidador + Sabio</td><td>«Hola, [nombre], te saludamos de Entorno y Compañía IPS. Queremos que tu atención de mañana sea rápida y tranquila. Tu cita para [empresa] es a las [hora] en [dirección]».</td></tr><tr><td>Sabio · instrucción simple</td><td>«Para que tus resultados sean confiables, recuerda: [preparación según los exámenes, ej. ayuno de 8 a 10 horas], traer tu documento de identidad original y tus gafas si las usas».</td></tr><tr><td>Cuidador · cierre</td><td>«¡Te esperamos para cuidar tu salud!»</td></tr></tbody></table></details><details class="gu"><summary>2. Médicos ocupacionales y especialistas (en consultorio)</summary><p><strong>Objetivo:</strong> Que la consulta no se sienta como un trámite frío: el médico valida emocionalmente al paciente y traduce los hallazgos en consejos prácticos de estilo de vida.</p><h4>A. Apertura de la consulta</h4><table class="stack"><thead><tr><th>Arquetipo</th><th>Qué decir</th></tr></thead><tbody><tr><td>Cuidador</td><td>«Hola, [nombre], pasa y ponte cómodo. Soy el doctor / la doctora [apellido]. Más allá de cumplir con el requisito para [empresa], este espacio es para revisar cómo estás y ayudarte a cuidar tu bienestar».</td></tr></tbody></table><h4>B. Si todo está bien</h4><table class="stack"><thead><tr><th>Arquetipo</th><th>Qué decir</th></tr></thead><tbody><tr><td>Sabio</td><td>«Tus exámenes muestran que estás en muy buenas condiciones para desempeñar tu labor».</td></tr><tr><td>Cuidador</td><td>«Para mantener este buen ritmo y prevenir desgastes a futuro, te sugiero enfocarte en [hábito específico, ej. pausas visuales o hidratación]».</td></tr></tbody></table><h4>C. Si hay una alerta de salud o restricción</h4><table class="stack"><thead><tr><th>Arquetipo</th><th>Qué decir</th></tr></thead><tbody><tr><td>Cuidador · contención</td><td>«Quiero explicarte con calma lo que encontramos en tu examen de [ej. tensión arterial / audiometría], porque detectarlo a tiempo es la mejor forma de cuidarte».</td></tr><tr><td>Sabio · sin tecnicismos</td><td>«Este valor indica que [explicación sencilla]. Esto no significa que no puedas trabajar, pero sí requiere que ajustemos [recomendación o seguimiento con la EPS] para proteger tu salud».</td></tr><tr><td>Cuidador + Sabio · Huoli</td><td>«Desde nuestro enfoque de hábitos saludables, empezar con pequeños cambios como [acción concreta] te ayudará mucho. ¿Te parece si lo revisamos juntos?»</td></tr></tbody></table></details><details class="gu"><summary>3. Asesores comerciales (empresas y líderes SST)</summary><p><strong>Objetivo:</strong> Posicionar a Entorno y Compañía como aliado estratégico con 29 años de respaldo que alivia la carga del área de SST, no como proveedor de certificados baratos.</p><h4>A. Primer contacto o prospección</h4><table class="stack"><thead><tr><th>Arquetipo</th><th>Qué decir</th></tr></thead><tbody><tr><td>Sabio · autoridad y trayectoria</td><td>«Hola, [nombre], te hablo de Entorno y Compañía IPS. Llevamos 29 años ayudando a empresas en Colombia a blindar su gestión en Seguridad y Salud en el Trabajo con rigor técnico y diagnósticos confiables».</td></tr><tr><td>Cuidador · empatía con su dolor</td><td>«Sabemos que coordinar exámenes ocupacionales, evitar reprocesos y lograr que los colaboradores realmente adopten hábitos saludables suele quitarle mucho tiempo a tu equipo».</td></tr><tr><td>Cuidador + Sabio · propuesta de valor</td><td>«Por eso unimos el cumplimiento normativo del SG-SST con la medicina de estilo de vida, a través de nuestro programa Huoli. Así ustedes tienen tranquilidad legal y sus equipos ganan bienestar real. ¿Tienes 10 minutos esta semana para mostrarte cómo lo hacemos?»</td></tr></tbody></table><h4>B. Objeción por precio: «otra IPS nos cobra menos por examen»</h4><table class="stack"><thead><tr><th>Arquetipo</th><th>Qué decir</th></tr></thead><tbody><tr><td>Cuidador · validación</td><td>«Entiendo perfectamente que optimizar el presupuesto de SST es clave para tu área».</td></tr><tr><td>Sabio · riesgo y valor</td><td>«La diferencia está en el respaldo detrás del concepto médico. Un examen superficial puede salir más barato hoy, pero un diagnóstico impreciso o una entrega tardía genera reprocesos, ausentismo o riesgos legales para la empresa».</td></tr><tr><td>Cuidador + Sabio · cierre</td><td>«Con nosotros no solo pagas un certificado: cuentas con 29 años de experiencia clínica, entrega oportuna de resultados en plataforma y herramientas de prevención para reducir el ausentismo de tu equipo a mediano plazo».</td></tr></tbody></table></details>
+</div></section>
+
+<section class="band alt" id="eslogan"><div class="wrap">
+  <h3 style="margin-top:0">3.5 Eslogan y propuesta de valor</h3>
+  <p class="quote">La IPS de las Buenas Empresas</p>
+  <p>Eslogan actual. Forma parte del logo como descriptor y puede cerrar piezas y firmas de correo. Frase de marca para el equipo: «Calidad técnica y calidez humana», el Cuidador y el Sabio en cuatro palabras.</p>
+  <p><strong>Propuesta de valor:</strong> Entorno y Compañía cuida el entorno laboral como factor protector y acompaña a las empresas en los procesos de salud de su gente: asegura el cumplimiento en SST con rigor técnico y promueve el autocuidado con la medicina de estilo de vida, con un equipo cercano en 68 ciudades y municipios.</p>
+  <div class="levels">
+    <div class="lv" style="background:#2C4B5B"><h4>Cumplir</h4>Exámenes ocupacionales y laboratorio clínico. Tranquilidad jurídica y decisiones seguras.</div>
+    <div class="lv" style="background:#0D627B"><h4>Gestionar</h4>Asesoría y capacitación del SG-SST. Un sistema que funciona y previene.</div>
+    <div class="lv" style="background:#129365"><h4>Transformar</h4>Huoli, medicina de estilo de vida. Trabajadores más sanos y cultura de autocuidado.</div>
+  </div>
+  <div class="plate" style="max-width:420px;margin-top:24px"><img src="img/aplicacion_post.webp" alt="Ejemplo de pieza para redes" loading="lazy"></div>
+  <p class="cap">Ejemplo de aplicación: degradado, marca de agua, titular en Montserrat y texto en Lato.</p>
+</div></section>
+
+<section class="band" id="aplicaciones"><div class="wrap">
+  <h2>4. Usos y aplicaciones</h2>
+  <p class="lead">Así se ve la marca en las piezas de uso diario. Nombres y datos de contacto son de ejemplo.</p>
+  <h3>Tarjeta personal</h3><p>9 × 5,5 cm. Frente en azul pizarra con degradado al turquesa y logo en negativo; reverso en blanco hueso con nombre en Lato Black, cargo en turquesa y acento verde.</p>
+  <div class="plate"><img src="img/app_tarjeta.webp" alt="Tarjeta personal, frente y reverso" loading="lazy"></div>
+  <h3>Membrete y sobre</h3><p>Membrete carta con logo horizontal arriba y datos en el pie. Sobre americano de 24 × 10,5 cm, reverso en azul pizarra con solapa turquesa.</p>
+  <div class="plate"><img src="img/app_papeleria.webp" alt="Membrete y sobre" loading="lazy"></div>
+  <h3>Plantilla de presentación</h3><p>16:9 con portada, separador de sección, contenido y cierre con llamado a la acción en verde.</p>
+  <div class="plate"><img src="img/app_presentacion.webp" alt="Cuatro diapositivas de la plantilla" loading="lazy"></div>
+  <h3>Camiseta tipo polo</h3><p>Azul pizarra para personal administrativo y directivo; blanco hueso para comercial y eventos. Logo bordado en el pecho izquierdo y símbolo en la manga.</p>
+  <div class="plate"><img src="img/app_polo.webp" alt="Dos camisetas tipo polo" loading="lazy"></div>
+  <h3>Gorra</h3><p>Institucional en azul pizarra con visera turquesa; de bienestar y eventos en blanco hueso con visera verde.</p>
+  <div class="plate"><img src="img/app_gorra.webp" alt="Dos gorras" loading="lazy"></div>
+  <h3>Uniforme de enfermería</h3><p>Azul turquesa con ribetes verdes y pantalón azul pizarra; variante clara en blanco. Carné de 5,4 × 8,6 cm con cinta verde.</p>
+  <div class="plate"><img src="img/app_enfermeria.webp" alt="Uniformes de enfermería y carné" loading="lazy"></div>
+  <h3>Botón</h3><p>5,6 cm para eventos, jornadas de salud y la campaña de autocuidado «Yo cuido mi entorno».</p>
+  <div class="plate"><img src="img/app_boton.webp" alt="Tres botones" loading="lazy"></div>
+</div></section>
+
+<section class="band dl" id="descargas"><div class="wrap">
+  <h2>Descargas del logo</h2>
+  <p>Los logos de Entorno y Compañía y de Huoli (PNG con fondo transparente) son de uso restringido. Ingrese el código de acceso que le entregó Entorno y Compañía.</p>
+  <div class="lock">
+    <form id="f" autocomplete="off">
+      <label for="code" style="flex-basis:100%;font-weight:700">Código de acceso</label>
+      <input id="code" type="password" required aria-describedby="msg">
+      <button class="btn" type="submit">Desbloquear</button>
+    </form>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="files" id="files">
+      <button class="btn" data-k="vertical">Logo vertical · PNG</button>
+      <button class="btn" data-k="horizontal">Logo horizontal · PNG</button>
+      <button class="btn" data-k="huoli">Logo Huoli · PNG</button>
+      <button class="btn" data-k="huoli-respaldo">Huoli con respaldo · PNG</button>
+      <button class="btn" data-k="iconos">Paquete de 30 iconos · ZIP</button>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Manual de marca de Entorno y Compañía · versión 4 · diciembre de 2026. Elaborado por Simoné Consultoría. Pendientes: prueba de color para impresión y datos reales de contacto.</div></footer>
+
+<script>
+{
+const colors=[
+ ['Azul pizarra oscuro','#2C4B5B','44 · 75 · 91','85 · 49 · 35 · 51','Ancla y autoridad. Seriedad, estructura, elegancia y profundidad.'],
+ ['Azul turquesa oscuro','#0D627B','13 · 98 · 123','88 · 36 · 26 · 38','Puente y claridad. Confianza, serenidad y comunicación empática.'],
+ ['Verde esmeralda','#129365','18 · 147 · 101','82 · 5 · 72 · 16','Vitalidad y acción. Energía orgánica, renovación y bienestar.'],
+];
+const sw=document.getElementById('sw');
+sw.innerHTML=colors.map(c=>`<div class="chip" style="background:${c[1]}"><div><strong>${c[0]}</strong><span>${c[4]}</span></div><div><span>HEX ${c[1]}</span><span>RGB ${c[2]}</span><span>CMYK ${c[3]}</span><button type="button" data-hex="${c[1]}">Copiar HEX</button></div></div>`).join('')
+ +`<div class="chip" style="background:#F9F9F7;color:#2C4B5B;border:1px solid #d5dedc"><div><strong>Blanco hueso</strong><span>Base de fondos: 60 %</span></div><div><span>HEX #F9F9F7</span><span>RGB 249 · 249 · 247</span><button type="button" data-hex="#F9F9F7" style="color:#2C4B5B;border-color:#2C4B5B">Copiar HEX</button></div></div>`;
+sw.addEventListener('click',async e=>{const b=e.target.closest('button[data-hex]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hex);b.textContent='Copiado';}catch(_){b.textContent=b.dataset.hex;}setTimeout(()=>b.textContent='Copiar HEX',1600);});
+
+const names={vertical:'Entorno_y_Compania_logo_vertical.png',horizontal:'Entorno_y_Compania_logo_horizontal.png',huoli:'Huoli_logo.png','huoli-respaldo':'Huoli_logo_con_respaldo.png',iconos:'Iconos_Entorno_y_Compania.zip'};
+const files={};let dl=null,unlocked=null;
+const msg=document.getElementById('msg'),box=document.getElementById('files');
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function decrypt(k,code){
+  const r=await fetch(`enc/${k}.json`);const j=await r.json();
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.salt),iterations:j.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},key,b64(j.ct))]);
+}
+document.getElementById('f').addEventListener('submit',async e=>{
+  e.preventDefault();const code=document.getElementById('code').value.trim();
+  msg.textContent='Verificando…';
+  try{
+    for(const k of ['vertical','horizontal','huoli','huoli-respaldo'])files[k]=await decrypt(k,code);
+    unlocked=code;
+    msg.textContent='Código correcto. Elija el archivo.';box.classList.add('on');
+  }catch(_){msg.textContent='El código no es válido. Revíselo e intente de nuevo.';box.classList.remove('on');}
+});
+box.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-k]');if(!b)return;
+  if(!files[b.dataset.k]){if(!unlocked)return;msg.textContent='Preparando el paquete…';try{files[b.dataset.k]=await decrypt(b.dataset.k,unlocked);}catch(_){msg.textContent='No se pudo preparar el archivo. Intente de nuevo.';return;}}
+  if(!dl){const u=URL.createObjectURL(files[b.dataset.k]);const a=document.createElement('a');a.href=u;a.download=names[b.dataset.k];document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent='Descarga iniciada.';return;}
+  try{await dl.save({filename:names[b.dataset.k],data:files[b.dataset.k]});msg.textContent='Archivo enviado a su equipo.';}
+  catch(err){const c=err&&err.code;msg.textContent=c==='declined'?'Descarga cancelada.':c==='rate_limited'?'Espere un momento e intente de nuevo.':c==='host_unavailable'?'Abra el manual en un navegador o computador para descargar.':'La descarga no está disponible en esta vista.';}
+});
+(async()=>{try{dl=window.claude?await window.claude.use('downloads'):null;}catch(_){dl=null;}})();
+}
+</script>
+</body>
+</html>

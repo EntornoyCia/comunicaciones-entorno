@@ -11,10 +11,13 @@ Páginas de los servicios de Entorno y Compañía.
 | `personas/` | Portafolio para personas |
 | `salud-mental/` | Portafolio de salud mental |
 | `biomecanico/` | Portafolio de riesgo biomecánico |
+| `manual-de-marca/` | Manual de marca; las descargas de logos están cifradas y piden código de acceso |
+| `adn/` | Modelo 5E, guía de inducción y reinducción |
 
 ## Para tener en cuenta
 
 - Este repositorio es público. No subir solicitudes, exportaciones del panel ni datos de pacientes o clientes.
+- No escribir en ningún archivo el código de acceso a las descargas del manual.
 - El panel guarda las solicitudes en el navegador de cada computador. No pasan de un equipo ni de una dirección a otra: hay que exportarlas antes de un cambio.
 - Los formularios envían las solicitudes por correo a gestioncomercial@entornoycia.co mediante FormSubmit.
 

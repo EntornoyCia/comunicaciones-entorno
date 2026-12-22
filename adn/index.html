@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Modelo 5E · Entorno y Compañía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clínico y cálido; la guía de cultura que recibe cada colaborador en su inducción.
+   IDEA: un cuadernillo de inducción impreso, hermano del manual de marca: mismas bandas, mismo planeta.
+   PICTURE: el trazo de camino con las cinco estaciones del Modelo 5E, sobre el degradado de la marca.
+   COLOUR: blanco hueso 60 %, azul pizarra domina, turquesa soporte, verde esmeralda como acento.
+   TYPE: Lato en todo (Black para títulos, Light para citas).
+   LAYOUT: portada a sangre con logo, título y camino; índice en fila; cinco capítulos en bandas alternas. */
+:root{color-scheme:light dark;--bg:light-dark(#F9F9F7,#0b1f27);--soft:light-dark(#ffffff,#12303a);--ink:light-dark(#22323a,#e4eef0);--mut:light-dark(#4d626b,#a9bfc5);--az:light-dark(#2C4B5B,#8cc3d3);--tq:light-dark(#0D627B,#6cc0d6);--ve:light-dark(#129365,#3fc995);--line:light-dark(#d5dedc,#24464f);--tag:light-dark(#fff4d6,#3a3220);--tagi:light-dark(#7a5300,#f2cf7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:900;color:var(--az);margin-bottom:14px}
+h3{font-size:22px;font-weight:700;color:var(--ve);margin:36px 0 10px}
+p{margin:0 0 14px;max-width:70ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--soft)}
+.lead{font-size:20px;color:var(--mut);max-width:62ch}
+.quote{font-size:clamp(22px,3vw,30px);font-weight:300;color:var(--az);border-left:6px solid var(--ve);padding-left:20px;margin:10px 0 22px;max-width:42ch}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}.alt .card{background:var(--bg)}
+.card b{display:block;color:var(--az);font-size:18px;margin-bottom:6px}
+.cap{font-size:14px;color:var(--mut);display:block;margin-top:6px}
+.tag{display:inline-block;background:var(--tag);color:var(--tagi);font-size:13px;font-weight:700;border-radius:20px;padding:2px 10px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:15px}
+th{background:#2C4B5B;color:#fff;text-align:start;padding:10px 12px;font-weight:700}
+td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
+td:first-child{font-weight:700;color:var(--az)}
+.sub{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.ok,.no{list-style:none;padding:0;margin:0}.ok li,.no li{padding:6px 0 6px 28px;position:relative}
+.ok li::before{content:"✓";position:absolute;left:0;color:var(--ve);font-weight:900}.no li::before{content:"✕";position:absolute;left:0;color:#c62828;font-weight:900}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--az)}.stack td:first-child{padding-inline-start:0;font-size:17px}.stack td:first-child::before{display:none}.stack td:empty{display:none}}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<style>
+.hero{background:linear-gradient(120deg,#2C4B5B 0%,#0F6576 45%,#22AD43 100%);color:#fff;position:relative;overflow:hidden;padding-block:clamp(44px,7vw,96px)}
+.hero .planet{position:absolute;right:-8vw;top:-6vw;width:min(54vw,600px);opacity:.14;filter:brightness(0) invert(1);pointer-events:none}
+.hero .logo{width:min(460px,78vw);display:block;margin-bottom:clamp(24px,4vw,48px)}
+.hero h1{font-size:clamp(40px,6.5vw,72px);font-weight:900;letter-spacing:-.01em}
+.hero p{font-size:clamp(17px,2vw,21px);max-width:52ch;opacity:.96;margin-top:14px}
+.hero .meta{font-size:14px;opacity:.88}
+.route{list-style:none;padding:0;margin:clamp(28px,4vw,48px) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:34px;border-top:3px dashed rgba(255,255,255,.55)}
+.route li{position:relative;text-align:center;padding:0 8px}
+.route a{color:#fff;text-decoration:none;display:block;border-radius:14px;padding:6px 4px 10px}
+.route a:hover,.route a:focus-visible{background:rgba(255,255,255,.12);outline:none}
+.dot{width:68px;height:68px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:28px;font-weight:900;background:#fff;color:#2C4B5B;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.route li:last-child .dot{background:#129365;color:#fff}
+.route strong{display:block;font-size:19px;font-weight:900}
+.route span{display:block;font-size:14px;opacity:.92;margin-top:4px}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr);gap:10px}.route::before{left:33px;right:auto;top:20px;bottom:20px;border-top:0;border-left:3px dashed rgba(255,255,255,.55)}.route li{text-align:start;padding:0}.route a{display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;align-items:center}.dot{margin:0}}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--az);text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:22px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.review{background:var(--tag);color:var(--ink);padding:clamp(20px,3vw,32px) max(5vw,16px)}
+.review h2{font-size:24px;color:var(--tagi);margin-bottom:8px}
+.review ul{margin:8px 0 0;padding-left:20px;columns:2 300px;column-gap:40px}.review li{break-inside:avoid;margin-bottom:4px}
+</style>
+<header class="band hero">
+  <img class="planet" src="img/simbolo.webp" alt="">
+  <div class="wrap" style="position:relative">
+    <img class="logo" src="img/logo_h_blanco.webp" alt="Entorno y Compañía, la IPS de las Buenas Empresas">
+    <h1>Nuestra cultura: Modelo 5E</h1>
+    <p>Te damos la bienvenida a Entorno y Compañía. Esta guía te acompaña en tu inducción y en cada reinducción: quiénes somos, qué valoramos, cómo nos organizamos, cómo lideramos y cómo trabajamos.</p>
+    <p class="meta">Versión para revisión de la Gerencia · diciembre de 2026 · Simoné Consultoría</p>
+    <ol class="route" aria-label="Los cinco elementos de nuestra cultura">
+      <li><a href="#proposito"><div class="dot">1</div><div><strong>Propósito</strong><span>Para qué existimos</span></div></a></li>
+      <li><a href="#adn"><div class="dot">2</div><div><strong>ADN</strong><span>Qué valoramos y cómo nos comportamos</span></div></a></li>
+      <li><a href="#estructura"><div class="dot">3</div><div><strong>Estructura</strong><span>Quién resuelve qué</span></div></a></li>
+      <li><a href="#liderazgo"><div class="dot">4</div><div><strong>Liderazgo</strong><span>Cómo lideramos y crecemos</span></div></a></li>
+      <li><a href="#procesos"><div class="dot">5</div><div><strong>Procesos</strong><span>Cómo trabajamos juntos</span></div></a></li>
+    </ol>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#revision">Revisión</a><a href="#proposito">Propósito</a><a href="#adn">ADN</a><a href="#conducta">Código de conducta</a><a href="#estructura">Estructura</a><a href="#liderazgo">Liderazgo</a><a href="#procesos">Procesos</a><a href="#compromiso">Mi compromiso</a>
+</nav>
+
+<section class="review" id="revision"><div class="wrap">
+  <h2>Versión para revisión</h2>
+  <p>Los puntos marcados con <span class="tag" style="margin-left:0">Por aprobar</span> son propuestas de la consultoría y esperan la decisión de la Gerencia. Al aprobarse, se retiran estas marcas y la guía queda lista para las inducciones.</p>
+  <ul>
+    <li>Los dueños de cada proceso y lo que deciden sin escalar</li>
+    <li>Los responsables de la comunicación interna y externa</li>
+    <li>La ruta de crecimiento y reconocimiento</li>
+    <li>El canal anónimo de clima y convivencia</li>
+    <li>Los acuerdos de reuniones y el plazo para responder propuestas</li>
+  </ul>
+</div></section>
+
+<style>
+.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.story{grid-template-columns:minmax(0,1fr)}}
+.line{list-style:none;margin:0;padding:0;border-left:3px solid var(--ve)}
+.line li{position:relative;padding:0 0 18px 24px}
+.line li::before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--tq)}
+.line b{color:var(--az);display:block}
+.off p{font-size:16px}
+.pill{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:8px}
+.pill div{border-radius:16px;padding:20px;color:#fff}.pill h4{font-size:20px;font-weight:900;margin-bottom:6px}
+.six{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:8px 0 18px}
+.six div{background:var(--soft);border:1px solid var(--line);border-top:4px solid var(--ve);border-radius:14px;padding:18px;font-size:16px}
+.six h4{color:var(--az);font-size:18px;font-weight:900;margin-bottom:6px}
+.plate{margin:18px 0 6px;background:#fff;border-radius:16px;padding:clamp(10px,2vw,22px);border:1px solid var(--line)}.plate img{display:block;width:100%;height:auto;border-radius:8px}
+</style>
+<section class="band" id="proposito"><div class="wrap">
+  <h2>1. Nuestro propósito</h2>
+  <p class="quote">Cuidar la salud de las personas que trabajan, llevando la prevención de la norma al autocuidado.</p>
+  <div class="story">
+    <div>
+      <p>Esta es nuestra razón de ser. Resume casi tres décadas de historia: nacimos cuando la Seguridad y Salud en el Trabajo (SST) se entendía sobre todo como cumplimiento, y aprendimos en campo que los procesos seguros son necesarios pero no suficientes. La salud también se construye con hábitos, dentro y fuera del trabajo.</p>
+      <p>Por eso hoy unimos el rigor técnico en SST con la medicina de estilo de vida: un enfoque clínico basado en la evidencia que previene, trata y ayuda a revertir enfermedades crónicas con cambios sostenibles en los hábitos diarios. Es la base de Huoli, nuestro servicio premium.</p>
+    </div>
+    <ol class="line" aria-label="Nuestra historia">
+      <li><b>1997 · Quinta Camacho</b>Nacemos en el barrio Quinta Camacho de Bogotá, de la mano de las empresas de servicios temporales.</li>
+      <li><b>2008 · Casa de Puente Largo</b>Llegamos a Puente Largo y cambia el perfil de nuestros clientes: lideramos con empresas que trabajan en espacios confinados, hidrocarburos y riesgo eléctrico. Se fortalece el trabajo con las administradoras de riesgos laborales.</li>
+      <li><b>2021 · Chicó Norte</b>Llegamos a Chicó Norte y renovamos la infraestructura para dar más comodidad a nuestros usuarios.</li>
+      <li><b>2023 · Nace Huoli</b>Lanzamos Huoli, nuestro programa premium de medicina de estilo de vida.</li>
+      <li><b>Hoy</b>Red de atención en 68 ciudades y municipios, asesoría y capacitación en SST y el programa Huoli.</li>
+      <li><b>2027 · 30 años</b>Fortalecemos el servicio al cliente y la transformación de nuestros procesos.</li>
+    </ol>
+  </div>
+
+  <h3>Misión y visión</h3>
+  <div class="grid off">
+    <div class="card"><b>Misión</b><p>Nos dedicamos a la prestación de servicios de salud humana enfocada en el asesoramiento y capacitación, en el ámbito de seguridad y salud en el trabajo, medicina del trabajo y laboral, Medicina familiar y del estilo de vida en la comunidad laboral y sus familias en modalidad intramural, extramural, telemedicina y en red nacional con apoyo de aliados estratégicos que cumplen con altos estándares de calidad para garantizar las necesidades y superar las expectativas de nuestros clientes.</p><p>Con un compromiso inquebrantable con la seguridad y el bienestar, que promuevan cambios culturales hacia la prevención y ofreciendo servicios integrales junto con una gestión integral efectiva Con tecnología innovadora y un equipo de profesionales comprometidos que permita la consolidación de nuestra organización en el tiempo.</p><span class="cap">FOR.DIE.020 Misión, versión 6, 18 de octubre de 2026</span></div>
+    <div class="card"><b>Visión</b><p>Nos proyectamos al 2026 como líderes indiscutibles en el ámbito de la evaluación de la aptitud laboral, siendo reconocidos por nuestro compromiso inquebrantable con valores arraigados en la ética y el compromiso con la excelencia.</p><p>Visualizamos un futuro donde nuestra labor contribuya significativamente a la reducción de riesgos laborales y a la promoción de ambientes de trabajo saludables, seguros y productivos.</p><p>Innovaremos con servicios de medicina familiar y de estilo de vida que impacten en la transformación y calidad de vida de las personas.</p><span class="cap">FOR.DIE.026 Visión, versión 7, 18 de octubre de 2026</span></div>
+    <div class="card" style="border:2px solid var(--ve)"><b>Visión 2030 <span class="tag">Por aprobar</span></b><p>En 2030 seremos la IPS de referencia en Colombia en salud laboral integral: reconocida por la excelencia y la ética en la evaluación de la aptitud laboral, y por unir la Seguridad y Salud en el Trabajo con la medicina de estilo de vida.</p><p>Contribuiremos a ambientes de trabajo saludables, seguros y productivos, con un servicio al cliente cercano y procesos transformados por la tecnología.</p><p>Con Huoli como programa premium, transformaremos la calidad de vida de los trabajadores y sus familias.</p><span class="cap">Propuesta que actualiza la visión oficial, cuyo horizonte es 2026.</span></div>
+  </div>
+
+  <h3>Lo que aportamos</h3>
+  <div class="grid">
+    <div class="card"><b>A las empresas</b>Tranquilidad jurídica y decisiones en SST con criterio clínico y normativo.</div>
+    <div class="card"><b>A los trabajadores y sus familias</b>Hábitos que previenen, tratan y ayudan a revertir enfermedades crónicas como la diabetes tipo 2, la hipertensión o la obesidad.</div>
+    <div class="card"><b>Al país</b>Menos ausentismo y una cultura de prevención que va más allá del puesto de trabajo.</div>
+  </div>
+
+  <h3>Pilares de gestión</h3>
+  <div class="pill">
+    <div style="background:#2C4B5B"><h4>Rigor técnico y cumplimiento</h4>Ciclo PHVA, Sistema Obligatorio de Garantía de la Calidad y Resolución 3100 de 2019.</div>
+    <div style="background:#0D627B"><h4>Seguridad del paciente</h4>Atención segura, aprendizaje del error sin castigo y mejora continua.</div>
+    <div style="background:#129365"><h4>Medicina de estilo de vida</h4>Un enfoque clínico basado en la evidencia que actúa sobre los hábitos diarios.</div>
+  </div>
+
+  <h3>Los 6 pilares de la medicina de estilo de vida, para el cliente y para la casa</h3>
+  <p>Una empresa que promueve hábitos saludables tiene que vivirlos primero. Cada pilar tiene una cara hacia el cliente y una hacia adentro.</p>
+  <div class="six">
+    <div><h4>Alimentación saludable</h4>Priorizar alimentos integrales y de origen vegetal (frutas, verduras, legumbres, semillas y granos enteros) y reducir ultraprocesados y azúcares añadidos.</div>
+    <div><h4>Actividad física</h4>Movimiento constante, hacia 150 minutos a la semana o más, adaptado al nivel de cada persona.</div>
+    <div><h4>Sueño reparador</h4>Entre 7 y 9 horas de descanso nocturno de calidad para la recuperación física y mental.</div>
+    <div><h4>Manejo del estrés</h4>Respiración consciente, mindfulness, meditación o tiempo al aire libre para regular la respuesta al estrés.</div>
+    <div><h4>Evitar sustancias tóxicas</h4>Suspender el tabaco, reducir o evitar el alcohol y prevenir otras sustancias nocivas.</div>
+    <div><h4>Conexiones sociales positivas</h4>Relaciones cercanas y redes de apoyo que favorecen el bienestar emocional y físico.</div>
+  </div>
+  <div class="tw"><table class="stack"><thead><tr><th>Pilar</th><th>Hacia el cliente (Huoli y servicios)</th><th>Hacia adentro (nuestra cultura)</th></tr></thead><tbody>
+    <tr><td>Alimentación saludable</td><td>Prioridad a alimentos integrales y de origen vegetal</td><td>Espacios y pausas para comer bien en la jornada</td></tr>
+    <tr><td>Actividad física</td><td>Movimiento regular adaptado a cada persona</td><td>Pausas activas reales, no solo registradas</td></tr>
+    <tr><td>Sueño reparador</td><td>Educación en descanso de calidad</td><td>Respeto a la política de desconexión laboral</td></tr>
+    <tr><td>Manejo del estrés</td><td>Respiración, mindfulness y meditación</td><td>Cargas de trabajo claras y retroalimentación oportuna</td></tr>
+    <tr><td>Evitar sustancias tóxicas</td><td>Acompañamiento para dejar el tabaco y reducir el alcohol</td><td>Política de prevención de alcohol, drogas y sustancias psicoactivas</td></tr>
+    <tr><td>Conexiones sociales positivas</td><td>Redes de apoyo y bienestar emocional</td><td>Cero chisme, cero grupos cerrados y celebración de los logros de todos</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<style>
+.arch{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.arch div{border-radius:16px;padding:22px;color:#fff}.arch h4{font-size:22px;font-weight:900;margin-bottom:6px}
+.veo{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.veo .card{border-top:0;position:relative;padding-top:64px}
+.veo .L{position:absolute;top:16px;left:20px;width:38px;height:38px;border-radius:50%;background:var(--tq);color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center}
+.veo ul{margin:0;padding-left:18px}.veo li{margin-bottom:6px}
+</style>
+<section class="band alt" id="adn"><div class="wrap">
+  <h2>2. Nuestro ADN</h2>
+  <p class="lead">Si Entorno y Compañía fuera una persona, sería una profesional de la salud rigurosa y cercana: dice la verdad con claridad, trata igual al gerente y al paciente, y practica lo que recomienda.</p>
+  <div class="arch">
+    <div style="background:#0D627B"><h4>El Cuidador · el corazón</h4>Protege, alivia y da seguridad emocional: trato digno y acompañamiento continuo al paciente y a su familia.</div>
+    <div style="background:#2C4B5B"><h4>El Sabio · la mente clínica</h4>Busca la verdad y la excelencia basada en evidencia: diagnósticos confiables y explicaciones claras.</div>
+  </div>
+  <p class="quote" style="margin-top:28px">Calidad técnica y calidez humana.</p>
+
+  <h3>Nuestros valores</h3>
+  <p>Son los valores corporativos de Entorno y Compañía, explicados desde lo que significan en una IPS. Cada uno se vive en conductas que todos podemos ver.</p>
+  <div class="tw"><table class="stack"><thead><tr><th>Valor</th><th>Qué significa en nuestra IPS</th><th>Así se ve</th><th>Así no</th></tr></thead><tbody>
+    <tr><td>Compromiso<span class="sub">con la prevención</span></td><td>Cuidamos la salud de cada trabajador antes de que aparezca la enfermedad: cumplimos lo que prometemos a empresas y pacientes, y vivimos el autocuidado que promovemos</td><td>Cumplimos lo acordado a tiempo; avisamos antes de que algo falle; respetamos el descanso y hacemos pausas activas</td><td>Esperar a que el error ocurra para actuar; promover hábitos saludables afuera y normalizar el agotamiento adentro</td></tr>
+    <tr><td>Respeto<span class="sub">por cada persona y cada rol</span></td><td>El paciente vive la atención desde la recepción hasta el informe: respetamos su dignidad, su intimidad y su tiempo, y valoramos por igual a cada compañero</td><td>Saludamos, escuchamos y agradecemos por igual a todos los roles; las diferencias se hablan de frente y en privado</td><td>Chisme, rumores y grupos cerrados; tratar a alguien como «menos» por su cargo</td></tr>
+    <tr><td>Excelencia<span class="sub">en cada resultado</span></td><td>Cada examen, muestra y concepto médico decide sobre la salud y el trabajo de una persona: seguimos los protocolos, cumplimos la norma de calidad en salud y aprendemos de cada error</td><td>Seguimos los protocolos; cuidamos la precisión de cada dato y muestra; analizamos los errores para mejorar</td><td>Atender rápido pero impreciso; dar por bueno un resultado sin verificarlo</td></tr>
+    <tr><td>Transparencia<span class="sub">con ética clínica</span></td><td>Un resultado o un concepto médico nunca se ajusta para complacer: decimos la verdad, protegemos la confidencialidad de la historia clínica y reportamos los eventos</td><td>Decimos la verdad al cliente aunque no sea lo que quiere oír; reportamos errores e incidentes</td><td>Ajustar un resultado o un concepto para complacer; prometer lo que no podemos cumplir</td></tr>
+    <tr><td>Actitud de servicio<span class="sub">con calidez</span></td><td>Quien llega a un examen suele llegar con ansiedad: lo recibimos con calidez, le explicamos en palabras sencillas y lo acompañamos hasta resolver</td><td>Explicamos cada examen en palabras sencillas; acompañamos a la persona hasta que su necesidad quede resuelta</td><td>Atender con frialdad o con prisa; responder «eso no me toca»</td></tr>
+  </tbody></table></div>
+  <div class="card" style="margin-top:18px;border-left:6px solid var(--ve)"><b>La importancia del compromiso</b><p>El compromiso es el valor que sostiene a los demás. En una IPS, una cita que no se cumple, un resultado que llega tarde o un riesgo que nadie anticipó afectan la salud de una persona y las decisiones de una empresa.</p><p style="margin:0">Comprometerse es hacer bien la parte que nos toca, aunque nadie la vea: cumplir los tiempos, avisar antes de que algo falle y cuidar también la propia salud. Cuando cada rol cumple, el paciente vive una atención segura de principio a fin y la empresa confía en nosotros.</p></div>
+
+  <h3 id="conducta">Código de conducta: protocolo VEO</h3>
+  <div class="veo">
+    <div class="card"><span class="L">V</span><b>Vestuario y presentación</b><ul><li>Uniforme o bata según tu rol, limpio y completo, con identificación visible.</li><li>Elementos de protección personal y normas de bioseguridad de la política de seguridad del paciente.</li><li>Presentación sobria y pulcra: transmite confianza clínica.</li></ul></div>
+    <div class="card"><span class="L">E</span><b>Expresión y lenguaje</b><ul><li>Con pacientes y clientes: tuteamos con calidez y respeto; si la persona nos habla de usted, respondemos de usted.</li><li>Una idea por frase, sin tecnicismos innecesarios ni miedo como argumento.</li><li>Entre compañeros: trato respetuoso sin importar el cargo; las diferencias se hablan de frente y en privado.</li></ul></div>
+    <div class="card"><span class="L">O</span><b>Operación y tiempos</b><ul><li>Puntualidad al iniciar la jornada, las citas y las reuniones: es la primera forma de respeto.</li><li>Reuniones con agenda previa, máximo 45 minutos y un acta breve de acuerdos. <span class="tag">Por aprobar</span></li><li>Ningún mensaje de trabajo fuera de la jornada, salvo las excepciones de la política de desconexión laboral.</li><li>Antes de vacaciones o licencias, entrega por escrito de lo pendiente.</li></ul></div>
+  </div>
+
+  <div class="grid" style="margin-top:22px">
+    <div class="card"><b>Conductas no permitidas</b><ul class="no">
+      <li>Divulgar información de pacientes, resultados o datos de clientes por cualquier medio, incluidos chats personales y redes sociales</li>
+      <li>Chisme, rumores, burlas o comentarios despectivos sobre otros roles o profesiones</li>
+      <li>Usar el error de un compañero para buscar culpables en lugar de aprender</li>
+      <li>Ofrecer o aceptar beneficios para alterar un concepto médico o un resultado</li>
+      <li>Consumir alcohol o sustancias psicoactivas en el lugar de trabajo</li></ul></div>
+    <div class="card"><b>Confidencialidad</b><p>Los datos de pacientes y clientes se tratan solo para el fin con que se recogieron, según la Ley 1581 de 2012 y nuestra política de tratamiento de datos personales. Ningún dato sale de los sistemas autorizados. Cada colaborador firma y renueva su compromiso de confidencialidad.</p>
+      <b style="margin-top:14px">Emergencias</b><p style="margin:0">Se activan los equipos de respuesta rápida y los códigos de colores de priorización. Ante una falla tecnológica, se aplica el plan de contingencia del sistema de información. Todo evento se reporta para aprender, no para castigar.</p></div>
+    <div class="card"><b>Dónde consultar, reportar o denunciar</b><ul class="ok">
+      <li>Tu líder inmediato, para dudas del día a día</li>
+      <li>El correo de administración, con opción de reporte anónimo (política de desconexión laboral)</li>
+      <li>El reporte de eventos de seguridad del paciente, sin consecuencias punitivas</li>
+      <li>Un buzón anónimo de clima y convivencia <span class="tag">Por aprobar</span></li></ul></div>
+  </div>
+
+  <h3>Cómo nos relacionamos</h3>
+  <div class="grid">
+    <div class="card"><b>Con nuestros líderes</b>Relaciones de mentoría: el líder acompaña, retroalimenta y reconoce.</div>
+    <div class="card"><b>Entre áreas y roles</b>Profesionales y personal de apoyo somos un solo equipo de atención. Frente al paciente, ningún rol está por encima de otro.</div>
+    <div class="card"><b>Con clientes y proveedores</b>Nos reconocen por la trayectoria, la solidez técnica y la cercanía. Queremos que también nos reconozcan por la claridad.</div>
+  </div>
+  <div class="tw"><table class="stack" style="margin-top:20px"><thead><tr><th>Comunicación</th><th>Responsable</th><th>Canales</th></tr></thead><tbody>
+    <tr><td>Interna</td><td>Gerencia y Dirección administrativa <span class="tag">Por aprobar</span></td><td>Reunión quincenal de equipo, correo, cartelera y grupo de WhatsApp solo en horario laboral</td></tr>
+    <tr><td>Externa y comercial</td><td>Gerencia, mientras se conforma el área comercial <span class="tag">Por aprobar</span></td><td>Página web, WhatsApp de citas, línea telefónica, correos por área, LinkedIn e Instagram</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<style>
+.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 18px}
+.chain span{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:8px 16px;font-weight:700;color:var(--az)}
+.chain i{font-style:normal;color:var(--ve);font-weight:900}
+.levels{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.levels div{border-radius:16px;padding:22px;color:#fff}.levels h4{font-size:24px;font-weight:900;margin-bottom:6px}
+</style>
+<section class="band" id="estructura"><div class="wrap">
+  <h2>3. Nuestra estructura</h2>
+  <p class="lead">Una red de responsabilidades visibles: cada proceso tiene un dueño, cada dueño sabe qué puede decidir y cada colaborador sabe a quién acudir.</p>
+  <h3>Quién resuelve qué <span class="tag">Por aprobar</span></h3>
+  <div class="tw"><table class="stack"><thead><tr><th>Proceso</th><th>Dueño</th><th>Decide sin escalar</th><th>Escala a</th></tr></thead><tbody>
+    <tr><td>Direccionamiento estratégico</td><td>Gerencia general</td><td>Rumbo, portafolio, precios e inversiones</td><td>Revisoría fiscal y asesoría jurídica (control)</td></tr>
+    <tr><td>Medición, análisis y mejora</td><td>Profesional del sistema de gestión</td><td>Indicadores, auditorías internas y planes de mejora</td><td>Gerencia</td></tr>
+    <tr><td>Gestión comercial</td><td>Dirección comercial (hoy la asume la Gerencia)</td><td>Cotizaciones dentro de la tarifa aprobada y seguimiento a clientes</td><td>Gerencia</td></tr>
+    <tr><td>Consulta externa</td><td>Coordinación de consulta externa</td><td>Agenda, asignación de profesionales y flujo de pacientes</td><td>Dirección científica</td></tr>
+    <tr><td>Laboratorio clínico</td><td>Coordinación de laboratorio</td><td>Control de calidad, toma y procesamiento de muestras</td><td>Dirección científica</td></tr>
+    <tr><td>Asesoría y capacitación</td><td>Coordinación de asesoría y capacitación</td><td>Asignación de asesores y formadores, cronogramas con el cliente</td><td>Dirección científica</td></tr>
+    <tr><td>Huoli, servicio premium</td><td>Líder de Huoli (por designar)</td><td>Planes individuales y agenda del equipo de bienestar</td><td>Gerencia</td></tr>
+    <tr><td>Talento humano y cultura</td><td>Dirección administrativa y financiera</td><td>Inducción, formación, bienestar, turnos y reemplazos</td><td>Gerencia</td></tr>
+    <tr><td>Gestión administrativa y financiera</td><td>Dirección administrativa y financiera</td><td>Compras, facturación, cartera y pagos</td><td>Gerencia</td></tr>
+  </tbody></table></div>
+  <p><strong>Conducto regular</strong></p>
+  <div class="chain" aria-label="Conducto regular"><span>Colaborador</span><i>→</i><span>Coordinación del área</span><i>→</i><span>Dirección</span><i>→</i><span>Gerencia</span></div>
+  <p>Las quejas de convivencia y los reportes anónimos pueden saltarse este orden y llegar directo al canal de administración. Recepción y atención al usuario, el primer contacto de cada paciente, y el equipo de Huoli son roles con nombre propio y aporte visible al cliente.</p>
+
+  <h3>Cómo crecemos <span class="tag">Por aprobar</span></h3>
+  <div class="grid">
+    <div class="card"><b>Base justa</b>Revisión anual frente al mercado del sector salud en Bogotá.</div>
+    <div class="card"><b>Crecimiento por cualificación</b>Formación certificada que suma responsabilidades y un ajuste salarial definido.</div>
+    <div class="card"><b>Reconocimiento por desempeño</b>Evaluación anual con retroalimentación, ligada a metas del área: satisfacción, oportunidad y cero eventos adversos evitables.</div>
+  </div>
+  <p class="cap" style="margin-top:12px">Incentivos no monetarios: formación, actividades de Huoli para el equipo, flexibilidad y reconocimiento público de logros.</p>
+
+  <h3>Qué hace cada área, cómo y por qué</h3>
+  <div class="tw"><table class="stack"><thead><tr><th>Área</th><th>Qué hace</th><th>Cómo lo hace</th><th>Por qué importa</th></tr></thead><tbody>
+    <tr><td>Consulta externa</td><td>Exámenes médicos ocupacionales en sede, extramurales y por telemedicina</td><td>Protocolos estandarizados, profesiograma del cliente, tres identificadores del paciente</td><td>La empresa decide con certeza sobre la aptitud de su gente</td></tr>
+    <tr><td>Laboratorio clínico</td><td>Análisis de muestras biológicas</td><td>Controles de calidad, trazabilidad y lectura de cédula para identificar cada muestra</td><td>Un dato preciso evita un diagnóstico equivocado</td></tr>
+    <tr><td>Asesoría y capacitación</td><td>Implementación y fortalecimiento del SG-SST</td><td>Equipo interdisciplinario, matriz legal, sistemas de vigilancia y formación</td><td>La empresa cumple y previene</td></tr>
+    <tr><td>Huoli</td><td>Programas de bienestar integral basados en medicina de estilo de vida</td><td>Medicina familiar, nutrición basada en plantas, psicología, fisioterapia y experiencias de bienestar</td><td>Las personas cambian hábitos y su salud mejora</td></tr>
+    <tr><td>Gestión comercial</td><td>Atiende, perfila y cotiza</td><td>Venta consultiva: entender la necesidad antes de proponer</td><td>El cliente compra lo que necesita y entiende el valor</td></tr>
+    <tr><td>Áreas de apoyo</td><td>Hacen posible el flujo</td><td>Turnos, compras, facturación y cartera a tiempo</td><td>Sin apoyo no hay atención</td></tr>
+  </tbody></table></div>
+  <h3>Nuestra propuesta de valor</h3>
+  <div class="levels">
+    <div style="background:#2C4B5B"><h4>Cumplir</h4>Exámenes ocupacionales y laboratorio clínico. Tranquilidad jurídica y decisiones seguras.</div>
+    <div style="background:#0D627B"><h4>Gestionar</h4>Asesoría y capacitación del SG-SST. Un sistema que funciona y previene.</div>
+    <div style="background:#129365"><h4>Transformar</h4>Huoli, medicina de estilo de vida. Trabajadores más sanos y cultura de autocuidado.</div>
+  </div>
+</div></section>
+
+<style>
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.say{counter-reset:s;list-style:none;padding:0;margin:0}.say li{counter-increment:s;position:relative;padding:0 0 12px 44px}
+.say li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ve);color:#fff;font-weight:900;display:grid;place-items:center;font-size:15px}
+</style>
+<section class="band alt" id="liderazgo"><div class="wrap">
+  <h2>4. Liderazgo y crecimiento</h2>
+  <p class="lead">Lideramos como cuidamos: primero la persona, luego la tarea, siempre con dirección clara.</p>
+  <div class="grid">
+    <div class="card"><b>Humanista</b>Prioriza a la persona para potenciar su trabajo. Es coherente con una IPS que cuida la salud.</div>
+    <div class="card"><b>Transformacional</b>Inspira el paso de la norma al autocuidado y da sentido a cada rol.</div>
+    <div class="card"><b>Estratégico</b>Decide con datos y protege la sostenibilidad de la empresa.</div>
+  </div>
+  <h3>Así lideramos</h3>
+  <div class="two">
+    <ul class="ok card">
+      <li>Seguimiento con retroalimentación cada 15 días</li>
+      <li>Analizamos el error para aprender, como en la seguridad del paciente</li>
+      <li>Cada dueño de proceso decide lo que le corresponde</li>
+      <li>Anunciamos los cambios antes de aplicarlos, con su porqué</li>
+      <li>Toda propuesta de mejora recibe respuesta en 15 días <span class="tag">Por aprobar</span></li>
+    </ul>
+    <div class="card"><b>Cómo decir NO</b><p>Decir no protege la calidad y la seguridad. Puedes y debes decir no cuando:</p><ul class="no">
+      <li>Una solicitud pone en riesgo la seguridad del paciente o la confidencialidad de sus datos</li>
+      <li>Te piden un concepto o un resultado distinto al que respalda la evidencia clínica</li>
+      <li>Se promete un plazo o un servicio que la operación no puede cumplir</li>
+      <li>Una tarea fuera de la jornada vulnera tu derecho a la desconexión</li></ul>
+      <p style="margin:12px 0 0">Primero habla con tu líder, en privado y explicando el riesgo; si no se resuelve, escribe a la dirección del área; para convivencia o ética, usa el canal anónimo. Un no bien argumentado nunca tiene consecuencias negativas.</p></div>
+  </div>
+  <h3>La familia Entorno y Compañía</h3>
+  <p>Quien llega a Entorno y Compañía entra a una historia de casi tres décadas, no solo a un empleo.</p>
+  <ol class="say">
+    <li><strong>Inducción con propósito.</strong> El primer día conoces la razón de ser, los valores y el recorrido del paciente por todas las áreas, incluida la recepción.</li>
+    <li><strong>Historia visible.</strong> La línea de tiempo de la empresa está en la sede y en esta guía.</li>
+    <li><strong>Rituales.</strong> Aniversario de la empresa (30 años en 2027), reconocimiento mensual a un colaborador elegido por sus compañeros y celebración de los logros de equipo. <span class="tag">Por aprobar</span></li>
+    <li><strong>Bienestar coherente.</strong> El equipo vive experiencias de Huoli: promovemos lo que practicamos.</li>
+    <li><strong>Escucha.</strong> El diagnóstico de clima se repite cada año y sus resultados se comparten con todos.</li>
+  </ol>
+</div></section>
+
+<style>
+.map{display:grid;gap:12px;margin-top:10px}
+.zone{border-radius:16px;padding:16px;border:1px solid var(--line);background:var(--soft)}
+.zone>b{display:block;color:var(--az);font-size:17px;margin-bottom:10px}
+.boxes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.boxes div{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;font-weight:700;color:var(--az)}
+.boxes div small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.boxes .new{border:2px dashed var(--ve);background:color-mix(in srgb,var(--ve) 10%,var(--bg))}
+.mid{display:grid;gap:12px;grid-template-columns:150px minmax(0,1fr) 150px;align-items:stretch}
+.io{border-radius:16px;color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:15px}
+.io b{font-size:18px;display:block;margin-bottom:4px}
+@media(max-width:760px){.mid{grid-template-columns:minmax(0,1fr)}}
+.steps{counter-reset:k;list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.steps li{counter-increment:k;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px 58px;position:relative}
+.steps li::before{content:counter(k);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--tq);color:#fff;font-weight:900;display:grid;place-items:center;font-size:15px}
+.steps b{color:var(--az);display:block}
+</style>
+<section class="band" id="procesos"><div class="wrap">
+  <h2>5. Nuestros procesos</h2>
+  <p class="lead">Los procesos estratégicos marcan el rumbo, los de apoyo hacen posible el flujo y los misionales llevan la necesidad del cliente hasta una empresa que cumple y unas personas más sanas.</p>
+  <div class="map" aria-label="Mapa de procesos">
+    <div class="zone"><b>Estratégicos</b><div class="boxes"><div>Direccionamiento estratégico</div><div>Medición, análisis y mejora</div></div></div>
+    <div class="mid">
+      <div class="io" style="background:#2C4B5B"><b>Entrada</b>Necesidad del cliente y requisitos legales</div>
+      <div class="zone"><b>Misionales</b><div class="boxes">
+        <div>Gestión comercial<small>Venta consultiva y cotización</small></div>
+        <div>Consulta externa<small>Exámenes médicos ocupacionales</small></div>
+        <div>Laboratorio clínico<small>Resultados precisos y trazables</small></div>
+        <div>Asesoría y capacitación<small>Implementación del SG-SST</small></div>
+        <div class="new">Huoli · premium<small>Medicina de estilo de vida</small></div></div></div>
+      <div class="io" style="background:#129365"><b>Salida</b>Empresas que cumplen y personas más sanas</div>
+    </div>
+    <div class="zone"><b>Apoyo</b><div class="boxes"><div>Gestión administrativa</div><div>Gestión financiera</div><div class="new">Talento humano y cultura</div></div></div>
+  </div>
+  <p class="cap">Recuadros con borde punteado: procesos nuevos incorporados al mapa (versión 6 de octubre de 2026 más dos procesos).</p>
+
+  <h3>El recorrido del cliente</h3>
+  <ol class="steps">
+    <li><b>Contacto</b>Llega por web, WhatsApp, teléfono o referido.</li>
+    <li><b>Diagnóstico de la necesidad</b>Encuesta de perfilación y conversación consultiva.</li>
+    <li><b>Propuesta por niveles</b>Cumplir, Gestionar o Transformar, enviada por enlace.</li>
+    <li><b>Agendamiento y recepción</b>El primer contacto físico define la experiencia.</li>
+    <li><b>Atención</b>Consulta, laboratorio, asesoría o programa Huoli.</li>
+    <li><b>Resultados e informe</b>Confiables y explicados con claridad.</li>
+    <li><b>Seguimiento</b>Satisfacción, mejora y siguiente nivel de servicio.</li>
+  </ol>
+  <p class="quote" style="margin-top:28px">Ningún cambio que afecte a otra área se aplica sin avisarle antes.</p>
+</div></section>
+
+<style>
+.close{background:linear-gradient(120deg,#2C4B5B,#0F6576 50%,#22AD43);color:#fff}
+.close h2{color:#fff}.close p{color:#fff}
+.close .ok li::before{color:#fff}
+.close .ok{columns:2 320px;column-gap:40px}.close .ok li{break-inside:avoid}
+footer{font-size:14px;color:var(--mut)}
+</style>
+<section class="band close" id="compromiso"><div class="wrap">
+  <h2>Mi compromiso</h2>
+  <p>Al terminar tu inducción, esto es lo que te pedimos y lo que puedes esperar de todos nosotros:</p>
+  <ul class="ok">
+    <li>Conozco nuestra razón de ser y cómo mi rol cuida la salud de las personas</li>
+    <li>Vivo los cinco valores en mi trabajo diario</li>
+    <li>Cumplo el protocolo VEO y protejo la confidencialidad de pacientes y clientes</li>
+    <li>Sé quién resuelve qué y uso el conducto regular</li>
+    <li>Reporto los errores y eventos para aprender, sin miedo</li>
+    <li>Cuido mi propia salud: vivimos lo que promovemos</li>
+  </ul>
+  <p class="quote" style="color:#fff;border-color:#fff;margin-top:24px">Calidad técnica y calidez humana. La IPS de las Buenas Empresas.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">Modelo 5E de Entorno y Compañía · versión para revisión · diciembre de 2026. Elaborado por Simoné Consultoría con base en los documentos misionales y el manual de marca. Uso interno para inducción y reinducción.</div></footer>
+</body>
+</html>

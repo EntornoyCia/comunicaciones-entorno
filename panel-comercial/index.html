@@ -185,8 +185,8 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
   <div class="grid">
     <div class="card">
       <h2 style="font-size:20px;color:var(--tur);margin-bottom:8px">Importar solicitudes del formulario</h2>
-      <p style="margin:0 0 12px">Cada solicitud del formulario llega a gestioncomercial@entornoycia.co con un «Código para el panel comercial» que empieza por <strong>EYC1:</strong>. Copie el correo completo (o solo el código) y péguelo aquí. Puede pegar varios correos a la vez.</p>
-      <textarea id="impTxt" style="min-height:200px" placeholder="Pegue aquí el correo o el código EYC1:…"></textarea>
+      <p style="margin:0 0 12px">Cada solicitud del formulario llega a gestioncomercial@entornoycia.co con el asunto <strong>PORTAL - Solicitud</strong>. Copie el correo completo y péguelo aquí. Puede pegar varios correos a la vez.</p>
+      <textarea id="impTxt" style="min-height:200px" placeholder="Pegue aquí el correo de la solicitud"></textarea>
       <div class="btns"><button class="btn" id="impLeer" type="button">Leer solicitudes</button></div>
       <p class="nota" id="impNota"></p>
     </div>
@@ -487,15 +487,40 @@ $('guardar').addEventListener('click', async () => {
 // ---------- importar ----------
 let pendientes = [];
 const deB64 = (s) => decodeURIComponent(escape(atob(s)));
+// Servicios y preguntas de los formularios. Se genera con herramientas/lectura_panel.js
+const LECTURA = {"Exámenes específicos · soy cliente":{"t":"E1","q":"empresa","e":{"Nombre de la empresa":"empresa","NIT":"nit","Cargos":"cargos","¿Cuántas personas necesitan los exámenes?":"personas","Tipo de examen":"tipoEx","Tu cargo":"contacto"}},"Pocos exámenes":{"t":"E2","q":"empresa","e":{"Nombre de la empresa":"empresa","NIT":"nit","Actividad económica principal de la empresa":"ciiu","Nivel de riesgo ARL de la empresa (si lo conoces)":"riesgo","Cargos":"cargos","Número de personas":"personas","¿Qué exámenes necesitas?":"examenes","Tu cargo":"contacto"}},"Tarifas para planear el presupuesto del año":{"t":"E4","q":"empresa","e":{"Nombre de la empresa":"empresa","NIT":"nit","Actividad económica principal de la empresa":"ciiu","Nivel de riesgo ARL de la empresa (si lo conoces)":"riesgo","Total de colaboradores":"planta","Promedio de exámenes que enviarías al mes":"examenesMes","¿Cuáles son los paquetes que necesitas?":"paquetes","¿En qué ciudades los necesitas?":"ciudades","¿Cuentas con profesiograma?":"profesiograma","¿Deseas que lo incluyamos en la propuesta económica?":"incluirProf","Tu cargo":"contacto"}},"Asesoría SG-SST (Profesiograma, batería, capacitación y otras necesidades)":{"t":"E5","q":"empresa","e":{"Nombre de la empresa":"empresa","NIT":"nit","Actividad económica principal de la empresa":"ciiu","Nivel de riesgo ARL de la empresa (si lo conoces)":"riesgo","Necesidad":"necesidad","Total de colaboradores":"colab","Tu cargo":"contacto"}},"Varios cargos, ciudades o jornada en la empresa":{"t":"E3","q":"empresa","e":{"Nombre de la empresa":"empresa","NIT":"nit","Actividad económica principal de la empresa":"ciiu","Nivel de riesgo ARL de la empresa (si lo conoces)":"riesgo","Total de colaboradores":"colab","Cargos y cuántas personas por cargo":"perfiles","Modalidad":"modalidad","¿Tienen profesiograma?":"profesiograma","Tu cargo":"contacto","Profesiograma (opcional)":"archivo"}},"Paquetes por cargo":{"t":"E6","q":"empresa","e":{"Nombre de la empresa":"empresa","NIT":"nit","Actividad económica principal de la empresa":"ciiu","Nivel de riesgo ARL de la empresa (si lo conoces)":"riesgo","Paquete":"paquete","Número de personas":"personas","¿Tienen profesiograma?":"profesiograma","Tu cargo":"contacto","Profesiograma (opcional)":"archivo"}},"Certificados, resultados o una inquietud":{"t":"C","q":"cliente","e":{"¿Qué necesitas?":"tipoC","Nombre de la empresa":"empresa","NIT":"nit","Cuéntanos qué necesitas resolver":"detalle","Empresa (si aplica)":"empresa"}},"Afiliación a la ARL o contrato de prestación de servicios":{"t":"P1","q":"persona","e":{"Tu oficio o actividad":"oficio","Exámenes adicionales que te pidieron":"pruebas","¿Dónde prefieres hacerlo?":"modalidad"}},"Me contrataron: exámenes de ingreso":{"t":"P6","q":"persona","e":{"Cargo al que ingresas":"cargo","Exámenes que te pidió la empresa":"pruebas","Foto de la carta u orden de la empresa":"archivo"}},"Exámenes prequirúrgicos":{"t":"P2","q":"persona","e":{"Fecha de tu cirugía":"fechaCx","¿Dónde prefieres la toma de muestras?":"modalidad","Foto de la orden médica":"archivo"}},"Laboratorio, vacunación, optometría o audiometría":{"t":"P7","q":"persona","e":{"Servicio":"servicio","¿Qué examen o vacuna necesitas?":"detalle","¿Dónde lo prefieres?":"modalidad"}},"Huoli: medicina de estilo de vida":{"t":"P5","q":"persona","e":{"Programa":"programa","¿Qué te gustaría mejorar?":"interes"}},"Apoyo en salud mental":{"t":"P4","q":"persona","e":{}},"Examen médico escolar":{"t":"P3","q":"hijo","e":{"¿Cuál es tu relación con el menor de edad?":"vinculo","Edad del estudiante":"edad","Grado al que ingresa":"grado","¿Qué exámenes pide el colegio?":"colegio","¿Para cuántos niños, niñas o adolescentes?":"hijos","Foto de la lista o formato del colegio":"archivo"}},"Huoli Family":{"t":"P5","q":"hijo","e":{"¿Cuál es tu relación con el menor de edad?":"vinculo","Programa":"programa","¿Qué les gustaría mejorar como familia?":"interes"}}};
+const FIJAS = { 'Ciudad del servicio': 'ciudadServicio', 'Escribe desde': 'ciudadOrigen', 'Nombre': 'nombre', 'Prefieres que te contactemos por': 'canalPref', 'WhatsApp': 'wa4', 'WhatsApp terminado en': 'wa4', 'Correo': 'correo', 'Te asesora': 'asesor', 'Nos conociste por': 'medio', 'Notas': 'notas' };
+const huella = (s) => { let h = 5381, g = 52711; for (const c of s) { const n = c.codePointAt(0); h = (h * 33 ^ n) >>> 0; g = (g * 31 ^ n) >>> 0; } return 't' + h.toString(36) + g.toString(36); };
+// Lee el texto de una solicitud («- Pregunta: respuesta»), con o sin saltos de línea
+function leerTexto(seg) {
+  const code = seg.match(/^Solicitud (SE-\d{6}(?:-\d{4,})?)/)[1];
+  const titulo = Object.keys(LECTURA).sort((a, b) => b.length - a.length).find((t) => seg.replace(/^[\s\S]*?- Servicio:\s*/, '').startsWith(t));
+  if (!titulo) throw 0;
+  const L = LECTURA[titulo], marcas = [];
+  for (const et of [...Object.keys(L.e), ...Object.keys(FIJAS)]) {
+    const m = '- ' + et + ':'; let i = seg.indexOf(m);
+    while (i > 0 && !/\s/.test(seg[i - 1])) i = seg.indexOf(m, i + 1);
+    if (i > 0) marcas.push([i, i + m.length, et]);
+  }
+  marcas.sort((a, b) => a[0] - b[0]);
+  const r = { v: 3, code, tipo: L.t, quien: L.q, campos: {}, fecha: '20' + code.slice(3, 5) + '-' + code.slice(5, 7) + '-' + code.slice(7, 9) };
+  marcas.forEach(([, fin, et], n) => { const v = seg.slice(fin, marcas[n + 1] ? marcas[n + 1][0] : undefined).trim().split(/\r?\n/)[0].trim(); if (!v) return; if (L.e[et]) r.campos[L.e[et]] = v; else r[FIJAS[et]] = v; });
+  if (!r.nombre) throw 0;
+  if (!r.medio && ['E1', 'C'].includes(L.t)) r.medio = 'Ya es cliente';
+  r.uid = huella(JSON.stringify(r));
+  return r;
+}
 $('impLeer').addEventListener('click', () => {
-  const txt = $('impTxt').value, enc = [...txt.matchAll(/EYC1:([A-Za-z0-9+/=]+)/g)].map((m) => m[1]);
+  const txt = $('impTxt').value.replace(/\u00a0/g, ' ');
+  // Un tramo por solicitud. Los correos anteriores al 22 dic de 2026 traen además un código EYC1:
+  const enc = txt.split(/(?=Solicitud SE-\d{6}(?:-\d{4,})?\s*- Servicio:)/).flatMap((s) => { const c = [...s.matchAll(/EYC1:([A-Za-z0-9+/=]+)/g)].map((m) => () => JSON.parse(deB64(m[1]))); return c.length ? c : /^Solicitud SE-/.test(s) && s.includes('- Servicio:') ? [() => leerTexto(s)] : []; });
   pendientes = []; const errores = [];
-  enc.forEach((c, i) => { try { const r = normaliza(JSON.parse(deB64(c))); if (!TIPOS[r.tipo]) throw 0; pendientes.push(r); } catch (e) { errores.push(i + 1); } });
+  enc.forEach((c, i) => { try { const r = normaliza(c()); if (!TIPOS[r.tipo]) throw 0; pendientes.push(r); } catch (e) { errores.push(i + 1); } });
   const yaEsta = new Set(filas.flatMap((d) => [d.uid, d.code]));
   const nuevos = pendientes.filter((r) => { const k = claveDe(r); if (yaEsta.has(k)) return false; yaEsta.add(k); return true; }).sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
   const repetidos = pendientes.length - nuevos.length;
   pendientes = nuevos;
-  $('impNota').textContent = !enc.length ? 'No se encontró ningún código EYC1: en el texto pegado.' : `Encontradas: ${enc.length}. Nuevas: ${nuevos.length}.` + (repetidos ? ` Ya estaban en la bandeja: ${repetidos}.` : '') + (errores.length ? ` No se pudieron leer: ${errores.length} (copie el código completo).` : '');
+  $('impNota').textContent = !enc.length ? 'No se encontró ninguna solicitud en el texto pegado.' : `Encontradas: ${enc.length}. Nuevas: ${nuevos.length}.` + (repetidos ? ` Ya estaban en la bandeja: ${repetidos}.` : '') + (errores.length ? ` No se pudieron leer: ${errores.length} (copie el correo completo).` : '');
   $('impPrev').innerHTML = nuevos.length ? nuevos.map((r) => `<div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;color:var(--ink)"><span class="ruta r-${esc(TIPOS[r.tipo].r)}">${esc(RUTAS[TIPOS[r.tipo].r])}</span> <strong>${esc(r.code)}</strong><br>${esc(TIPOS[r.tipo].d)} · ${esc(r.nombre)}${r.campos?.empresa ? ' · ' + esc(r.campos.empresa) : ''} · ${esc(r.ciudadServicio)}<br><span class="origen">Enviada el ${esc(r.fecha)} · prefiere ${esc(r.canalPref)}</span></div>`).join('') : 'Nada nuevo para guardar.';
   $('impGuardar').hidden = !nuevos.length;
 });

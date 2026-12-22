@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Burbujas de diálogo con signos de pregunta">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2C4B5B"/><stop offset=".55" stop-color="#0F6576"/><stop offset="1" stop-color="#129365"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#06222b" flood-opacity=".35"/></filter>
+    <clipPath id="r"><rect width="600" height="720" rx="40"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="600" height="720" fill="url(#bg)"/>
+    <!-- símbolo en marca de agua -->
+    <g opacity=".1" fill="none" stroke="#fff" stroke-width="26"><circle cx="520" cy="660" r="190"/><circle cx="520" cy="660" r="110"/></g>
+    <!-- trazo de camino con signo de pregunta en línea -->
+    <path d="M120 0 V190 h0 a70 70 0 1 1 70 70 c-26 0-34 18-34 40 v38 M156 368 a20 20 0 1 0 0.1 0 M156 410 V720" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+    <!-- burbuja 1: blanco hueso -->
+    <g filter="url(#sh)" transform="translate(250 70) rotate(-6)">
+      <path d="M20 0h210a20 20 0 0 1 20 20v150a20 20 0 0 1-20 20H110l-46 44 8-44H20A20 20 0 0 1 0 170V20A20 20 0 0 1 20 0z" fill="#F9F9F7"/>
+      <text x="125" y="160" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-weight="900" font-size="150" fill="#2C4B5B">?</text>
+    </g>
+    <!-- burbuja 2: nube verde agua -->
+    <g filter="url(#sh)" transform="translate(300 330) rotate(8)">
+      <path d="M60 60c0-40 50-60 80-34 22-34 82-26 88 16 40-2 60 46 34 72 26 30 0 76-40 66-12 34-70 40-90 10-30 22-84 6-84-36-40-6-46-70-6-82 4-8 10-12 18-12z" fill="#E6F1EE"/>
+      <path d="M95 200 l-30 62 66-46z" fill="#E6F1EE"/>
+      <text x="160" y="190" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-weight="900" font-size="150" fill="#129365">?</text>
+    </g>
+    <!-- burbuja 3: verde claro -->
+    <g filter="url(#sh)" transform="translate(40 470) rotate(-10)">
+      <rect width="200" height="170" rx="40" fill="#c9ecd8"/>
+      <path d="M150 160 l40 46 -6-52z" fill="#c9ecd8"/>
+      <text x="100" y="140" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-weight="900" font-size="130" fill="#0D627B">?</text>
+    </g>
+    <!-- signos sueltos -->
+    <g font-family="Lato, Arial, sans-serif" font-weight="900" fill="#fff">
+      <text x="60" y="400" font-size="70" opacity=".9">?</text>
+      <text x="480" y="300" font-size="56" opacity=".75">?</text>
+      <text x="250" y="660" font-size="64" opacity=".8">?</text>
+      <text x="500" y="560" font-size="80" opacity=".9">?</text>
+    </g>
+  </g>
+</svg>

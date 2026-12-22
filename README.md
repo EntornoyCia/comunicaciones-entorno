@@ -1,0 +1,26 @@
+# Comunicaciones externas y comercial · Entorno y Compañía
+
+Páginas de los servicios de Entorno y Compañía.
+
+| Carpeta | Contenido |
+|---|---|
+| `solicitud-empresas/` | Formulario de solicitudes para empresas |
+| `solicitud-personas/` | Formulario de solicitudes para personas |
+| `panel-comercial/` | Panel del área comercial |
+| `portafolio/` | Portafolio para empresas |
+| `personas/` | Portafolio para personas |
+| `salud-mental/` | Portafolio de salud mental |
+| `biomecanico/` | Portafolio de riesgo biomecánico |
+
+## Para tener en cuenta
+
+- Este repositorio es público. No subir solicitudes, exportaciones del panel ni datos de pacientes o clientes.
+- El panel guarda las solicitudes en el navegador de cada computador. No pasan de un equipo ni de una dirección a otra: hay que exportarlas antes de un cambio.
+- Los formularios envían las solicitudes por correo a gestioncomercial@entornoycia.co mediante FormSubmit.
+
+## Cambiar la dirección del sitio
+
+Las páginas usan enlaces relativos. Solo hay que cambiar:
+
+1. Los PDF: `python3 herramientas/enlaces_pdf.py https://nueva-direccion/` (requiere `pypdf`).
+2. La dirección fija de `SITIO` en `panel-comercial/index.html`, que usa la copia del panel en Claude.

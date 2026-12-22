@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Solicitud para empresas · Entorno y Compañía</title>
+<meta name="claude:search" content="Formulario para que las empresas soliciten exámenes médicos ocupacionales y otros servicios de una IPS. Se elige para quién es el servicio y qué se necesita, se completan unos pocos datos y la solicitud se envía al equipo comercial con opción de seguir por WhatsApp. Formulario guiado por pasos, de una sola página.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f7,#0f1d24);--card:light-dark(#ffffff,#16272f);--ink:light-dark(#2c4b5b,#e4eef1);--mute:light-dark(#5a6e78,#9fb3bc);--line:light-dark(#dce4e7,#284049);--tur:light-dark(#0d627b,#4fb7d3);--ver:light-dark(#129365,#3fcf98);--piz:#2c4b5b;--soft:light-dark(#eaf3f1,#173a33);--warn:light-dark(#b5531a,#ffab70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:46px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ver);outline-offset:2px}
+label{display:block;font-size:15px;font-weight:700;margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--piz);color:#fff}
+.hero .in{max-width:860px;margin:0 auto;padding:28px 20px 34px}
+.hero img{height:34px;width:auto;display:block}
+.hero h1{font-size:clamp(32px,5vw,46px);font-weight:900}
+.hero p{max-width:640px;color:#d6e4e9;margin:12px 0 0;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
+.chips span{background:rgba(255,255,255,.12);border-radius:99px;padding:6px 14px;font-size:14px}
+</style>
+<header class="hero"><div class="in">
+  <img id="logo" alt="Entorno y Compañía">
+  <div class="chips"><span>IPS especializada en SST desde 1997</span><span>Certificados en línea</span><span>68 ciudades y municipios</span></div>
+  <h1>¡Hola! Cuéntanos qué necesitas</h1>
+  <p>En dos minutos nos dices para quién es el servicio. Pídelo hoy: te respondemos por el canal que prefieras en máximo 24 horas hábiles, de lunes a viernes de 7:00 a. m. a 4:00 p. m.</p>
+</div></header>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:24px 20px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.card h2{font-size:21px;color:var(--tur);margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.card h2 i{font-style:normal;background:var(--tur);color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:15px;flex:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;cursor:pointer;min-height:48px}
+.opt strong{display:block;font-size:16px}
+.opt span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.opt[aria-pressed=true]{border-color:var(--ver);background:var(--soft)}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.req::after{content:" *";color:var(--warn)}
+.ayuda{font-size:13px;color:var(--mute);margin-top:4px}
+.ayuda.ok{color:var(--ver);font-weight:700}.ayuda.mal{color:var(--warn);font-weight:700}
+.nit{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:10px}.nit abbr{text-decoration:none}
+.ancho{grid-column:1/-1}
+.multi{border:0;padding:0;margin:0;min-width:0}.multi legend{font-weight:700;margin-bottom:8px;padding:0}
+.chips-op{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.chips-op label{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:400;font-size:15px;cursor:pointer;margin:0;min-height:48px}
+.chips-op input{width:20px;height:20px;min-height:0;flex:none;accent-color:#129365}
+.chips-op label:has(input:checked){border-color:var(--ver);background:var(--soft)}
+.ciu-sel{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ciu-sel button{border:1px solid var(--ver);background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:36px}
+.fila-ciu{display:flex;gap:8px}.fila-ciu input{flex:1}.fila-ciu button{border:0;border-radius:12px;background:var(--tur);color:#fff;font-weight:700;padding:0 16px;cursor:pointer;min-height:44px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;cursor:pointer;margin:0}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:#129365}
+.alerta{padding:14px 16px;border-radius:12px;background:light-dark(#fff3e8,#3a2616);color:var(--warn);font-size:15px;margin-top:14px}
+.sub{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.btn{border:0;border-radius:12px;padding:14px 24px;font-weight:900;font-size:17px;cursor:pointer;min-height:50px;background:var(--ver);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.sec{background:transparent;color:var(--tur);border:2px solid var(--tur)}
+.btn:disabled{opacity:.55;cursor:wait}
+.err{color:var(--warn);font-weight:700;margin-top:10px;min-height:1em}
+</style>
+<main>
+<form id="form" novalidate>
+  <section class="card">
+    <h2><i>1</i>¿Para quién es el servicio?</h2>
+    <div class="opts" id="quien"></div>
+  </section>
+
+  <section class="card" id="paso2" hidden>
+    <h2><i>2</i>¿Qué necesitas?</h2>
+    <div class="opts" id="motivo"></div>
+    <div class="alerta" id="alertaSM" hidden><strong>Si sientes que estás en peligro ahora,</strong> llama a la línea 106 (gratuita, las 24 horas) o al 123. Si no es urgente, déjanos tus datos y un profesional te contactará.</div>
+  </section>
+
+  <section class="card" id="paso3" hidden>
+    <h2><i>3</i>Cuéntanos un poco más</h2>
+    <div class="campos" id="campos"></div>
+  </section>
+
+  <section class="card" id="paso4" hidden>
+    <h2><i id="n4">4</i>¿Cómo te contactamos?</h2>
+    <div class="campos">
+      <div><label for="nombre" class="req">Tu nombre</label><input id="nombre" autocomplete="name"></div>
+      <div><label for="canalPref" class="req">¿Por cuál canal de comunicación prefieres que te contactemos?</label>
+        <select id="canalPref"><option>WhatsApp</option><option>Correo electrónico</option><option>Llamada telefónica</option></select></div>
+      <div><label for="wa4" id="lWa4" class="req">Tu número de WhatsApp</label><input id="wa4" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ej.: 300 123 4567"><div class="ayuda">Escribe el número completo para poder contactarte. Si no es de Colombia, incluye el indicativo del país.</div></div>
+      <div><label for="correo" id="lCorreo">Tu correo electrónico</label><input id="correo" type="email" autocomplete="email" placeholder="nombre@correo.com"></div>
+      <div><label for="ciudadOrigen">Ciudad desde la que escribes</label><input id="ciudadOrigen" placeholder="Ej.: Bogotá"></div>
+      <div id="bCiudadServicio"><label for="ciudadServicio" class="req">Ciudad donde necesitas el servicio</label><input id="ciudadServicio" placeholder="Si son varias, sepáralas con comas"></div>
+      <div><label for="asesor">¿Alguien de nuestro equipo ya te está asesorando?</label><input id="asesor" placeholder="Si es así, escribe su nombre"></div>
+      <div id="bMedio"><label for="medio">¿Cómo nos conociste?</label>
+        <select id="medio"><option value="">Elige…</option><option>Instagram</option><option>LinkedIn</option><option>Facebook</option><option>Página web</option><option>Portafolio</option><option>Recomendación</option><option>Ya soy cliente</option><option>Otro</option></select></div>
+      <div><label for="notas">Notas (observaciones o recomendaciones)</label><input id="notas" placeholder="Algo que debamos tener en cuenta"></div>
+    </div>
+    <div class="sub">
+      <label class="chk"><input type="checkbox" id="copia"> Quiero recibir una copia de mi solicitud en mi correo</label>
+    </div>
+    <div class="sub">
+      <label class="chk"><input type="checkbox" id="acepto"> <span>Autorizo a Entorno y Compañía a tratar mis datos para responder esta solicitud, conforme a la Ley 1581 de 2012. No incluyas aquí información de diagnósticos o de salud.</span></label>
+    </div>
+    <div class="sub">
+      <button class="btn" id="enviar" type="submit">Enviar solicitud</button>
+      <div class="err" id="err" role="alert"></div>
+    </div>
+  </section>
+</form>
+
+<style>
+#gracias h2{font-size:30px;color:var(--ver);display:block}
+.cod{display:inline-block;background:var(--soft);color:var(--tur);font-weight:900;border-radius:10px;padding:6px 12px;margin:10px 0 16px}
+.resumen{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:14px 16px;font-size:15px}
+.acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:20px}
+.links a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--tur);font-weight:700;text-decoration:none;background:var(--card)}
+.links a span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+</style>
+<section class="card" id="gracias" hidden aria-live="polite">
+  <h2 id="gTitulo">¡Listo! Recibimos tu solicitud</h2>
+  <div class="cod" id="gCodigo"></div>
+  <p class="ayuda" style="margin:-8px 0 14px">Te confirmaremos el número completo cuando te respondamos.</p>
+  <p id="gTexto"></p>
+  <div class="resumen" id="gResumen"></div>
+  <div class="acc">
+    <a class="btn" id="gWa" href="#" target="_blank" rel="noopener">Continuar por WhatsApp</a>
+    <button class="btn sec" id="gNueva" type="button">Hacer otra solicitud</button>
+  </div>
+  <div class="links">
+    <a href="../portafolio/" target="_blank" rel="noopener">Portafolio para empresas<span>Paquetes, SST y Huoli</span></a>
+    <a href="../salud-mental/" target="_blank" rel="noopener">Salud mental<span>Habilidades blandas y riesgo psicosocial</span></a>
+    <a href="../biomecanico/" target="_blank" rel="noopener">Riesgo biomecánico<span>Programa en 5 fases</span></a>
+    <a href="https://entornoycia.simedi.com.co/certificado/" target="_blank" rel="noopener">Certificados y citas<span>Descarga tus resultados</span></a>
+  </div>
+</section>
+<p class="ayuda" style="text-align:center;margin-top:24px">Entorno y Compañía · Transversal 19 A #98-28, piso 4, Bogotá · WhatsApp +57 313 413 0279 · gestioncomercial@entornoycia.co</p>
+</main>
+
+<script>
+{
+document.getElementById('logo').src = 'data:image/webp;base64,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';
+const WA = '573134130279', MAILTO = 'gestioncomercial@entornoycia.co';
+const ARCH = (et) => ['archivo', et, 'file', 'Foto o PDF, máximo 5 MB', 0];
+const EMP = ['empresa', 'Nombre de la empresa', 'text', 'Razón social', 1];
+const NIT = ['nit', 'NIT', 'nit', '900.000.000', 0];
+const CARGO = ['contacto', 'Tu cargo', 'text', 'Ej.: analista de gestión humana', 1];
+const PAQUETES = ['Administrativo', 'Conductores', 'Trabajo en alturas (básico / recomendado / espacios confinados)', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Riesgo eléctrico', 'PSV · Seguridad vial', 'Salud y bienestar integral (Huoli)'];
+const CIUDADES = ['Bogotá', 'Medellín', 'Cali', 'Barranquilla', 'Cartagena', 'Bucaramanga', 'Cúcuta', 'Pereira', 'Manizales', 'Armenia', 'Ibagué', 'Neiva', 'Villavicencio', 'Pasto', 'Popayán', 'Santa Marta', 'Valledupar', 'Montería', 'Sincelejo', 'Riohacha', 'Tunja', 'Yopal', 'Florencia', 'Quibdó', 'Arauca', 'Mocoa', 'San José del Guaviare', 'Leticia', 'Inírida', 'Mitú', 'Puerto Carreño', 'San Andrés', 'Soacha', 'Chía', 'Zipaquirá', 'Facatativá', 'Fusagasugá', 'Girardot', 'Mosquera', 'Funza', 'Madrid', 'Cota', 'Tocancipá', 'Sogamoso', 'Duitama', 'Chiquinquirá', 'Bello', 'Itagüí', 'Envigado', 'Rionegro', 'Apartadó', 'Turbo', 'Caucasia', 'Palmira', 'Buenaventura', 'Tuluá', 'Buga', 'Cartago', 'Jamundí', 'Yumbo', 'Soledad', 'Malambo', 'Floridablanca', 'Girón', 'Piedecuesta', 'Barrancabermeja', 'Dosquebradas', 'Santa Rosa de Cabal', 'Espinal', 'Pitalito', 'Garzón', 'Ipiales', 'Tumaco', 'Ciénaga', 'Aguachica', 'Maicao', 'Magangué', 'Lorica', 'Acacías', 'Granada', 'Puerto Gaitán', 'Aguazul', 'Tauramena', 'Ocaña', 'Pamplona', 'Villa del Rosario'];
+const CIIU = ['ciiu', 'Actividad económica principal de la empresa', 'select', ['A · Agricultura, ganadería, caza, silvicultura y pesca (cultivos, fincas, flores, piscicultura)', 'B · Explotación de minas y canteras (minería, petróleo, gas, canteras)', 'C · Industrias manufactureras (fábricas, plantas de producción, alimentos procesados)', 'D · Suministro de electricidad, gas y vapor (generación y distribución de energía)', 'E · Agua, alcantarillado y gestión de residuos (acueductos, aseo, reciclaje)', 'F · Construcción (obras civiles, edificaciones, instalaciones)', 'G · Comercio al por mayor y al por menor (tiendas, distribuidoras, talleres de vehículos)', 'H · Transporte y almacenamiento (carga, pasajeros, bodegas, mensajería)', 'I · Alojamiento y servicios de comida (hoteles, restaurantes, catering)', 'J · Información y comunicaciones (tecnología, medios, telecomunicaciones)', 'K · Actividades financieras y de seguros (bancos, aseguradoras, fondos)', 'L · Actividades inmobiliarias (administración y venta de inmuebles)', 'M · Actividades profesionales, científicas y técnicas (consultoría, ingeniería, abogados, contadores)', 'N · Servicios administrativos y de apoyo (vigilancia, aseo, temporales, call center)', 'O · Administración pública y defensa (entidades del Estado)', 'P · Educación (colegios, universidades, institutos)', 'Q · Salud humana y asistencia social (clínicas, IPS, hogares geriátricos)', 'R · Arte, entretenimiento y recreación (eventos, deportes, cultura)', 'S · Otras actividades de servicios (asociaciones, peluquerías, reparaciones)', 'T · Hogares como empleadores (servicio doméstico)', 'U · Organizaciones extraterritoriales (embajadas, organismos internacionales)', 'No la sé'], 1, 'Elige la que más se parece a lo que hace tu empresa. Nos ayuda a saber el nivel de riesgo y los exámenes que corresponden a cada cargo.'];
+const RIESGO = ['riesgo', 'Nivel de riesgo ARL de la empresa (si lo conoces)', 'select', ['I · Mínimo (oficinas)', 'II · Bajo', 'III · Medio', 'IV · Alto', 'V · Máximo (alturas, minería, explosivos)', 'No lo sé'], 0, 'Aparece en el certificado de afiliación a la ARL.'];
+// [codigo, título, descripción, campos]
+const OPC = {
+  empresa: [
+    ['E1', 'Exámenes específicos · soy cliente', 'Mi empresa ya trabaja con ustedes', [EMP, NIT, ['cargos', 'Cargos', 'text', 'Ej.: auxiliar de bodega', 1], ['personas', '¿Cuántas personas necesitan los exámenes?', 'number', '1', 1], ['tipoEx', 'Tipo de examen', 'text', 'Ej.: optometría', 1], CARGO]],
+    ['E2', 'Pocos exámenes', 'Uno a cinco exámenes puntuales', [EMP, NIT, CIIU, RIESGO, ['cargos', 'Cargos', 'text', 'Ej.: administrativo, conductor', 1, 'Si son varios, sepáralos con comas.'], ['personas', 'Número de personas', 'number', '1', 1], ['examenes', '¿Qué exámenes necesitas?', 'text', 'Ej.: optometría, audiometría', 1, 'Si son varios, sepáralos con comas.'], CARGO]],
+    ['E4', 'Tarifas para planear el presupuesto del año', 'Tarifario, licitación o comparación', [EMP, NIT, CIIU, RIESGO, ['planta', 'Total de colaboradores', 'number', '120', 1], ['examenesMes', 'Promedio de exámenes que enviarías al mes', 'number', 'Ej.: 15', 1, 'Suma ingresos, periódicos y egresos.'], ['paquetes', '¿Cuáles son los paquetes que necesitas?', 'multi', PAQUETES, 1, 'Puedes elegir varios.'], ['ciudades', '¿En qué ciudades los necesitas?', 'ciudades', CIUDADES, 1, 'Escribe y elige cada ciudad. Puedes agregar varias.'], ['profesiograma', '¿Cuentas con profesiograma?', 'select', ['Sí', 'No'], 1], ['incluirProf', '¿Deseas que lo incluyamos en la propuesta económica?', 'select', ['Sí', 'No'], 1, '', ['profesiograma', 'No']], CARGO]],
+    ['E5', 'Asesoría SG-SST (Profesiograma, batería, capacitación y otras necesidades)', '', [EMP, CIIU, RIESGO, ['necesidad', 'Necesidad', 'select', ['Profesiograma', 'Batería de riesgo psicosocial', 'Capacitación', 'Implementación del SG-SST', 'Exámenes periódicos y diagnóstico de condiciones de salud', 'Reintegro y seguimiento a recomendaciones', 'Alcohol y sustancias psicoactivas', 'Sistemas de vigilancia epidemiológica', 'Salud mental y prevención del acoso', 'Comités COPASST y COCOLAB', 'Higiene o seguridad industrial', 'Huoli Wellbeing', 'Otra necesidad'], 1], ['colab', 'Total de colaboradores', 'number', '50', 1], CARGO]],
+    ['E3', 'Varios cargos, ciudades o jornada en la empresa', 'Ingresos, periódicos o jornada extramural', [EMP, NIT, CIIU, RIESGO, ['colab', 'Total de colaboradores', 'number', '50', 1], ['perfiles', 'Cargos y cuántas personas por cargo', 'text', 'Ej.: 30 operativos, 10 conductores', 1], ['modalidad', 'Modalidad', 'select', ['En la sede', 'Jornada extramural', 'Mixta', 'Telemedicina (requiere validación previa)'], 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
+    ['E6', 'Paquetes por cargo', 'Administrativo, conductores, alturas y más', [EMP, CIIU, RIESGO, ['paquete', 'Paquete', 'select', ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Riesgo eléctrico', 'PSV · Seguridad vial', 'Otro cargo'], 1], ['personas', 'Número de personas', 'number', '1', 1], ['profesiograma', '¿Tienen profesiograma?', 'select', ['Sí', 'No', 'No sé'], 0], CARGO, ARCH('Profesiograma (opcional)')]],
+  ],
+  cliente: [
+    ['C', 'Certificados, resultados o una inquietud', 'Ya me atendieron', [['tipoC', '¿Qué necesitas?', 'select', ['Certificados', 'Resultados', 'Queja o reclamo', 'Otra inquietud'], 1], EMP, ['detalle', 'Cuéntanos qué necesitas resolver', 'text', 'Sin datos de salud', 1]]],
+  ],
+};
+const QUIEN = [['empresa', 'Para mi empresa', 'Exámenes, paquetes, SST, bienestar'], ['cliente', 'Certificados - PQR', 'Ya soy cliente']];
+const QMAP = { empresa: 'empresa', cliente: 'cliente' };
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let st = { quien: '', op: null };
+
+// Dígito de verificación del NIT (módulo 11, DIAN)
+const NIT_AYUDA = 'El DV (dígito de verificación) es el número que va después del guion en el RUT.';
+const soloDig = (v) => v.replace(/\D/g, '');
+function calcDV(nit) {
+  const pesos = [3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 67, 71];
+  const r = [...nit].reverse().reduce((t, d, i) => t + d * pesos[i], 0) % 11;
+  return String(r > 1 ? 11 - r : r);
+}
+// Devuelve { error, foco } o { valor } con el formato 900000000-0
+function leerNit() {
+  const n = soloDig($('c-nit').value), dv = soloDig($('c-dv').value);
+  if (!n && !dv) return { valor: '' };
+  if (n.length < 6 || n.length > 10) return { error: 'Revisa el NIT: debe tener entre 6 y 10 dígitos, sin contar el DV.', foco: 'c-nit' };
+  if (!dv) return { error: 'Falta el DV: es el número que va después del guion en el RUT.', foco: 'c-dv' };
+  if (calcDV(n) !== dv) return { error: 'El NIT y el DV no coinciden. Revísalos en el RUT de la empresa.', foco: 'c-nit' };
+  return { valor: n + '-' + dv };
+}
+function separarNit() {
+  // Si pegan el NIT completo, el último dígito pasa a la casilla DV
+  const v = $('c-nit').value.trim(), g = v.match(/^([\d.\s]+)[-–]\s*(\d)$/), n = soloDig(v);
+  if (g) { $('c-nit').value = g[1].trim(); $('c-dv').value = g[2]; }
+  else if (/^[89]\d{9}$/.test(n) && !$('c-dv').value && calcDV(n.slice(0, 9)) === n[9]) { $('c-nit').value = n.slice(0, 9); $('c-dv').value = n[9]; }
+}
+function avisoNit() {
+  const r = leerNit(), a = $('nitAyuda'), listo = soloDig($('c-dv').value) !== '';
+  a.textContent = r.valor ? '✓ NIT verificado' : (listo && r.error) || NIT_AYUDA;
+  a.className = 'ayuda' + (r.valor ? ' ok' : listo && r.error ? ' mal' : '');
+}
+
+function campo([id, et, ty, op, rq, ay]) {
+  const lab = `<label for="c-${id}" class="${rq ? 'req' : ''}">${esc(et)}</label>`;
+  const ayu = ay ? `<div class="ayuda">${esc(ay)}</div>` : '';
+  if (ty === 'select') return `<div${id === 'ciiu' ? ' style="grid-column:1/-1"' : ''}>${lab}<select id="c-${id}" data-k="${id}"><option value="">Elige…</option>${op.map((o) => `<option>${esc(o)}</option>`).join('')}</select>${ayu}</div>`;
+  if (ty === 'nit') return `<div><div class="nit"><div>${lab}<input id="c-nit" data-k="nit" inputmode="numeric" maxlength="16" placeholder="${esc(op)}" aria-describedby="nitAyuda"></div><div><label for="c-dv"><abbr title="Dígito de verificación">DV</abbr></label><input id="c-dv" inputmode="numeric" maxlength="1" placeholder="0" aria-label="Dígito de verificación del NIT" aria-describedby="nitAyuda"></div></div><div class="ayuda" id="nitAyuda" role="status">${NIT_AYUDA}</div></div>`;
+  if (ty === 'multi') return `<fieldset class="multi ancho"><legend class="${rq ? 'req' : ''}">${esc(et)}</legend><input type="hidden" id="c-${id}" data-k="${id}"><div class="chips-op" data-multi="${id}">${op.map((o) => `<label><input type="checkbox" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</div>${ayu}</fieldset>`;
+  if (ty === 'ciudades') return `<div class="ancho">${lab}<input type="hidden" id="c-${id}" data-k="${id}"><div class="fila-ciu"><input id="c-${id}-txt" list="lista-${id}" placeholder="Ej.: Medellín" autocomplete="off"><button type="button" data-addciu="${id}">Agregar</button></div><datalist id="lista-${id}">${op.map((o) => `<option value="${esc(o)}">`).join('')}</datalist><div class="ciu-sel" id="c-${id}-sel" aria-live="polite"></div>${ayu}</div>`;
+  if (ty === 'file') return `<div>${lab}<input id="c-${id}" type="file" accept="image/*,application/pdf"><div class="ayuda">${esc(op)}. También puedes enviarla luego por WhatsApp.</div></div>`;
+  return `<div>${lab}<input id="c-${id}" data-k="${id}" type="${ty}" placeholder="${esc(op)}"${ty === 'number' ? ' min="0" inputmode="numeric"' : ''}>${ayu}</div>`;
+}
+$('quien').innerHTML = QUIEN.map(([k, t, d]) => `<button class="opt" type="button" data-q="${k}" aria-pressed="false"><strong>${t}</strong><span>${d}</span></button>`).join('');
+
+function elegirQuien(q) {
+  st = { quien: q, op: null };
+  document.querySelectorAll('#quien .opt').forEach((b) => b.setAttribute('aria-pressed', b.dataset.q === q));
+  $('motivo').innerHTML = OPC[q].map((o, i) => `<button class="opt" type="button" data-i="${i}" aria-pressed="false"><strong>${esc(o[1])}</strong>${o[2] ? `<span>${esc(o[2])}</span>` : ''}</button>`).join('');
+  $('paso2').hidden = false; $('paso3').hidden = true; $('paso4').hidden = true; $('alertaSM').hidden = true;
+  if (OPC[q].length === 1) elegirOp(0);
+  $('paso2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+// Preguntas que solo aparecen según otra respuesta: [campo, valor] en la última posición
+const visible = (c) => !c[6] || $('c-' + c[6][0]).value === c[6][1];
+const condicionales = () => st.op[3].filter((c) => c[6]).forEach((c) => { $('c-' + c[0]).parentElement.hidden = !visible(c); });
+function elegirOp(i) {
+  st.op = OPC[st.quien][i];
+  document.querySelectorAll('#motivo .opt').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === i));
+  const c = st.op[3];
+  $('alertaSM').hidden = st.op[0] !== 'P4';
+  $('campos').innerHTML = c.map(campo).join('');
+  condicionales();
+  $('paso3').hidden = c.length === 0; $('paso4').hidden = false;
+  $('n4').textContent = c.length ? '4' : '3';
+  $('bMedio').hidden = yaCliente();
+  $('bCiudadServicio').hidden = tieneCiudades();
+  const emp = st.quien === 'empresa';
+  $('lCorreo').textContent = emp ? 'Correo corporativo' : 'Tu correo electrónico';
+  $('lCorreo').className = emp ? 'req' : '';
+  (c.length ? $('paso3') : $('paso4')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('quien').addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b) elegirQuien(b.dataset.q); });
+$('motivo').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) elegirOp(+b.dataset.i); });
+$('campos').addEventListener('input', (e) => { if (e.target.id === 'c-nit' || e.target.id === 'c-dv') avisoNit(); });
+$('campos').addEventListener('change', (e) => {
+  condicionales();
+  if (e.target.id === 'c-nit') { separarNit(); avisoNit(); }
+  const m = e.target.closest('[data-multi]');
+  if (m) $('c-' + m.dataset.multi).value = [...m.querySelectorAll('input:checked')].map((x) => x.value).join(', ');
+  if (e.target.matches('[list^="lista-"]') && e.target.value.trim()) agregarCiudad(e.target.id.replace(/^c-|-txt$/g, ''));
+});
+// Ciudades: lista de opción múltiple con las ciudades de Colombia
+function pintarCiudades(id) {
+  const lista = $('c-' + id).value ? $('c-' + id).value.split(', ') : [];
+  $('c-' + id + '-sel').innerHTML = lista.map((c) => `<button type="button" data-quitar="${esc(id)}" data-c="${esc(c)}" aria-label="Quitar ${esc(c)}">${esc(c)} ✕</button>`).join('');
+}
+function agregarCiudad(id) {
+  const t = $('c-' + id + '-txt'), v = t.value.trim().replace(/\s+/g, ' ');
+  if (!v) return;
+  const lista = $('c-' + id).value ? $('c-' + id).value.split(', ') : [];
+  const oficial = CIUDADES.find((c) => c.toLowerCase() === v.toLowerCase()) || v;
+  if (!lista.includes(oficial)) lista.push(oficial);
+  $('c-' + id).value = lista.join(', '); t.value = ''; pintarCiudades(id);
+}
+$('campos').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-addciu]'); if (a) agregarCiudad(a.dataset.addciu);
+  const q = e.target.closest('[data-quitar]');
+  if (q) { const id = q.dataset.quitar; $('c-' + id).value = $('c-' + id).value.split(', ').filter((c) => c !== q.dataset.c).join(', '); pintarCiudades(id); }
+});
+$('campos').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[list^="lista-"]')) { e.preventDefault(); agregarCiudad(e.target.id.replace(/^c-|-txt$/g, '')); } });
+// Lleva el foco a un campo, también si es una lista de opción múltiple
+function enfocar(id) { const el = $(id); if (el.type !== 'hidden') return el.focus(); const v = $(id + '-txt') || el.parentElement.querySelector('input:not([type=hidden])'); if (v) v.focus(); }
+const tieneCiudades = () => !!st.op && st.op[3].some((c) => c[2] === 'ciudades');
+$('canalPref').addEventListener('change', () => { $('lWa4').className = $('canalPref').value === 'Correo electrónico' ? '' : 'req'; $('lCorreo').className = ($('canalPref').value === 'Correo electrónico' || st.quien === 'empresa' || $('copia').checked) ? 'req' : ''; });
+$('copia').addEventListener('change', () => $('canalPref').dispatchEvent(new Event('change')));
+
+const hoyISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+// Fecha de la solicitud (SE-AAMMDD). El trimestre y el consecutivo se asignan al entrar al panel comercial.
+const codigo = () => 'SE-' + hoyISO().slice(2).replace(/-/g, '');
+// Identificador interno para que el panel no guarde dos veces la misma solicitud
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
+// A quien ya es cliente no se le pregunta cómo nos conoció
+const yaCliente = () => !!st.op && ['E1', 'C'].includes(st.op[0]);
+const val = (id) => $(id).value.trim();
+// Número completo, solo dígitos. El panel lo recibe en el campo wa4.
+const waNum = () => val('wa4').replace(/\D/g, '');
+
+// Enlaces con tipo y origen: ?tipo=P3&origen=instagram
+(() => {
+  const q = new URLSearchParams(location.search);
+  const MEDIOS = { instagram: 'Instagram', linkedin: 'LinkedIn', facebook: 'Facebook', web: 'Página web', portafolio: 'Portafolio', recomendacion: 'Recomendación', cliente: 'Ya soy cliente' };
+  const o = (q.get('origen') || '').toLowerCase();
+  if (MEDIOS[o]) $('medio').value = MEDIOS[o];
+  // E7 se unió con E5 (Asesoría SG-SST)
+  const t = (q.get('tipo') || '').toUpperCase().replace('E7', 'E5'), quien = q.get('para');
+  if (!t) return;
+  const orden = quien && OPC[quien] ? [quien] : ['empresa', 'cliente'];
+  for (const k of orden) { const i = OPC[k].findIndex((x) => x[0] === t); if (i >= 0) { elegirQuien(k); elegirOp(i); for (const [c, v] of q) { const el = $('c-' + c); if (el && el.tagName === 'SELECT' && [...el.options].some((o) => o.text === v)) el.value = v; } return; } }
+})();
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = $('err'); err.textContent = '';
+  if (!st.op) { err.textContent = 'Elige para quién es el servicio y qué necesitas.'; return; }
+  const campos = {}; let falta = null, nit = {};
+  st.op[3].filter(visible).forEach(([id, et, ty, , rq]) => {
+    if (ty === 'file') return;
+    if (ty === 'nit') { separarNit(); avisoNit(); nit = leerNit(); if (nit.valor) campos.nit = nit.valor; return; }
+    const v = $('c-' + id).value.trim(); if (v) campos[id] = v; else if (rq && !falta) falta = 'c-' + id;
+  });
+  if (nit.error) { err.textContent = nit.error; $(nit.foco).focus(); return; }
+  const correo = val('correo'), canal = $('canalPref').value;
+  if (!falta && !val('nombre')) falta = 'nombre';
+  if (!falta && (canal !== 'Correo electrónico' || val('wa4')) && !/^\d{10,15}$/.test(waNum())) falta = 'wa4';
+  if (!falta && !tieneCiudades() && !val('ciudadServicio')) falta = 'ciudadServicio';
+  const pideCorreo = st.quien === 'empresa' || canal === 'Correo electrónico' || $('copia').checked;
+  if (!falta && (pideCorreo || correo) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) falta = 'correo';
+  if (falta) { err.textContent = 'Revisa el campo marcado: falta o no está completo.'; enfocar(falta); return; }
+  if (!$('acepto').checked) { err.textContent = 'Para enviarla necesitamos tu autorización para tratar tus datos.'; $('acepto').focus(); return; }
+  const archivo = $('c-archivo') && $('c-archivo').files[0];
+  if (archivo && archivo.size > 5 * 1024 * 1024) { err.textContent = 'El archivo pesa más de 5 MB: envíalo mejor por WhatsApp.'; return; }
+  if (archivo) campos.archivo = 'Adjunto: ' + archivo.name;
+
+  const cod = codigo();
+  const ciudadesElegidas = campos.ciudades; delete campos.ciudades;
+  const reg = { v: 2, uid: uid(), code: cod, tipo: st.op[0], quien: QMAP[st.quien], campos, nombre: val('nombre'), canalPref: canal, wa4: waNum(), correo, ciudadOrigen: val('ciudadOrigen'), ciudadServicio: tieneCiudades() ? (ciudadesElegidas || '') : val('ciudadServicio'), asesor: val('asesor'), medio: yaCliente() ? 'Ya es cliente' : $('medio').value, notas: val('notas'), copia: $('copia').checked, fecha: hoyISO() };
+  const etq = {}; st.op[3].forEach((c) => (etq[c[0]] = c[1]));
+  const lineas = Object.entries(campos).map(([k, v]) => '- ' + (etq[k] || k) + ': ' + v);
+  const resumen = ['Solicitud ' + cod, '', '- Servicio: ' + st.op[1], ...lineas, '- Ciudad del servicio: ' + reg.ciudadServicio, reg.ciudadOrigen ? '- Escribe desde: ' + reg.ciudadOrigen : '', '- Nombre: ' + reg.nombre, '- Prefieres que te contactemos por: ' + canal, reg.wa4 ? '- WhatsApp: ' + reg.wa4 : '', correo ? '- Correo: ' + correo : '', reg.asesor ? '- Te asesora: ' + reg.asesor : '', reg.medio && !yaCliente() ? '- Nos conociste por: ' + reg.medio : '', reg.notas ? '- Notas: ' + reg.notas : ''].filter((x) => x !== '').join('\n');
+
+  const b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
+  let ok = false;
+  try {
+    const fd = new FormData();
+    fd.append('_subject', 'Solicitud ' + cod + ' · ' + st.op[1] + ' · ' + (campos.empresa || reg.nombre));
+    fd.append('_template', 'box'); fd.append('_captcha', 'false');
+    if (correo) fd.append('_replyto', correo);
+    if (reg.copia && correo) fd.append('_cc', correo);
+    fd.append('Solicitud', resumen);
+    fd.append('Código para el panel comercial', 'EYC1:' + b64(JSON.stringify(reg)));
+    if (archivo) fd.append('attachment', archivo, archivo.name);
+    const r = await fetch('https://formsubmit.co/ajax/' + MAILTO, { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
+    const j = await r.json().catch(() => ({}));
+    ok = r.ok && String(j.success) === 'true';
+  } catch (x) { ok = false; }
+  b.disabled = false; b.textContent = 'Enviar solicitud';
+
+  const wa = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, acabo de enviar la solicitud ' + cod + '.\n\n' + resumen + (archivo ? '\n\nTe envío aquí la foto del documento.' : ''));
+  $('gWa').href = wa;
+  $('gCodigo').textContent = 'Código de tu solicitud: ' + cod;
+  $('gResumen').textContent = resumen;
+  if (ok) {
+    $('gTitulo').textContent = '¡Listo! Recibimos tu solicitud';
+    $('gTexto').textContent = 'Te contactaremos por ' + ({ 'WhatsApp': 'WhatsApp', 'Correo electrónico': 'correo electrónico', 'Llamada telefónica': 'llamada' }[canal]) + ' en máximo 24 horas hábiles' + (reg.copia ? ', y te enviamos una copia a ' + correo : '') + '. Si quieres avanzar ya, continúa por WhatsApp con este resumen' + (archivo ? '.' : '.');
+    $('gWa').textContent = 'Continuar por WhatsApp';
+  } else {
+    $('gTitulo').textContent = 'Casi listo: envíanosla por WhatsApp';
+    $('gTexto').textContent = 'No pudimos enviar tu solicitud automáticamente. Toca el botón y se abrirá WhatsApp con el resumen listo para enviar' + (archivo ? '; adjunta allí la foto del documento.' : '.');
+    $('gWa').textContent = 'Enviar por WhatsApp';
+  }
+  $('form').hidden = true; $('gracias').hidden = false; scrollTo({ top: 0, behavior: 'smooth' });
+});
+$('gNueva').addEventListener('click', () => { $('form').reset(); $('form').hidden = false; $('gracias').hidden = true; ['paso2', 'paso3', 'paso4'].forEach((p) => ($(p).hidden = true)); st = { quien: '', op: null }; document.querySelectorAll('#quien .opt').forEach((b) => b.setAttribute('aria-pressed', 'false')); scrollTo({ top: 0 }); });
+}
+</script>
+</body>
+</html>

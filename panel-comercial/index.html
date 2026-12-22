@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel comercial de solicitudes · Entorno y Compañía</title>
+<meta name="claude:search" content="Panel interno del área comercial para gestionar las solicitudes de clientes: bandeja con histórico, rutas de atención (rápida, asesorada, cliente activo), estados, seguimientos e indicadores; registro de solicitudes atendidas por teléfono; e importación de las solicitudes que llegan por correo desde el formulario público. Parecido a un CRM sencillo con guía de respuesta.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f7,#0f1d24);--card:light-dark(#ffffff,#16272f);--ink:light-dark(#2c4b5b,#e4eef1);--mute:light-dark(#5a6e78,#9fb3bc);--line:light-dark(#dce4e7,#284049);--tur:light-dark(#0d627b,#4fb7d3);--ver:light-dark(#129365,#3fcf98);--piz:#2c4b5b;--soft:light-dark(#eaf3f1,#173a33);--warn:light-dark(#b5531a,#ffab70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:44px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ver);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--piz);color:#fff}
+.bar{max-width:1240px;margin:0 auto;padding:18px 20px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.bar img{height:30px;width:auto}
+.bar h1{font-size:clamp(24px,3.4vw,34px);font-weight:900;flex:1 1 280px}
+.bar .der{font-size:13px;color:#cfe2e8;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.bar .der a{color:#9fe0c4;font-weight:700}
+.bar .der button{background:none;border:1px solid #6b8794;color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:13px}
+.tabs{max-width:1240px;margin:14px auto 0;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
+.tabs a{color:#cfe2e8;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:12px 12px 0 0;min-height:44px;white-space:nowrap}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabs b{background:#129365;color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;margin-left:6px}
+</style>
+<header>
+  <div class="bar">
+    <img id="logo" alt="Entorno y Compañía">
+    <h1>Panel comercial de solicitudes</h1>
+    <div class="der"><span id="estadoDb">Conectando con el histórico…</span><span>Formulario para empresas: <a id="abrirFormEmp" href="../solicitud-empresas/" target="_blank" rel="noopener">abrir</a> <button type="button" id="copiarFormEmp">Copiar enlace</button></span><span>Formulario para personas: <a id="abrirForm" href="../solicitud-personas/" target="_blank" rel="noopener">abrir</a> <button type="button" id="copiarForm">Copiar enlace</button></span></div>
+  </div>
+  <nav class="tabs">
+    <a href="#bandeja" id="t-bandeja">Bandeja <b id="nNuevas">0</b></a>
+    <a href="#registrar" id="t-registrar">Registrar solicitud</a>
+    <a href="#importar" id="t-importar">Importar del formulario</a>
+    <a href="#reporte" id="t-reporte">Reporte por trimestre</a>
+  </nav>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:22px 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi small{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.kpi strong{display:block;font-size:34px;font-weight:900;line-height:1.1;margin-top:4px}
+.kpi.alerta strong{color:var(--warn)}
+.rutas .fila{display:grid;grid-template-columns:110px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:13px;margin-top:6px}
+.rutas .b{height:10px;border-radius:99px;background:var(--line)}
+.rutas .b div{height:100%;border-radius:99px}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.filtros>div{flex:1 1 160px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:14px}
+th{background:#0d627b;color:#fff;text-align:left;padding:10px;font-size:13px}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+td select,td input{min-height:38px;padding:6px 8px;font-size:14px}
+tr.det>td{background:var(--soft)}
+.vence{color:var(--warn);font-weight:700}
+.link{background:none;border:0;color:var(--tur);font-weight:700;cursor:pointer;padding:6px 0;min-height:32px}
+.ruta{display:inline-block;color:#fff;font-weight:900;font-size:12px;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.r-rapida{background:#129365}.r-asesorada{background:#0d627b}.r-activo{background:#2c4b5b;outline:1px solid #6b8794}
+.guia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:800px){.guia{grid-template-columns:minmax(0,1fr)}}
+.guia h4{font-size:13px;color:var(--tur);margin:10px 0 6px}
+.guia ul{margin:0;padding-left:18px;font-size:14px}
+.guia p{margin:0 0 4px;font-size:14px}
+.guia a{color:var(--tur);font-weight:700}
+.origen{font-size:12px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}.stack tr.det td{padding-inline-start:0}.stack tr.det td::before{display:none}}
+</style>
+<main>
+<p id="demo" hidden style="margin:0 0 18px;padding:12px 16px;border-radius:12px;background:light-dark(#fff3e8,#3a2616);color:var(--warn);font-size:14px"><strong>Versión de revisión.</strong> En este enlace la bandeja se guarda solo en este navegador y no la ve el resto del equipo. Puede registrar e importar solicitudes de prueba para ver cómo funciona.</p>
+<section id="v-bandeja">
+  <div class="kpis">
+    <div class="kpi"><small>Nuevas sin atender</small><strong id="kNuevas">0</strong></div>
+    <div class="kpi"><small>Solicitudes este mes</small><strong id="kMes">0</strong></div>
+    <div class="kpi rutas"><small>Por ruta (este mes)</small><div id="kRutas"></div></div>
+    <div class="kpi"><small>Aprobación (aprobadas / cerradas)</small><strong id="kConv">—</strong></div>
+    <div class="kpi alerta"><small>Seguimientos vencidos</small><strong id="kVenc">0</strong></div>
+    <div class="kpi rutas"><small>Cómo nos conocieron (este mes)</small><div id="kMedios"></div></div>
+  </div>
+  <div class="filtros">
+    <div><label for="fBuscar">Buscar</label><input id="fBuscar" placeholder="Nombre, empresa, código, ciudad…"></div>
+    <div><label for="fRuta">Ruta</label><select id="fRuta"><option value="">Todas</option><option value="rapida">Rápida</option><option value="asesorada">Asesorada</option><option value="activo">Cliente activo</option></select></div>
+    <div><label for="fTipo">Tipo</label><select id="fTipo"><option value="">Todos</option></select></div>
+    <div><label for="fEstado">Estado</label><select id="fEstado"><option value="">Todos</option></select></div>
+    <div style="flex:0 0 auto"><button class="btn sec" id="exportar" type="button">Exportar CSV</button></div>
+  </div>
+  <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Fecha</th><th>Solicitud</th><th>Ruta</th><th>Quién</th><th>Ciudad del servicio</th><th>Prefiere</th><th>Estado</th><th>Seguimiento</th><th></th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+  </div>
+  <p class="nota" id="vacioHist">Aún no hay solicitudes. Importe las que llegan del formulario o registre una atendida por teléfono.</p>
+  <textarea id="csvBox" hidden aria-label="CSV para copiar"></textarea>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.paso{margin-bottom:16px}
+.paso h2{font-size:18px;color:var(--tur);margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.paso h2 i{font-style:normal;background:var(--tur);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:14px;flex:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+.opt strong{display:block;font-size:15px}
+.opt span{display:block;font-size:13px;color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--ver);background:var(--soft)}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.req::after{content:" *";color:var(--warn)}
+.aviso{margin-top:12px;padding:12px 14px;border-radius:12px;background:light-dark(#fff3e8,#3a2616);color:var(--warn);font-size:14px;display:none}
+.nota{font-size:13px;color:var(--mute);margin-top:10px}
+.sub{margin-top:16px;padding:14px;border-radius:12px;background:var(--soft)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:700;margin:0;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:#129365}
+.res{position:sticky;top:16px}
+@media(max-width:900px){.res{position:static}}
+.res h3{font-size:22px;margin:10px 0 4px}
+.res h4{font-size:14px;color:var(--tur);margin:18px 0 8px}
+.res ul{margin:0;padding-left:20px}
+.res a{color:var(--tur);font-weight:700}
+textarea{min-height:120px;resize:vertical;line-height:1.45}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;min-height:44px;background:var(--ver);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.sec{background:transparent;color:var(--tur);border:2px solid var(--tur)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--piz);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;display:none;z-index:9}
+</style>
+<section id="v-registrar" hidden>
+  <p class="nota" style="margin:0 0 14px;font-size:15px">Para solicitudes atendidas por teléfono, en persona o por chat cuando el cliente no llenó el formulario.</p>
+  <div class="grid">
+    <div>
+      <div class="card paso"><h2><i>1</i>¿Para quién es el servicio?</h2><div class="opts" id="quien"></div></div>
+      <div class="card paso" id="paso2" hidden><h2><i>2</i>¿Qué necesita?</h2><div class="opts" id="motivo"></div></div>
+      <div class="card paso" id="paso3" hidden>
+        <h2><i>3</i>Datos de la solicitud</h2>
+        <div class="campos" id="campos"></div>
+        <div class="aviso" id="escalar">Pide más de 5 personas o más de una ciudad: conviene la ruta asesorada (E3) con cotización.<br><button class="btn sec" id="aE3" type="button" style="margin-top:8px">Cambiar a E3</button></div>
+        <h2 style="margin-top:22px"><i>4</i>Contacto</h2>
+        <div class="campos" id="comunes"></div>
+        <div class="sub"><label class="chk"><input type="checkbox" id="fCopia"> Enviar al solicitante una copia de su solicitud</label></div>
+        <p class="nota">No registre diagnósticos ni datos clínicos. Para menores de edad, registre los datos del adulto responsable y su relación con el menor.</p>
+      </div>
+    </div>
+    <aside class="card res" aria-live="polite">
+      <div id="copiaPanel" hidden style="margin-bottom:18px;padding:14px;border-radius:12px;background:var(--soft)">
+        <h4 style="margin-top:0">Copia para el solicitante</h4>
+        <p class="nota" id="copiaEstado" style="margin-top:0"></p>
+        <textarea id="copiaTxt" aria-label="Resumen para el solicitante"></textarea>
+        <div class="btns"><button class="btn sec" id="copiaCopiar" type="button">Copiar resumen</button><a class="btn sec" id="copiaMail" href="#">Abrir en el correo</a><button class="btn sec" id="copiaCerrar" type="button">Cerrar</button></div>
+      </div>
+      <p class="nota" id="resVacio" style="font-size:15px;margin:0">Al elegir el tipo de solicitud verá aquí la ruta, con qué responder, el mensaje base y cómo cerrar.</p>
+      <div id="resLleno" hidden>
+        <span class="ruta" id="rRuta"></span>
+        <h3 id="rTitulo"></h3>
+        <div class="nota" id="rCodigo" style="margin:0"></div>
+        <h4>Responder con</h4><ul id="rHerr"></ul>
+        <h4>Mensaje base</h4>
+        <textarea id="rMsg" aria-label="Mensaje base para copiar"></textarea>
+        <div class="btns"><button class="btn sec" id="copiar" type="button">Copiar mensaje</button></div>
+        <h4>Cómo se cierra</h4><ul id="rCierre"></ul>
+        <div class="btns"><button class="btn" id="guardar" type="button">Guardar en la bandeja</button><button class="btn sec" id="limpiar" type="button">Empezar de nuevo</button></div>
+        <p class="nota" id="notaGuardar"></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="v-importar" hidden>
+  <div class="grid">
+    <div class="card">
+      <h2 style="font-size:20px;color:var(--tur);margin-bottom:8px">Importar solicitudes del formulario</h2>
+      <p style="margin:0 0 12px">Cada solicitud del formulario llega a gestioncomercial@entornoycia.co con un «Código para el panel comercial» que empieza por <strong>EYC1:</strong>. Copie el correo completo (o solo el código) y péguelo aquí. Puede pegar varios correos a la vez.</p>
+      <textarea id="impTxt" style="min-height:200px" placeholder="Pegue aquí el correo o el código EYC1:…"></textarea>
+      <div class="btns"><button class="btn" id="impLeer" type="button">Leer solicitudes</button></div>
+      <p class="nota" id="impNota"></p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:18px;margin-bottom:10px">Vista previa</h3>
+      <div id="impPrev" class="nota" style="margin:0">Aquí verá las solicitudes encontradas antes de guardarlas.</div>
+      <div class="btns"><button class="btn" id="impGuardar" type="button" hidden>Guardar en la bandeja</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-reporte" hidden>
+  <div class="filtros">
+    <div style="flex:0 1 160px"><label for="rAnio">Año</label><select id="rAnio"></select></div>
+    <div style="flex:0 0 auto"><button class="btn sec" id="rExportar" type="button">Exportar reporte</button></div>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Trimestre</th><th>Recibidas</th><th>Empresas</th><th>Personas</th><th>Certificados - PQR</th><th>Aprobadas</th><th>No aprobadas</th><th>En proceso</th><th>% de aprobación</th></tr></thead>
+    <tbody id="rFilas"></tbody>
+  </table></div>
+  <h2 style="font-size:20px;color:var(--tur);margin:24px 0 10px">Solicitudes por tipo de servicio</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Servicio</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>Total</th></tr></thead>
+    <tbody id="rTipos"></tbody>
+  </table></div>
+  <p class="nota">Cuenta las solicitudes que están en esta bandeja, por la fecha de la solicitud. El % de aprobación es aprobadas entre aprobadas y no aprobadas. Para marcar una solicitud, cambie su estado en la bandeja a «Aprobada» o «No aprobada».</p>
+</section>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+{
+document.getElementById('logo').src = 'data:image/webp;base64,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';
+// Dirección pública del sitio. En la web se toma de la página misma; la copia del panel en Claude usa la dirección fija.
+const SITIO = window.claude ? 'https://entornoycia.github.io/comunicaciones-entorno/' : new URL('../', location.href).href;
+const FORM = SITIO + 'solicitud-personas/';
+const FORM_EMP = SITIO + 'solicitud-empresas/';
+const PORT = SITIO + 'portafolio/';
+const WEB = 'https://entornoycia.co/';
+const CERT = 'https://entornoycia.simedi.com.co/certificado/';
+const PERS = SITIO + 'personas/#necesitas';
+const PERS2 = SITIO + 'personas/#tambien';
+const PAQ = PORT + '#paquetes', NEC = PORT + '#buscar';
+const PAQUETES = ['Administrativo', 'Conductores', 'Trabajo en alturas · básico', 'Trabajo en alturas · recomendado', 'Alturas y espacios confinados', 'Manipuladores de alimentos', 'Servicios generales y doméstico', 'Riesgo eléctrico', 'PSV · Seguridad vial', 'Otro cargo (armar con el profesiograma)'];
+const RUTAS = { rapida: 'Ruta rápida', asesorada: 'Ruta asesorada', activo: 'Cliente activo' };
+const ESTADOS = ['Nueva', 'En curso', 'Cotizada', 'Agendada', 'Aprobada', 'No aprobada'];
+const CIIU = ['A · Agricultura, ganadería, caza, silvicultura y pesca (cultivos, fincas, flores, piscicultura)', 'B · Explotación de minas y canteras (minería, petróleo, gas, canteras)', 'C · Industrias manufactureras (fábricas, plantas de producción, alimentos procesados)', 'D · Suministro de electricidad, gas y vapor (generación y distribución de energía)', 'E · Agua, alcantarillado y gestión de residuos (acueductos, aseo, reciclaje)', 'F · Construcción (obras civiles, edificaciones, instalaciones)', 'G · Comercio al por mayor y al por menor (tiendas, distribuidoras, talleres de vehículos)', 'H · Transporte y almacenamiento (carga, pasajeros, bodegas, mensajería)', 'I · Alojamiento y servicios de comida (hoteles, restaurantes, catering)', 'J · Información y comunicaciones (tecnología, medios, telecomunicaciones)', 'K · Actividades financieras y de seguros (bancos, aseguradoras, fondos)', 'L · Actividades inmobiliarias (administración y venta de inmuebles)', 'M · Actividades profesionales, científicas y técnicas (consultoría, ingeniería, abogados, contadores)', 'N · Servicios administrativos y de apoyo (vigilancia, aseo, temporales, call center)', 'O · Administración pública y defensa (entidades del Estado)', 'P · Educación (colegios, universidades, institutos)', 'Q · Salud humana y asistencia social (clínicas, IPS, hogares geriátricos)', 'R · Arte, entretenimiento y recreación (eventos, deportes, cultura)', 'S · Otras actividades de servicios (asociaciones, peluquerías, reparaciones)', 'T · Hogares como empleadores (servicio doméstico)', 'U · Organizaciones extraterritoriales (embajadas, organismos internacionales)', 'No la sé'];
+const EMP = ['empresa', 'Empresa', 'text', 'Razón social', 1];
+const CONT = ['contacto', 'Cargo del contacto', 'text', 'Ej.: analista de gestión humana', 1];
+const CI = ['ciiu', 'Actividad económica principal (CIIU)', 'select', CIIU, 1];
+const RI = ['riesgo', 'Nivel de riesgo ARL', 'select', ['I · Mínimo (oficinas)', 'II · Bajo', 'III · Medio', 'IV · Alto', 'V · Máximo (alturas, minería, explosivos)', 'No lo sé'], 0];
+// Días hábiles hasta el seguimiento, según el tipo (ruta asesorada)
+const CERRADAS = ['Aprobada', 'No aprobada'];
+const SEG = { P5: 3, E3: 2, E4: 2, E5: 2 };
+const MEDIOS = ['Instagram', 'LinkedIn', 'Facebook', 'Página web', 'Portafolio', 'Recomendación', 'Ya es cliente', 'Otro'];
+const TIPOS = {
+  P1: { n: 'Independiente o contratista', d: 'Afiliación a la ARL o contrato de prestación de servicios', r: 'rapida',
+    c: [['oficio', 'Oficio o actividad', 'text', 'Ej.: ingeniero de obra', 1], ['riesgo', 'Nivel de riesgo ARL', 'select', ['I', 'II', 'III', 'IV', 'V', 'No lo sabe'], 0], ['pruebas', 'Pruebas que pide la entidad', 'text', 'Ej.: optometría, audiometría', 0], ['modalidad', 'Modalidad', 'select', ['Sede', 'Telemedicina (validación previa)', 'Domicilio'], 1]],
+    h: [['Portafolio para personas: ARL y contrato de prestación de servicios', PERS], ['Catálogo de WhatsApp: colección Exámenes ocupacionales'], ['Precio particular por chat']],
+    k: ['Cita en sede, o telemedicina tras validación previa', 'Pago particular antes de la cita', 'Enviar el enlace de certificados y citas'],
+    m: 'Con gusto te ayudamos. Para indicarte el examen correcto, ¿nos cuentas a qué te dedicas y si la entidad que te contrata te pidió alguna prueba adicional (por ejemplo, optometría o audiometría)? El examen preocupacional tiene una vigencia de hasta tres años y te sirve para todos tus contratos si se valora el riesgo más alto.' },
+  P6: { n: 'Persona con contrato laboral', d: 'Examen de ingreso que le pide la empresa', r: 'rapida',
+    c: [['cargo', 'Cargo al que ingresa', 'text', 'Ej.: auxiliar contable', 1], ['orden', 'Carta u orden de la empresa', 'select', ['La envió por chat', 'Pendiente de enviar'], 0], ['pruebas', 'Exámenes que pide la empresa', 'text', 'Ej.: optometría, laboratorio', 0]],
+    h: [['Portafolio para personas: contrato laboral', PERS], ['Catálogo de WhatsApp: colección Exámenes ocupacionales'], ['Si la empresa no es cliente, ofrecer el portafolio empresarial', PORT]],
+    k: ['Cita en sede', 'Pago particular o a cargo de la empresa, según la orden', 'Concepto de aptitud para entregar a la empresa'],
+    m: '¡Felicitaciones por tu nuevo trabajo! Para agendar tu examen de ingreso, ¿nos compartes la carta u orden de la empresa con los exámenes que te pidieron y el cargo al que ingresas? Recuerda traer tu documento de identidad y, si usas gafas, tus lentes.' },
+  P7: { n: 'Otros servicios particulares', d: 'Laboratorio, vacunación, optometría o audiometría', r: 'rapida',
+    c: [['servicio', 'Servicio', 'select', ['Laboratorio clínico', 'Vacunación', 'Optometría', 'Audiometría', 'Otro'], 1], ['detalle', 'Qué necesita', 'text', 'Ej.: hemograma, vacuna de tétanos', 0], ['modalidad', 'Modalidad', 'select', ['En sede', 'A domicilio'], 1]],
+    h: [['Portafolio para personas: también para ti', PERS2], ['Catálogo de WhatsApp: colección Laboratorio clínico'], ['Precio particular por chat']],
+    k: ['Cita en sede o a domicilio', 'Indicaciones de preparación (ayuno, descanso auditivo, lentes)', 'Resultados en línea'],
+    m: 'Con gusto. ¿Nos cuentas qué examen o vacuna necesitas y si prefieres venir a la sede o que vayamos a tu casa u oficina? Te confirmamos el valor, la preparación y el horario.' },
+  P2: { n: 'Persona con cirugía programada', d: 'Exámenes prequirúrgicos con orden médica', r: 'rapida',
+    c: [['orden', 'Orden médica', 'select', ['La envió por chat', 'Pendiente de enviar'], 0], ['fechaCx', 'Fecha de la cirugía', 'date', '', 1], ['modalidad', 'Toma de muestras', 'select', ['En sede', 'A domicilio'], 1]],
+    h: [['Catálogo de WhatsApp: paquete Prequirúrgicos · pago particular'], ['Requisitos de preparación (ayuno)']],
+    k: ['Toma de muestras en sede o a domicilio', 'Pago particular', 'Resultados entregados antes de la fecha de la cirugía'],
+    m: 'Claro que sí. Para programar tus exámenes prequirúrgicos, ¿nos compartes una foto de la orden médica y la fecha de tu cirugía? Así te confirmamos qué incluye, la preparación (por ejemplo, ayuno) y cuándo tendrás los resultados.' },
+  P3: { n: 'Adulto responsable de un menor de edad', d: 'Examen médico escolar para la matrícula', r: 'rapida',
+    c: [['vinculo', 'Relación con el menor de edad', 'select', ['Madre o padre', 'Abuela o abuelo', 'Tía o tío', 'Hermana o hermano', 'Prima o primo', 'Otro familiar', 'Tutor(a) o representante legal', 'Cuidador(a) o acudiente'], 1], ['edad', 'Edad del estudiante', 'text', 'Ej.: 7 años', 1], ['grado', 'Grado al que ingresa', 'text', 'Ej.: segundo', 0], ['colegio', 'Qué pide el colegio', 'text', 'Formato o lista de exámenes', 0], ['hijos', 'Número de menores', 'number', '1', 0]],
+    h: [['Catálogo de WhatsApp: colección Regreso a clases (por crear)'], ['Lista de qué incluye el examen escolar']],
+    k: ['Cita con el adulto responsable presente', 'Autorización del adulto responsable para los datos del menor', 'Certificado en el formato del colegio'],
+    m: '¡Qué bueno que te preparas para el regreso a clases! ¿Nos compartes la edad y el grado del niño, niña o adolescente y el formato o la lista que pidió el colegio? Así te confirmamos qué incluye el examen y te damos una cita.' },
+  P4: { n: 'Apoyo en salud mental', d: 'Atención prioritaria por telemedicina', r: 'rapida',
+    c: [['contacto', 'Forma de contacto preferida', 'select', ['Este mismo chat', 'Llamada', 'Videollamada'], 0]],
+    h: [['Redirección a la red de apoyo por telemedicina'], ['Si hay riesgo inmediato: línea 106 (gratuita, 24 horas) o 123']],
+    k: ['Conexión con el profesional', 'Seguimiento solo con consentimiento'],
+    m: 'Gracias por escribirnos y por confiar en nosotros. Vamos a conectarte con un profesional de nuestra red de apoyo lo antes posible. Si en este momento sientes que estás en peligro, llama a la línea 106 (gratuita, las 24 horas) o al 123.' },
+  P5: { n: 'Persona interesada en Huoli', d: 'Huoli Care para la persona o Huoli Family para su familia', r: 'asesorada',
+    c: [['programa', 'Programa', 'select', ['Huoli Care', 'Huoli Family', 'Aún no sabe'], 1], ['interes', 'Qué quiere mejorar', 'text', 'Ej.: sueño, alimentación, estrés', 1], ['disponibilidad', 'Disponibilidad para una llamada', 'text', 'Ej.: martes en la tarde', 0]],
+    h: [['Web: sección Huoli', WEB], ['Portafolio: Huoli', PORT], ['Llamada con el equipo comercial para explicar Huoli']],
+    k: ['Valoración inicial agendada', 'Seguimiento a los 3 días si no agenda'],
+    m: '¡Qué bueno que quieras cuidarte! Huoli es nuestro programa de medicina de estilo de vida: empieza con una valoración y un plan a tu medida, para ti (Huoli Care) o para tu familia (Huoli Family). ¿Nos cuentas qué te gustaría mejorar y cuándo podemos llamarte para explicarte cómo funciona?' },
+  E1: { n: 'Gestión humana de cliente activo', d: 'Exámenes específicos · soy cliente', r: 'activo',
+    c: [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], ['cargos', 'Cargos', 'text', 'Ej.: auxiliar de bodega', 1], ['personas', 'Personas que necesitan los exámenes', 'number', '1', 1], ['tipoEx', 'Tipo de examen', 'text', 'Ej.: optometría', 1], ['contacto', 'Cargo del contacto', 'text', 'Ej.: analista de gestión humana', 0]],
+    h: [['Tarifa vigente de la empresa'], ['Agendamiento directo por WhatsApp'], ['Certificados con el usuario de la empresa', CERT]],
+    k: ['Citas confirmadas el mismo día', 'Certificados en línea', 'Soporte con un profesional de la salud'],
+    m: '¡Hola! Con gusto agendamos. ¿Nos confirmas el número de personas, sus cargos y el tipo de examen? Aplicamos la tarifa vigente de tu empresa y te enviamos las citas en máximo 24 horas hábiles.' },
+  E2: { n: 'Empresa con un pedido pequeño', d: 'Pocos exámenes', r: 'rapida',
+    c: [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CI, RI, ['cargos', 'Cargos (separados por comas)', 'text', 'Ej.: administrativo, conductor', 1], ['personas', 'Número de personas', 'number', '1', 1], ['examenes', 'Exámenes que necesita', 'text', 'Ej.: optometría, audiometría', 1], CONT],
+    h: [['Catálogo de WhatsApp: paquetes por cargo'], ['Cotización corta por correo, si la pide'], ['Portafolio: enlace general', PORT]],
+    k: ['Orden de servicio y pago', 'Ofrecer la tarifa empresarial para próximos pedidos'],
+    m: 'Gracias por pensar en nosotros. ¿Nos indicas el nombre de la empresa, su actividad económica, el cargo y cuántas personas necesitas evaluar? Te compartimos el paquete por cargo y, si lo prefieres, te lo enviamos por correo.' },
+  E6: { n: 'Empresa que pide un paquete por cargo', d: 'Paquetes por cargo', r: 'rapida',
+    c: [EMP, CI, RI, ['paquete', 'Paquete', 'select', PAQUETES, 1], ['personas', 'Número de personas', 'number', '1', 1], ['profesiograma', '¿Tiene profesiograma?', 'select', ['Sí', 'No', 'Lo va a enviar'], 0], CONT],
+    h: [['Portafolio: paquetes por cargo', PAQ], ['Catálogo de WhatsApp: paquetes por cargo'], ['Cotización por correo si son varios cargos o ciudades']],
+    k: ['Confirmar el paquete con el profesiograma de la empresa', 'Orden de servicio y citas', 'Enviar el enlace de certificados'],
+    m: 'Gracias por pensar en nosotros. Aquí puedes ver lo que incluye cada paquete por cargo: ' + PAQ + ' . ¿Para qué cargo lo necesitas y cuántas personas son? Si tienes el profesiograma, lo ajustamos a él.' },
+  E3: { n: 'Empresa con varios cargos o ciudades', d: 'Varios cargos, ciudades o jornada en la empresa', r: 'asesorada',
+    c: [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CI, RI, ['colab', 'Total de colaboradores', 'number', '50', 1], ['perfiles', 'Cargos y cuántas personas por cargo', 'text', 'Ej.: 30 operativos, 10 conductores', 1], ['modalidad', 'Modalidad', 'select', ['Sede', 'Jornada extramural', 'Mixta', 'Telemedicina (validación previa)'], 1], ['profesiograma', '¿Tiene profesiograma?', 'select', ['Sí', 'No', 'Lo va a enviar'], 0], CONT],
+    h: [['Plantilla de cotización horizontal, por correo'], ['Portafolio: enlace dentro de la cotización', PORT], ['Visita previa si es jornada extramural']],
+    k: ['Seguimiento a los 2 y a los 7 días', 'Orden de servicio y cronograma', 'Crear el usuario de certificados de la empresa'],
+    m: 'Gracias por pensar en nosotros. Para preparar la mejor propuesta, ¿nos indicas la actividad económica de la empresa, cuántas personas necesitas evaluar, para qué cargos y en qué ciudades? Si tienes el profesiograma, nos ayuda mucho. Te enviamos la cotización al correo que nos indiques en máximo un día hábil.' },
+  E4: { n: 'Empresa que planea su presupuesto anual', d: 'Tarifas para el año, licitación o comparación', r: 'asesorada',
+    c: [EMP, ['nit', 'NIT', 'text', '900.000.000-0', 0], CI, RI, ['planta', 'Planta total', 'number', '120', 1], ['examenesMes', 'Promedio de exámenes al mes', 'number', 'Ingresos, periódicos y egresos', 1], ['paquetes', 'Paquetes que necesita (separados por comas)', 'text', 'Ej.: Conductores, PSV · Seguridad vial', 1], ['profesiograma', '¿Cuenta con profesiograma?', 'select', ['Sí', 'No'], 1], ['incluirProf', 'Si no tiene: ¿incluirlo en la propuesta económica?', 'select', ['Sí', 'No'], 0], ['examenesAno', 'Exámenes del año (solicitudes anteriores)', 'text', '', 0], CONT],
+    h: [['Plantilla de tarifario horizontal, por correo'], ['Presupuesto calculado con su planta']],
+    k: ['Reunión de revisión del tarifario', 'Firma de la tarifa del año'],
+    m: 'Con gusto te enviamos nuestro tarifario empresarial. Si nos compartes tu planta por cargo, los paquetes que necesitas, las ciudades y cuántos exámenes enviarías en promedio al mes, te devolvemos el presupuesto calculado en máximo 24 horas hábiles.' },
+  E5: { n: 'Empresa con una necesidad de SG-SST', d: 'Asesoría SG-SST (Profesiograma, batería, capacitación y otras necesidades)', r: 'asesorada',
+    c: [EMP, CI, RI, ['necesidad', 'Necesidad', 'select', ['Profesiograma', 'Batería de riesgo psicosocial', 'Capacitación', 'Implementación del SG-SST', 'Exámenes periódicos y diagnóstico de condiciones de salud', 'Reintegro y seguimiento a recomendaciones', 'Alcohol y sustancias psicoactivas', 'Sistemas de vigilancia epidemiológica', 'Salud mental y prevención del acoso', 'Comités COPASST y COCOLAB', 'Higiene o seguridad industrial', 'Huoli Wellbeing', 'Otra necesidad'], 1], ['colab', 'Total de colaboradores', 'number', '50', 1], ['decide', 'Quién decide y para cuándo', 'text', 'Ej.: gerencia, en febrero', 0], CONT],
+    h: [['Portafolio: ¿qué necesitas cumplir?', NEC], ['Portafolio: SG-SST o salud mental', PORT], ['Llamada corta o reunión de diagnóstico con el equipo comercial'], ['Cotización por correo']],
+    k: ['Cotización máximo 1 día hábil después de la reunión; propuesta a la medida, máximo 3', 'Seguimiento a los 2 y a los 7 días', 'Cronograma acordado'],
+    m: 'Gracias por tu interés. Para cotizarte bien, ¿nos indicas cuántos colaboradores tiene la empresa y su actividad económica? Si te queda bien, agendamos una llamada corta con nuestro equipo comercial. ¿Qué día y hora te sirven esta semana?' },
+  C: { n: 'Cliente con una inquietud', d: 'Certificados, resultados, quejas o reclamos', r: 'activo',
+    c: [['tipoC', 'Qué necesita', 'select', ['Certificados', 'Resultados', 'Queja o reclamo', 'Otra inquietud'], 1], ['empresa', 'Empresa (si aplica)', 'text', 'Razón social', 0], ['detalle', 'Qué necesita resolver', 'text', 'Sin datos clínicos', 1]],
+    h: [['Enlace de certificados y citas', CERT], ['Soporte con un profesional de la salud'], ['Registro como PQRS si es una queja']],
+    k: ['Respuesta y cierre registrados', 'Medición de satisfacción'],
+    m: 'Gracias por escribirnos. Tus certificados se consultan aquí: https://entornoycia.simedi.com.co/certificado/ . Si necesitas algo más, cuéntanos qué debes resolver y te ayudamos.' },
+};
+
+const QUIEN = [
+  ['persona', 'Para la persona', 'A título personal: ARL, contratos, cirugía, laboratorio, Huoli', ['P1', 'P6', 'P2', 'P7', 'P4', 'P5']],
+  ['hijo', 'Para un niño, niña o adolescente', 'Menor de edad a su cargo', ['P3', 'P5']],
+  ['empresa', 'Para una empresa', 'Exámenes, paquetes, SST, bienestar', ['E1', 'E2', 'E4', 'E5', 'E3', 'E6']],
+  ['cliente', 'Certificados - PQR', 'Ya es cliente', ['C']],
+];
+const COMUNES = [
+  ['canal', 'Canal de entrada', 'select', ['Teléfono', 'WhatsApp', 'Correo', 'Presencial', 'Formulario web', 'Mensaje directo de Instagram', 'Mensaje de LinkedIn', 'Mensaje de Facebook'], 1],
+  ['medio', '¿Cómo nos conoció?', 'select', MEDIOS, 0],
+  ['nombre', 'Nombre de quien solicita', 'text', 'Nombre y apellido', 1],
+  ['canalPref', 'Canal de comunicación preferido', 'select', ['WhatsApp', 'Correo electrónico', 'Llamada telefónica'], 1],
+  ['wa4', 'Número de WhatsApp', 'text', 'Ej.: 300 123 4567', 0],
+  ['correo', 'Correo electrónico', 'email', 'nombre@correo.com', 0],
+  ['ciudadOrigen', 'Ciudad desde la que escribe', 'text', 'Ej.: Bogotá', 0],
+  ['ciudadServicio', 'Ciudad donde se presta el servicio', 'text', 'Si son varias, sepáralas con comas', 1],
+  ['asesor', 'Asesor(a) que lo acompaña, si aplica', 'text', 'Nombre', 0],
+  ['notas', 'Notas (observaciones o recomendaciones)', 'text', 'Sin datos clínicos', 0],
+];
+const ETQ_COMUNES = Object.fromEntries(COMUNES.map((c) => [c[0], c[1]]));
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const hoy = () => fmt(new Date());
+const masDias = (n) => { const d = new Date(); let k = 0; while (k < n) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) k++; } return fmt(d); };
+const toast = (t) => { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => (e.style.display = 'none'), 2600); };
+const copiar = async (t, el) => { try { await navigator.clipboard.writeText(t); toast('Copiado'); } catch (e) { if (el) el.select(); toast('Seleccionado: use Ctrl+C'); } };
+const etiqueta = (t, k) => { if (k === 'archivo') return 'Adjunto'; if (k === 'ultima') return 'Última vez que se hizo'; const c = (TIPOS[t]?.c || []).find((x) => x[0] === k); return c ? c[1] : k === 'correo' ? 'Correo' : k; };
+const linkHerr = (h) => h.map(([x, u]) => `<li>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(x)}</a>` : esc(x)}</li>`).join('');
+$('abrirForm').href = FORM; $('abrirFormEmp').href = FORM_EMP;
+$('copiarForm').addEventListener('click', () => copiar(FORM));
+$('copiarFormEmp').addEventListener('click', () => copiar(FORM_EMP));
+
+let filas = [];
+// ---------- codificación SE-AAMMDD-T000 ----------
+// T = trimestre (1 a 4) y 000 = consecutivo, que vuelve a 001 cada trimestre
+const trimestre = (f) => Math.ceil(Number(f.slice(5, 7)) / 3);
+const ultimo = {};
+function siguienteCodigo(fecha) {
+  const f = /^\d{4}-\d{2}-\d{2}$/.test(fecha || '') ? fecha : hoy(), q = trimestre(f), k = f.slice(2, 4) + q;
+  const usados = filas.map((d) => (d.code || '').match(/^SE-(\d{2})\d{4}-(\d)(\d{3,})$/)).filter((m) => m && m[1] + m[2] === k).map((m) => Number(m[3]));
+  ultimo[k] = Math.max(ultimo[k] || 0, 0, ...usados) + 1;
+  return 'SE-' + f.slice(2).replace(/-/g, '') + '-' + q + String(ultimo[k]).padStart(3, '0');
+}
+// Solicitudes guardadas antes de estos cambios
+const normaliza = (d) => {
+  const r = { ...d, campos: { ...(d.campos || {}) } };
+  r.estado = { Ganada: 'Aprobada', Perdida: 'No aprobada' }[r.estado] || r.estado;
+  if (r.tipo === 'E7') r.tipo = 'E5';
+  if (r.campos.tamano) { r.campos.colab = r.campos.colab || r.campos.tamano; delete r.campos.tamano; }
+  return r;
+};
+const claveDe = (r) => r.uid || r.code;
+
+// ---------- vistas ----------
+function vista() {
+  const v = ['bandeja', 'registrar', 'importar', 'reporte'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'bandeja';
+  ['bandeja', 'registrar', 'importar', 'reporte'].forEach((k) => { $('v-' + k).hidden = k !== v; const t = $('t-' + k); if (k === v) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
+}
+addEventListener('hashchange', vista); vista();
+
+// ---------- registrar ----------
+let st = { quien: '', tipo: '' };
+function campoHTML([id, et, ty, op, rq]) {
+  const lab = `<label for="f-${id}" class="${rq ? 'req' : ''}">${esc(et)}</label>`;
+  if (ty === 'select') return `<div>${lab}<select id="f-${id}" data-k="${id}"><option value="">Elija…</option>${op.map((o) => `<option>${esc(o)}</option>`).join('')}</select></div>`;
+  return `<div>${lab}<input id="f-${id}" data-k="${id}" type="${ty}" placeholder="${esc(op)}"${ty === 'number' ? ' min="0" inputmode="numeric"' : ''}${id === 'wa4' ? ' maxlength="20" inputmode="tel"' : ''}></div>`;
+}
+$('quien').innerHTML = QUIEN.map(([k, t, d]) => `<button class="opt" type="button" data-q="${k}" aria-pressed="false"><strong>${esc(t)}</strong><span>${esc(d)}</span></button>`).join('');
+$('comunes').innerHTML = COMUNES.map(campoHTML).join('');
+$('f-canal').value = 'Teléfono'; $('f-canalPref').value = 'WhatsApp';
+
+function elegirQuien(q) {
+  st.quien = q; st.tipo = ''; $('copiaPanel').hidden = true;
+  document.querySelectorAll('#quien .opt').forEach((b) => b.setAttribute('aria-pressed', b.dataset.q === q));
+  const tipos = QUIEN.find((x) => x[0] === q)[3];
+  $('motivo').innerHTML = tipos.map((t) => `<button class="opt" type="button" data-t="${t}" aria-pressed="false"><strong>${esc(TIPOS[t].d)}</strong><span>${t} · ${esc(RUTAS[TIPOS[t].r])}</span></button>`).join('');
+  $('paso2').hidden = false; $('paso3').hidden = true; mostrar();
+  if (tipos.length === 1) elegirTipo(tipos[0]);
+}
+function elegirTipo(t) {
+  const prev = leer().campos; st.tipo = t;
+  document.querySelectorAll('#motivo .opt').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === t));
+  $('campos').innerHTML = TIPOS[t].c.map(campoHTML).join('');
+  for (const [k, v] of Object.entries(prev)) { const e = $('f-' + k); if (e && v) e.value = v; }
+  $('paso3').hidden = false; mostrar();
+}
+$('quien').addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b) elegirQuien(b.dataset.q); });
+$('motivo').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) elegirTipo(b.dataset.t); });
+$('aE3').addEventListener('click', () => elegirTipo('E3'));
+function leer() {
+  const campos = {}, comunes = {};
+  document.querySelectorAll('#campos [data-k]').forEach((e) => { if (e.value.trim()) campos[e.dataset.k] = e.value.trim(); });
+  document.querySelectorAll('#comunes [data-k]').forEach((e) => { comunes[e.dataset.k] = e.value.trim(); });
+  return { campos, comunes };
+}
+function completo(tipo, campos, d) { const req = (TIPOS[tipo]?.c || []).filter((c) => c[4]).map((c) => campos[c[0]]).concat([d.ciudadServicio, d.nombre]); return req.every(Boolean); }
+function mostrar() {
+  const t = TIPOS[st.tipo];
+  $('resVacio').hidden = !!t; $('resLleno').hidden = !t;
+  if (!t) return;
+  const r = $('rRuta'); r.textContent = RUTAS[t.r]; r.className = 'ruta r-' + t.r;
+  $('rTitulo').textContent = t.n; $('rCodigo').textContent = st.tipo + ' · ' + t.d;
+  $('rHerr').innerHTML = linkHerr(t.h); $('rCierre').innerHTML = t.k.map((x) => `<li>${esc(x)}</li>`).join('');
+  $('rMsg').value = t.m; escalar();
+}
+function escalar() { const { campos, comunes } = leer(); $('escalar').style.display = ['E2', 'E6'].includes(st.tipo) && (Number(campos.personas) > 5 || (comunes.ciudadServicio || '').includes(',')) ? 'block' : 'none'; }
+$('v-registrar').addEventListener('input', (e) => { if (e.target.matches('[data-k]')) escalar(); });
+$('copiar').addEventListener('click', () => copiar($('rMsg').value, $('rMsg')));
+function limpiar() {
+  st = { quien: '', tipo: '' };
+  document.querySelectorAll('#quien .opt').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  $('paso2').hidden = true; $('paso3').hidden = true; $('campos').innerHTML = ''; $('fCopia').checked = false;
+  document.querySelectorAll('#comunes [data-k]').forEach((e) => { if (!['canal', 'canalPref'].includes(e.dataset.k)) e.value = ''; });
+  mostrar(); scrollTo({ top: 0 });
+}
+$('limpiar').addEventListener('click', limpiar);
+
+// copia al solicitante
+function resumenCliente(d) {
+  const t = TIPOS[d.tipo];
+  const lineas = Object.entries(d.campos || {}).filter(([k]) => !['contacto', 'nit', 'ciiu', 'archivo'].includes(k)).map(([k, v]) => '- ' + etiqueta(d.tipo, k) + ': ' + v);
+  return ['Hola' + (d.nombre ? ', ' + d.nombre.split(' ')[0] : '') + '. Gracias por escribir a Entorno y Compañía.', '', 'Este es el resumen de tu solicitud del ' + new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }) + ':', '', '- Número de solicitud: ' + d.code, '- Servicio: ' + t.d, ...lineas, '- Ciudad del servicio: ' + (d.ciudadServicio || ''), '', t.r === 'asesorada' ? 'Próximo paso: nuestro equipo comercial te contactará en máximo 24 horas hábiles para preparar tu propuesta.' : 'Próximo paso: te confirmamos los detalles y el horario en máximo 24 horas hábiles por ' + (d.canalPref || 'WhatsApp').toLowerCase() + '.', '', 'WhatsApp +57 313 413 0279 · gestioncomercial@entornoycia.co', 'Certificados y citas: ' + CERT].join('\n');
+}
+function mostrarCopia(texto, correo) {
+  $('copiaPanel').hidden = false; $('copiaTxt').value = texto;
+  $('copiaEstado').textContent = 'Envíe esta copia a ' + correo + ': ábrala en su correo (va con copia a gestioncomercial@entornoycia.co) o copie el resumen.';
+  $('copiaMail').href = 'mailto:' + encodeURIComponent(correo) + '?cc=gestioncomercial@entornoycia.co&subject=' + encodeURIComponent('Resumen de tu solicitud · Entorno y Compañía') + '&body=' + encodeURIComponent(texto);
+}
+$('copiaCopiar').addEventListener('click', () => copiar($('copiaTxt').value, $('copiaTxt')));
+$('copiaCerrar').addEventListener('click', () => { $('copiaPanel').hidden = true; });
+
+// ---------- base de datos ----------
+let db = null, soloLectura = false;
+const LKEY = 'panel.solicitudes';
+const local = {
+  leer() { try { return JSON.parse(localStorage.getItem(LKEY) || '[]'); } catch (e) { return []; } },
+  escribir(a) { try { localStorage.setItem(LKEY, JSON.stringify(a)); } catch (e) {} filas = a.slice().sort((x, y) => y.creado - x.creado); pintar(); },
+  collection() { return {
+    add: async (d) => { const a = local.leer(); a.push({ id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...d }); local.escribir(a); },
+    doc: (id) => ({ update: async (p) => { local.escribir(local.leer().map((d) => (d.id === id ? { ...d, ...p } : d))); } }),
+  }; },
+};
+const col = () => db.collection('solicitudes');
+async function guardarDoc(d) {
+  try { await col().add(d); return true; }
+  catch (e) {
+    if (e && e.code === 'invalid_argument') { soloLectura = true; toast('Su acceso es de solo lectura'); }
+    else if (e && e.code === 'quota_exceeded') toast('El histórico está lleno: exporte el CSV y archive solicitudes antiguas');
+    else toast('No se pudo guardar. Intente de nuevo.');
+    return false;
+  }
+}
+$('guardar').addEventListener('click', async () => {
+  if (!st.tipo) return;
+  if (!db) { $('notaGuardar').textContent = 'La bandeja no está disponible en esta vista.'; return; }
+  const { campos, comunes } = leer();
+  for (const [id, , , , rq] of COMUNES) if (rq && !comunes[id]) { $('f-' + id).focus(); toast('Falta: ' + ETQ_COMUNES[id]); return; }
+  const quiereCopia = $('fCopia').checked;
+  if (quiereCopia && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(comunes.correo)) { $('f-correo').focus(); toast('Escriba el correo del solicitante'); return; }
+  const t = TIPOS[st.tipo];
+  const d = { code: siguienteCodigo(hoy()), origen: 'panel', tipo: st.tipo, ruta: t.r, quien: st.quien, ...comunes, campos, copia: quiereCopia, estado: 'Nueva', seguimiento: SEG[st.tipo] ? masDias(SEG[st.tipo]) : (t.r === 'asesorada' ? masDias(2) : ''), fecha: hoy(), creado: Date.now(), actualizado: Date.now() };
+  d.completo = completo(st.tipo, campos, d);
+  $('guardar').disabled = true;
+  const ok = await guardarDoc(d);
+  $('guardar').disabled = false;
+  if (ok) { toast('Guardada como ' + d.code); limpiar(); if (quiereCopia) mostrarCopia(resumenCliente(d), d.correo); }
+});
+
+// ---------- importar ----------
+let pendientes = [];
+const deB64 = (s) => decodeURIComponent(escape(atob(s)));
+$('impLeer').addEventListener('click', () => {
+  const txt = $('impTxt').value, enc = [...txt.matchAll(/EYC1:([A-Za-z0-9+/=]+)/g)].map((m) => m[1]);
+  pendientes = []; const errores = [];
+  enc.forEach((c, i) => { try { const r = normaliza(JSON.parse(deB64(c))); if (!TIPOS[r.tipo]) throw 0; pendientes.push(r); } catch (e) { errores.push(i + 1); } });
+  const yaEsta = new Set(filas.flatMap((d) => [d.uid, d.code]));
+  const nuevos = pendientes.filter((r) => { const k = claveDe(r); if (yaEsta.has(k)) return false; yaEsta.add(k); return true; }).sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
+  const repetidos = pendientes.length - nuevos.length;
+  pendientes = nuevos;
+  $('impNota').textContent = !enc.length ? 'No se encontró ningún código EYC1: en el texto pegado.' : `Encontradas: ${enc.length}. Nuevas: ${nuevos.length}.` + (repetidos ? ` Ya estaban en la bandeja: ${repetidos}.` : '') + (errores.length ? ` No se pudieron leer: ${errores.length} (copie el código completo).` : '');
+  $('impPrev').innerHTML = nuevos.length ? nuevos.map((r) => `<div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;color:var(--ink)"><span class="ruta r-${esc(TIPOS[r.tipo].r)}">${esc(RUTAS[TIPOS[r.tipo].r])}</span> <strong>${esc(r.code)}</strong><br>${esc(TIPOS[r.tipo].d)} · ${esc(r.nombre)}${r.campos?.empresa ? ' · ' + esc(r.campos.empresa) : ''} · ${esc(r.ciudadServicio)}<br><span class="origen">Enviada el ${esc(r.fecha)} · prefiere ${esc(r.canalPref)}</span></div>`).join('') : 'Nada nuevo para guardar.';
+  $('impGuardar').hidden = !nuevos.length;
+});
+$('impGuardar').addEventListener('click', async () => {
+  if (!pendientes.length) return;
+  if (!db) { toast('La bandeja no está disponible en esta vista'); return; }
+  $('impGuardar').disabled = true; let n = 0;
+  for (const r of pendientes) {
+    const t = TIPOS[r.tipo];
+    const d = { code: siguienteCodigo(r.fecha), uid: claveDe(r), origen: 'formulario', tipo: r.tipo, ruta: t.r, quien: r.quien, canal: 'Formulario web', nombre: r.nombre || '', canalPref: r.canalPref || '', wa4: r.wa4 || '', correo: r.correo || '', ciudadOrigen: r.ciudadOrigen || '', ciudadServicio: r.ciudadServicio || '', asesor: r.asesor || '', medio: r.medio || '', notas: r.notas || '', campos: r.campos || {}, copia: !!r.copia, estado: 'Nueva', seguimiento: SEG[r.tipo] ? masDias(SEG[r.tipo]) : (t.r === 'asesorada' ? masDias(2) : ''), fecha: r.fecha || hoy(), creado: Date.now(), actualizado: Date.now() };
+    d.completo = completo(r.tipo, d.campos, d);
+    if (await guardarDoc(d)) n++; else break;
+  }
+  $('impGuardar').disabled = false; $('impGuardar').hidden = true;
+  toast(n + ' solicitud(es) guardada(s)'); $('impTxt').value = ''; $('impPrev').textContent = 'Listo. Puede verlas en la bandeja.'; pendientes = [];
+});
+
+// ---------- bandeja ----------
+$('fTipo').innerHTML += Object.keys(TIPOS).map((k) => `<option value="${k}">${k} · ${esc(TIPOS[k].n)}</option>`).join('');
+$('fEstado').innerHTML += ESTADOS.map((x) => `<option>${x}</option>`).join('');
+['fBuscar', 'fRuta', 'fTipo', 'fEstado'].forEach((id) => $(id).addEventListener('input', pintar));
+const quienTxt = (d) => [d.nombre, d.campos?.empresa].filter(Boolean).join(' · ') || ({ persona: 'Persona', hijo: 'Adulto responsable', cliente: 'Cliente' }[d.quien] || '') + (d.referencia ? ' · ' + d.referencia : '');
+function filtradas() {
+  const q = $('fBuscar').value.toLowerCase(), r = $('fRuta').value, t = $('fTipo').value, e = $('fEstado').value;
+  return filas.filter((d) => (!r || d.ruta === r) && (!t || d.tipo === t) && (!e || d.estado === e) &&
+    (!q || [d.code, d.nombre, d.campos?.empresa, d.ciudadServicio, d.ciudadOrigen, d.wa4, d.referencia, d.notas, d.asesor].join(' ').toLowerCase().includes(q)));
+}
+const abiertos = new Set(); let pendiente = false;
+function detalle(d) {
+  const t = TIPOS[d.tipo] || { n: d.tipo, h: [], k: [], m: '' };
+  const datos = Object.entries(d.campos || {}).map(([k, v]) => `<p><strong>${esc(etiqueta(d.tipo, k))}:</strong> ${esc(v)}</p>`).join('');
+  const cont = ['nombre', 'canalPref', 'wa4', 'correo', 'ciudadOrigen', 'ciudadServicio', 'asesor', 'medio', 'notas'].filter((k) => d[k]).map((k) => `<p><strong>${esc(ETQ_COMUNES[k])}:</strong> ${esc(d[k])}</p>`).join('');
+  return `<tr class="det"><td colspan="9"><div class="guia">
+    <div><h4>${esc(d.tipo)} · ${esc(t.n)}</h4>${datos || '<p>Sin datos</p>'}<h4>Contacto</h4>${cont}${d.atendio ? `<p><strong>Atendió:</strong> ${esc(d.atendio)}</p>` : ''}${d.referencia ? `<p><strong>Referencia:</strong> ${esc(d.referencia)}</p>` : ''}<p class="origen">${d.origen === 'formulario' ? 'Llegó por el formulario web' : 'Registrada en el panel'} · Canal de entrada: ${esc(d.canal)} · Datos completos: ${d.completo ? 'sí' : 'no'}${d.copia ? ' · Pidió copia' : ''}</p></div>
+    <div><h4>Responder con</h4><ul>${linkHerr(t.h)}</ul><h4>Mensaje base</h4><p>${esc(t.m)}</p><button class="link" type="button" data-msg="${esc(d.tipo)}">Copiar mensaje</button><h4>Cómo se cierra</h4><ul>${t.k.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  </div></td></tr>`;
+}
+function pintar() {
+  if ($('filas').contains(document.activeElement) && document.activeElement.matches('select,input')) { pendiente = true; kpis(); return; }
+  pendiente = false;
+  const h = hoy();
+  $('vacioHist').hidden = filas.length > 0;
+  $('filas').innerHTML = filtradas().map((d) => {
+    const venc = d.seguimiento && d.seguimiento <= h && !CERRADAS.includes(d.estado);
+    return `<tr data-id="${esc(d.id)}"><td>${esc(d.fecha)}<br><span class="origen">${esc(d.code || '')}</span></td><td>${esc(TIPOS[d.tipo]?.d || d.tipo)}<br><span class="origen">${esc(d.tipo)}${d.origen === 'formulario' ? ' · formulario' : ''}</span></td><td><span class="ruta r-${esc(d.ruta)}">${esc(RUTAS[d.ruta] || d.ruta)}</span></td><td>${esc(quienTxt(d))}</td><td>${esc(d.ciudadServicio)}</td><td>${esc(d.canalPref || d.canal || '')}${d.wa4 ? (String(d.wa4).length > 4 ? ' · ' : ' · …') + esc(d.wa4) : ''}</td>
+      <td><select data-f="estado" aria-label="Estado"${soloLectura ? ' disabled' : ''}>${ESTADOS.map((x) => `<option${x === d.estado ? ' selected' : ''}>${x}</option>`).join('')}</select></td>
+      <td><input type="date" data-f="seguimiento" value="${esc(d.seguimiento)}" aria-label="Fecha de seguimiento"${venc ? ' class="vence"' : ''}${soloLectura ? ' disabled' : ''}></td>
+      <td><button class="link" data-ver type="button">${abiertos.has(d.id) ? 'Ocultar' : 'Ver y responder'}</button></td></tr>${abiertos.has(d.id) ? detalle(d) : ''}`;
+  }).join('');
+  kpis();
+}
+function kpis() {
+  reporte();
+  const mes = hoy().slice(0, 7), h = hoy(), m = filas.filter((d) => (d.fecha || '').startsWith(mes));
+  const nuevas = filas.filter((d) => d.estado === 'Nueva').length;
+  $('nNuevas').textContent = nuevas; $('kNuevas').textContent = nuevas; $('kMes').textContent = m.length;
+  const cols = { rapida: '#129365', asesorada: '#0d627b', activo: '#2c4b5b' };
+  const max = Math.max(1, ...Object.keys(RUTAS).map((r) => m.filter((d) => d.ruta === r).length));
+  $('kRutas').innerHTML = Object.keys(RUTAS).map((r) => { const n = m.filter((d) => d.ruta === r).length; return `<div class="fila"><span>${RUTAS[r]}</span><div class="b"><div style="width:${(100 * n) / max}%;background:${cols[r]}"></div></div><b>${n}</b></div>`; }).join('');
+  const cm = {}; m.forEach((d) => { if (d.medio) cm[d.medio] = (cm[d.medio] || 0) + 1; });
+  const mm = Math.max(1, ...Object.values(cm));
+  $('kMedios').innerHTML = Object.keys(cm).length ? Object.entries(cm).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="fila"><span>${esc(k)}</span><div class="b"><div style="width:${(100 * n) / mm}%;background:#0d627b"></div></div><b>${n}</b></div>`).join('') : '<span class="origen">Sin datos aún</span>';
+  const g = filas.filter((d) => d.estado === 'Aprobada').length, p = filas.filter((d) => d.estado === 'No aprobada').length;
+  $('kConv').textContent = g + p ? Math.round((100 * g) / (g + p)) + ' %' : '—';
+  $('kVenc').textContent = filas.filter((d) => d.seguimiento && d.seguimiento <= h && !CERRADAS.includes(d.estado)).length;
+}
+// ---------- reporte por trimestre ----------
+const NOMT = ['Enero a marzo', 'Abril a junio', 'Julio a septiembre', 'Octubre a diciembre'];
+function resumenT(l) {
+  const n = (f) => l.filter(f).length, si = n((d) => d.estado === 'Aprobada'), no = n((d) => d.estado === 'No aprobada');
+  return [l.length, n((d) => d.quien === 'empresa'), n((d) => ['persona', 'hijo'].includes(d.quien)), n((d) => d.quien === 'cliente'), si, no, l.length - si - no, si + no ? Math.round((100 * si) / (si + no)) + ' %' : '—'];
+}
+function datosReporte() {
+  const y = $('rAnio').value, l = filas.filter((d) => (d.fecha || '').startsWith(y)), porT = [1, 2, 3, 4].map((q) => l.filter((d) => trimestre(d.fecha) === q));
+  const trim = porT.map((x, i) => ['T' + (i + 1) + ' · ' + NOMT[i], ...resumenT(x)]).concat([['Total ' + y, ...resumenT(l)]]);
+  const tipos = Object.keys(TIPOS).map((t) => [TIPOS[t].d, ...porT.map((x) => x.filter((d) => d.tipo === t).length), l.filter((d) => d.tipo === t).length]).filter((r) => r[5]).sort((a, b) => b[5] - a[5]);
+  return { y, trim, tipos };
+}
+const COLT = ['Trimestre', 'Recibidas', 'Empresas', 'Personas', 'Certificados - PQR', 'Aprobadas', 'No aprobadas', 'En proceso', '% de aprobación'], COLS = ['Servicio', 'T1', 'T2', 'T3', 'T4', 'Total'];
+function reporte() {
+  const anios = [...new Set([hoy().slice(0, 4), ...filas.map((d) => (d.fecha || '').slice(0, 4)).filter(Boolean)])].sort().reverse(), sel = $('rAnio').value;
+  $('rAnio').innerHTML = anios.map((a) => `<option${a === sel ? ' selected' : ''}>${esc(a)}</option>`).join('');
+  const { trim, tipos } = datosReporte();
+  const fila = (cols, neg) => (r) => `<tr>${r.map((v, i) => `<td data-l="${esc(cols[i])}">${i === 0 || neg(r) ? `<strong>${esc(v)}</strong>` : esc(v)}</td>`).join('')}</tr>`;
+  $('rFilas').innerHTML = trim.map(fila(COLT, (r) => String(r[0]).startsWith('Total'))).join('');
+  $('rTipos').innerHTML = tipos.length ? tipos.map(fila(COLS, () => false)).join('') : '<tr><td colspan="6">Aún no hay solicitudes este año.</td></tr>';
+}
+$('rAnio').addEventListener('change', reporte);
+$('rExportar').addEventListener('click', () => {
+  const { y, trim, tipos } = datosReporte(), q = (v) => '"' + String(v).replace(/"/g, '""') + '"', li = (r) => r.map(q).join(',');
+  guardarArchivo('reporte-solicitudes-' + y + '.csv', '\ufeff' + [COLT, ...trim, [], COLS, ...tipos].map(li).join('\n'));
+});
+$('filas').addEventListener('focusout', () => setTimeout(() => { if (pendiente) pintar(); }, 0));
+$('filas').addEventListener('click', (e) => {
+  if (e.target.matches('[data-msg]')) { copiar(TIPOS[e.target.dataset.msg]?.m || ''); return; }
+  if (!e.target.matches('[data-ver]')) return;
+  const id = e.target.closest('tr').dataset.id; abiertos.has(id) ? abiertos.delete(id) : abiertos.add(id); pintar();
+});
+$('filas').addEventListener('change', async (e) => {
+  const f = e.target.dataset.f; if (!f || !db) return;
+  const id = e.target.closest('tr').dataset.id;
+  try { await col().doc(id).update({ [f]: e.target.value, actualizado: Date.now() }); toast('Actualizado'); }
+  catch (err) { toast('No se pudo actualizar'); if (err && err.code === 'invalid_argument') { soloLectura = true; pintar(); } }
+});
+
+// exportar
+const CSVCOLS = [['fecha', 'Fecha'], ['code', 'Código'], ['tipo', 'Tipo'], ['ruta', 'Ruta'], ['origen', 'Origen'], ['canal', 'Canal de entrada'], ['nombre', 'Nombre'], ['canalPref', 'Canal preferido'], ['wa4', 'WhatsApp'], ['correo', 'Correo'], ['ciudadOrigen', 'Ciudad origen'], ['ciudadServicio', 'Ciudad servicio'], ['asesor', 'Asesor'], ['medio', 'Cómo nos conoció'], ['estado', 'Estado'], ['seguimiento', 'Seguimiento'], ['completo', 'Datos completos'], ['copia', 'Pidió copia'], ['notas', 'Notas']];
+function csv() {
+  const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const head = CSVCOLS.map((c) => q(c[1])).concat(q('Empresa'), q('Detalle'));
+  const rows = filtradas().map((d) => CSVCOLS.map(([k]) => q(k === 'ruta' ? RUTAS[d.ruta] : ['completo', 'copia'].includes(k) ? (d[k] ? 'Sí' : 'No') : d[k])).concat(q(d.campos?.empresa), q(Object.entries(d.campos || {}).map(([k, v]) => etiqueta(d.tipo, k) + ': ' + v).join(' | '))).join(','));
+  return '﻿' + [head.join(','), ...rows].join('\n');
+}
+let downloads = null;
+async function guardarArchivo(filename, data) {
+  if (downloads) { try { await downloads.save({ filename, data }); } catch (e) { toast('No se pudo descargar'); } return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'text/csv;charset=utf-8' })); a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+$('exportar').addEventListener('click', async () => {
+  const data = csv(), name = 'solicitudes-' + hoy() + '.csv';
+  if (downloads) { try { await downloads.save({ filename: name, data }); return; } catch (e) {} }
+  const box = $('csvBox'); box.hidden = false; box.value = data; box.select();
+  try { await navigator.clipboard.writeText(data); toast('CSV copiado: péguelo en Excel'); } catch (e) { toast('CSV seleccionado: use Ctrl+C'); }
+});
+
+(async () => {
+  const use = window.claude && window.claude.use;
+  try { downloads = use ? await window.claude.use('downloads') : null; } catch (e) { downloads = null; }
+  try { db = use ? await window.claude.use('db') : null; } catch (e) { db = null; }
+  if (!db) { db = local; $('demo').hidden = false; $('estadoDb').textContent = 'Bandeja en este navegador'; filas = local.leer(); local.escribir(filas.slice().sort((x, y) => x.creado - y.creado).map((d) => { const r = normaliza(d); if (!/^SE-/.test(r.code || '')) { r.uid = r.uid || r.code; r.code = siguienteCodigo(r.fecha); } return r; })); return; }
+  const timer = setTimeout(() => { $('estadoDb').textContent = 'La bandeja tarda en cargar; puede estar desactualizada'; }, 10000);
+  col().orderBy('creado', 'desc').limit(1000).onSnapshot((snap) => {
+    filas = snap.docs.map((s) => normaliza({ id: s.id, ...s.data() }));
+    if (!snap.metadata.fromCache) { clearTimeout(timer); $('estadoDb').textContent = 'Bandeja al día'; }
+    pintar();
+  }, () => { clearTimeout(timer); $('estadoDb').textContent = 'No se pudo cargar la bandeja'; });
+})();
+}
+</script>
+</body>
+</html>

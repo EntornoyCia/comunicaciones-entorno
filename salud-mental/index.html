@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Salud mental y habilidades blandas · Entorno y Compañía</title>
+<meta name="description" content="Portafolio de salud mental de Entorno y Compañía: habilidades blandas, gestión emocional y prevención del riesgo psicosocial para equipos de trabajo.">
+<link rel="icon" href="../portafolio/img/simbolo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rigurosa y cercana (el Cuidador con rasgos del Sabio); tuteo cálido, una idea por frase.
+   IDEA: la recepción de la IPS: tres puertas según la necesidad y un mostrador de pedidos rápidos.
+   PICTURE: fotografía propia de la marca con los iconos oficiales flotando sobre ella.
+   COLOUR and TYPE: blanco hueso de fondo, azul pizarra domina, turquesa soporte, verde esmeralda en las acciones; Lato.
+   LAYOUT: bandas a todo el ancho, contenido hasta 1180px, se apila bajo 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#F9F9F7,#0b1f27);--soft:light-dark(#ffffff,#12303a);--ink:light-dark(#22323a,#e4eef0);--mut:light-dark(#4d626b,#a9bfc5);--az:light-dark(#2C4B5B,#8cc3d3);--tq:light-dark(#0D627B,#6cc0d6);--ve:light-dark(#129365,#3fc995);--line:light-dark(#d5dedc,#24464f);--agua:#E6F1EE}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}img{height:auto;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h2{font-size:clamp(30px,3.8vw,44px);font-weight:900;color:var(--az)}h3{font-size:20px;font-weight:700;color:var(--az)}
+.band{padding:clamp(40px,5vw,76px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}.lead{font-size:19px;color:var(--mut);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;font:700 16px Lato,Arial,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.wa{background:#129365;color:#fff}.btn.ghost{border-color:currentColor;color:var(--tq);background:none}
+.ico{width:76px;height:76px;flex:none}.ico.s{width:56px;height:56px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #129365;outline-offset:3px}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{@page{size:1200px 1700px;margin:0}html,body{width:1200px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.top{position:static!important}.wf,.btn.pdf{display:none!important}
+.band{break-inside:avoid;page-break-inside:avoid}article,figure,details,blockquote,.card,.pc,.p3,.paso,.rc,.pair,h2,h3,.kicker,.lead,table,tr,li{break-inside:avoid}h2,h3,.kicker{break-after:avoid}p{orphans:3;widows:3}.band{padding-top:48px!important;padding-bottom:48px!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
+.top img{height:44px;width:auto}.home{display:block;flex:none;line-height:0}.logo-d{display:none}
+:root[data-theme=dark] .logo-l{display:none}:root[data-theme=dark] .logo-d{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo-l{display:none}:root:not([data-theme=light]) .logo-d{display:block}}
+.nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}.nav a{color:var(--az);text-decoration:none;font-weight:700;font-size:15px;padding:8px 2px}.nav a:hover{color:var(--ve)}
+.top .btn{min-height:42px;padding:8px 18px;font-size:15px}
+.soc{display:flex;gap:6px;align-items:center}.soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--tq);--sbg:var(--bg)}.soc a:hover{color:var(--ve)}
+@media(max-width:1400px){.top-soc{display:none}}
+@media(max-width:960px){.nav{display:none}.top .btn{margin-left:auto}.top img{height:36px}}
+</style>
+<header class="top"><div class="in">
+  <a class="home" href="#inicio" aria-label="Volver al inicio"><img class="logo-l" src="../portafolio/img/logo-h.webp" alt="Entorno y Compañía, la IPS de las Buenas Empresas" width="246" height="44"><img class="logo-d" src="../portafolio/img/logo-h-blanco.webp" alt="Entorno y Compañía, la IPS de las Buenas Empresas" width="246" height="44"></a>
+  <nav class="nav" aria-label="Secciones"><a href="#programa">Programa</a><a href="#creativas">Metodologías</a><a href="#temas">Temas</a><a href="#enfoque">Huoli</a><a href="#arma">Arma tu programa</a><a href="#contacto">Contacto</a><a href="../portafolio/">Portafolio general</a></nav>
+  <span class="soc top-soc"><a href="https://www.instagram.com/entornoyciaips/" target="_blank" rel="noopener" aria-label="Instagram de Entorno y Compañía"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/entorno-cia/posts/" target="_blank" rel="noopener" aria-label="LinkedIn de Entorno y Compañía"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor"/><path d="M7.5 10v6.5M7.5 7.4v.1M11 16.5V10m0 3c0-1.8 1-3 2.6-3s2.4 1.1 2.4 3v3.5" fill="none" stroke="var(--sbg,#fff)" stroke-width="2" stroke-linecap="round"/></svg></a><a href="https://web.facebook.com/Entornoycia/" target="_blank" rel="noopener" aria-label="Facebook de Entorno y Compañía"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M13.2 20.5V13h2.4l.4-2.8h-2.8V8.6c0-.8.3-1.3 1.4-1.3H16V4.8a19 19 0 0 0-2.1-.1c-2.1 0-3.5 1.3-3.5 3.6v1.9H8V13h2.4v7.5" fill="var(--sbg,#fff)"/></svg></a></span>
+  <a class="btn wa" data-wa="Hola, quiero información sobre el portafolio de salud mental." href="#contacto">Solicitar</a>
+</div></header>
+
+<style>
+.hero{background:linear-gradient(120deg,#2C4B5B 0%,#0F6576 55%,#129365 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,60px);align-items:center;position:relative}
+.hero .wm{position:absolute;right:-8vw;bottom:-14vw;width:min(54vw,640px);opacity:.1;filter:brightness(0) invert(1)}
+.kicker{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,4.6vw,56px);font-weight:900}.hero .lead{color:#dcefea}.hero .btn.ghost{color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.shot{position:relative;margin:10px 20px 30px 10px}.shot>img{width:100%;aspect-ratio:9/10;object-fit:cover;border-radius:36px;display:block;box-shadow:0 24px 60px rgba(5,30,40,.35)}
+.tags{position:absolute;left:-22px;bottom:-20px;display:grid;gap:6px}
+.tags span{display:flex;align-items:center;gap:10px;background:#fff;color:#2C4B5B;border-radius:999px;padding:4px 14px 4px 4px;font-weight:700;font-size:13.5px;box-shadow:0 10px 30px rgba(5,30,40,.25);width:max-content}
+.tags img{width:32px;height:32px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.shot{max-width:460px}}
+@media(max-width:600px){.tags{position:relative;left:auto;bottom:auto;margin-top:-50px;padding:0 10px}}
+</style>
+<section class="band hero" id="inicio">
+<img class="wm" src="../portafolio/img/simbolo.webp" alt="">
+<div class="wrap">
+  <div>
+    <span class="kicker">Portafolio de salud mental</span>
+    <h1>Habilidades blandas y gestión emocional para equipos que rinden y se cuidan</h1>
+    <p class="lead">Un programa formativo con metodologías creativas, como el arte, que fortalece las competencias interpersonales, sociales y de autorregulación de tu equipo, para mejorar el clima laboral, la productividad y la toma de decisiones bajo presión.</p>
+    <div class="cta"><a class="btn wa" data-wa="Hola, quiero diseñar un programa de salud mental y habilidades blandas para mi empresa." href="#contacto">Diseñar mi programa</a><a class="btn ghost" href="#temas">Ver los temas</a><a class="btn ghost pdf" href="Portafolio-Salud-Mental-Entorno-y-Compania.pdf" download>Descargar PDF</a></div>
+  </div>
+  <div class="shot">
+    <img src="img/hero.webp" alt="Taller grupal de bienestar dirigido por una facilitadora de Entorno y Compañía" width="900" height="1000">
+    <div class="tags" aria-label="Cómo trabajamos">
+      <span><img src="../portafolio/img/i-social.webp" alt="">Talleres vivenciales</span>
+      <span><img src="../portafolio/img/i-mental.webp" alt="">Casos reales y juegos de rol</span>
+      <span><img src="../portafolio/img/i-educacion.webp" alt="">Arte y metodologías creativas</span>
+      <span><img src="../portafolio/img/i-seguimiento.webp" alt="">Alineado con la normativa en SST</span>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.why>img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px}
+.pill3{display:grid;gap:14px;margin-top:24px}
+.p3{display:flex;gap:16px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:18px}
+.p3 img{width:64px;height:64px;flex:none}.p3 h3{margin:0 0 4px}.p3 p{margin:0;color:var(--mut);font-size:16px}
+.note{margin-top:22px;border-left:5px solid #129365;padding:6px 0 6px 16px;color:var(--ink);font-size:17px}
+@media(max-width:860px){.why{grid-template-columns:1fr}}
+</style>
+<section class="band" id="programa"><div class="wrap why">
+  <div>
+    <h2>Competencias que se aprenden haciendo</h2>
+    <p class="lead">A diferencia de las habilidades técnicas, estas competencias son comportamentales. Por eso no damos charlas teóricas: trabajamos con metodologías experienciales.</p>
+    <div class="pill3">
+      <div class="p3"><img src="../portafolio/img/i-mental.webp" alt=""><div><h3>Objetivo</h3><p>Desarrollar herramientas prácticas de autoconocimiento, regulación emocional y comunicación asertiva para mejorar las relaciones, prevenir el desgaste laboral (burnout) y potenciar el trabajo colaborativo.</p></div></div>
+      <div class="p3"><img src="../portafolio/img/i-social.webp" alt=""><div><h3>Enfoque</h3><p>Talleres vivenciales y participativos: espacios seguros para practicar, reflexionar y crear hábitos que se aplican al día a día laboral.</p></div></div>
+      <div class="p3"><img src="../portafolio/img/i-seguimiento.webp" alt=""><div><h3>Impacto en tu organización</h3><p>Menos conflictos internos, mayor adaptabilidad al cambio, liderazgo más fuerte y mejor retención del talento.</p></div></div>
+    </div>
+    <p class="note"><b>Aprender haciendo:</b> arte, juego y movimiento, juegos de rol, análisis de casos reales de tu empresa y práctica guiada en cada sesión.</p>
+  </div>
+  <img src="img/taller-1.webp" alt="Grupo de trabajadores en un taller de habilidades blandas" width="800" height="600">
+</div></section>
+
+<style>
+#creativas{background:linear-gradient(180deg,#fff 0%,#E6F1EE 100%)}
+.cw{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:28px}
+.vid{margin:0;position:relative;border-radius:28px;overflow:hidden;background:#2C4B5B;box-shadow:0 20px 50px rgba(13,60,75,.25)}
+.vid video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.vid figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.94);color:#2C4B5B;border-radius:16px;padding:10px 14px;font-size:14.5px}
+.vid figcaption b{display:block;color:#0D627B;font-size:16px}
+.vid button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0D627B;font-size:16px;cursor:pointer}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cc{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.cc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.cc div{padding:16px 18px 18px}.cc h3{margin:0 0 6px;font-size:19px}.cc p{margin:0;color:var(--mut);font-size:15.5px}
+.why2{margin-top:18px;background:#fff;border-left:5px solid #129365;border-radius:0 18px 18px 0;padding:14px 18px;font-size:16px}
+@media(max-width:960px){.cw{grid-template-columns:1fr}.vid{max-width:380px}}
+@media(max-width:560px){.cg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="creativas"><div class="wrap">
+  <span class="kicker" style="background:#0D627B;color:#fff;border:0">Metodologías creativas</span>
+  <h2>El arte como herramienta para aprender</h2>
+  <p class="lead">Nuestros talleres usan el arte, el juego y el movimiento para hablar de emociones, conflictos y trabajo en equipo de una forma que se siente segura y se recuerda. No hace falta saber pintar: se trata de explorar, conversar y crear juntos.</p>
+  <div class="cw">
+    <figure class="vid">
+      <video id="cvid" src="video/retratos.mp4" poster="img/c-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Video del taller Retratos dirigidos"></video>
+      <button type="button" id="cvb" aria-label="Pausar video">❚❚</button>
+      <figcaption><b>Retratos dirigidos</b>Cada participante reinterpreta una obra de arte y el grupo conversa sobre lo que ve y lo que siente.</figcaption>
+    </figure>
+    <div>
+      <div class="cg">
+        <article class="cc"><img src="img/c-arte.webp" alt="Acuarelas de los participantes junto a reproducciones de obras de arte" width="900" height="551"><div><h3>Arte y expresión plástica</h3><p>Pintura, acuarela y color para poner en imagen lo que cuesta decir con palabras y entrenar la empatía y la percepción.</p></div></article>
+        <article class="cc"><img src="img/c-sombreros.webp" alt="Grupo en la sede de Entorno y Compañía con sombreros de colores" width="900" height="734"><div><h3>Seis sombreros para pensar</h3><p>La técnica de Edward de Bono para mirar un problema desde seis perspectivas y tomar mejores decisiones en equipo.</p></div></article>
+        <article class="cc"><img src="img/c-escritura.webp" alt="Participantes escribiendo y leyendo en grupo" width="900" height="673"><div><h3>Escritura y lectura en grupo</h3><p>Relatos, cartas y reflexión escrita para el autoconocimiento y la comunicación asertiva.</p></div></article>
+        <article class="cc"><img src="img/c-movimiento.webp" alt="Equipo haciendo una dinámica de movimiento en la sala" width="900" height="513"><div><h3>Cuerpo y movimiento</h3><p>Dinámicas de movimiento y baile para liberar tensión, recuperar energía y crear confianza en el grupo.</p></div></article>
+      </div>
+      <p class="why2"><b>¿Por qué funciona?</b> Crear algo con las manos baja las defensas frente a temas sensibles, involucra a todo el grupo por igual y deja una experiencia que se recuerda y se lleva al puesto de trabajo.</p>
+      <div class="cta"><a class="btn wa" data-wa="Hola, quiero un taller con metodologías creativas (arte, juego y movimiento) para mi equipo." href="#contacto">Quiero un taller creativo</a></div>
+    </div>
+  </div>
+</div></section>
+<script>
+(()=>{const v=document.getElementById('cvid'),b=document.getElementById('cvb');if(!v)return;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const set=()=>{const p=v.paused;b.textContent=p?'▶':'❚❚';b.setAttribute('aria-label',p?'Reproducir video':'Pausar video')};
+if(rm){v.removeAttribute('autoplay');v.pause()}
+b.onclick=()=>{v.paused?v.play():v.pause()};v.addEventListener('play',set);v.addEventListener('pause',set);set();
+if('IntersectionObserver'in window&&!rm)new IntersectionObserver(e=>{e.forEach(x=>{x.isIntersecting?v.play().catch(()=>{}):v.pause()})},{threshold:.25}).observe(v);})();
+</script>
+
+<style>
+#modulos{background:var(--soft)}
+.mods3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.m3{background:var(--bg);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.m3 .mh{display:flex;gap:14px;align-items:center;padding:22px 22px 6px}.m3 .mh img{width:72px;height:72px}.m3 .mh small{display:block;color:var(--ve);font-weight:900;font-size:13px}.m3 h3{margin:0;font-size:22px}
+.m3 dl{margin:0;padding:6px 22px 22px}.m3 dt{font-weight:900;color:var(--tq);margin-top:14px}.m3 dd{margin:4px 0 0;color:var(--mut);font-size:15.5px}
+@media(max-width:960px){.mods3{grid-template-columns:1fr}}
+</style>
+<section class="band" id="modulos"><div class="wrap">
+  <h2>Los tres ejes del programa</h2><p class="lead">Se pueden tomar completos o por separado, según lo que necesite tu equipo.</p>
+  <div class="mods3">
+    <article class="m3"><div class="mh"><img src="../portafolio/img/i-estres.webp" alt=""><div><small>Eje 1</small><h3>Inteligencia y gestión emocional</h3></div></div>
+      <dl><dt>Autoconocimiento y conciencia emocional</dt><dd>Identificar las emociones propias, los detonantes de estrés y los patrones de reacción en el trabajo.</dd>
+      <dt>Autorregulación y manejo de la presión</dt><dd>Técnicas prácticas para canalizar la frustración, la ansiedad y el cansancio antes de actuar.</dd>
+      <dt>Resiliencia y adaptabilidad</dt><dd>Herramientas para afrontar la incertidumbre, gestionar el cambio y recuperarse ante la adversidad.</dd></dl></article>
+    <article class="m3"><div class="mh"><img src="../portafolio/img/i-auditiva.webp" alt=""><div><small>Eje 2</small><h3>Comunicación asertiva y empatía</h3></div></div>
+      <dl><dt>Escucha activa y empatía</dt><dd>Comprender de verdad las necesidades y perspectivas de compañeros, líderes y clientes.</dd>
+      <dt>Comunicación no violenta y asertividad</dt><dd>Expresar ideas, límites y desacuerdos de forma clara, directa y respetuosa.</dd>
+      <dt>Retroalimentación constructiva</dt><dd>Cómo dar y recibir observaciones orientadas a la mejora sin generar defensividad.</dd></dl></article>
+    <article class="m3"><div class="mh"><img src="../portafolio/img/i-social.webp" alt=""><div><small>Eje 3</small><h3>Relacionamiento, colaboración y liderazgo</h3></div></div>
+      <dl><dt>Gestión y resolución de conflictos</dt><dd>Estrategias de negociación y mediación para transformar desacuerdos en acuerdos productivos.</dd>
+      <dt>Trabajo colaborativo y confianza</dt><dd>Cohesión de equipo, sentido de pertenencia y corresponsabilidad con las metas comunes.</dd>
+      <dt>Liderazgo consciente e influencia</dt><dd>Motivar equipos, tomar decisiones informadas y delegar con efectividad.</dd></dl></article>
+  </div>
+</div></section>
+
+<style>
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:28px}@media(min-width:1200px){.temas{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tm{border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--soft);display:flex;flex-direction:column}
+.tm img{width:64px;height:64px;margin-bottom:10px}.tm h3{margin:0 0 6px;font-size:19px}.tm p{margin:0 0 14px;color:var(--mut);font-size:15.5px}
+.tm .law{display:inline-block;font-size:12.5px;font-weight:700;color:#0c6b48;background:#dff3ea;border-radius:999px;padding:3px 10px;margin-bottom:10px;width:max-content}
+.tm a{margin-top:auto;color:var(--ve);font-weight:700;text-decoration:none}
+.feat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);margin-top:22px;border-radius:28px;overflow:hidden;background:linear-gradient(120deg,#2C4B5B,#0D627B);color:#fff;box-shadow:0 20px 50px rgba(13,60,75,.25)}
+.feat .fl{padding:clamp(24px,3vw,40px)}.feat img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.feat h3{font-size:clamp(26px,3vw,34px);font-weight:900;color:#fff;margin:10px 0 10px}.feat p{color:#d2e6ea;margin:0 0 12px}
+.feat ul{margin:0 0 16px;padding-left:20px}.feat li{margin:4px 0}
+.hot{display:inline-block;background:#e8a512;color:#2C4B5B;font-weight:900;font-size:14px;padding:5px 14px;border-radius:999px}
+.laws{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.laws span{border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:700}
+@media(max-width:860px){.feat{grid-template-columns:1fr}.feat img{max-height:260px}}
+</style>
+<section class="band" id="temas"><div class="wrap">
+  <h2>Temas para tu empresa</h2><p class="lead">Capacitaciones puntuales que puedes pedir solas o sumar al programa. Todas con metodología vivencial.</p>
+  <div class="temas" id="temaslist"></div>
+  <article class="feat">
+    <div class="fl"><span class="hot">Tema destacado</span>
+      <h3>Prevención del acoso laboral y sexual</h3>
+      <p>Hoy es una prioridad para las empresas en Colombia. La Resolución 3461 de 2025 del Ministerio del Trabajo estableció un nuevo marco para conformar y hacer funcionar el Comité de Convivencia Laboral, y aclaró que los casos de acoso sexual no son de su competencia.</p>
+      <ul><li>Qué es acoso laboral y qué es acoso sexual, y cómo se atiende cada uno</li><li>El Comité de Convivencia Laboral según la Resolución 3461 de 2025</li><li>Rutas de prevención, denuncia y protección para las personas</li><li>Política y protocolo de prevención para tu empresa</li></ul>
+      <div class="laws"><span>Resolución 3461 de 2025</span><span>Ley 1010 de 2006</span><span>Ley 2365 de 2024</span></div>
+      <a class="btn wa" data-wa="Hola, quiero la capacitación de Prevención del acoso laboral y sexual para mi empresa." href="#contacto">Pedir este tema</a></div>
+    <img src="img/taller-2.webp" alt="Capacitación en prevención del acoso laboral con un grupo de trabajadores" width="800" height="600">
+  </article>
+</div></section>
+
+<style>
+#enfoque{background:linear-gradient(165deg,#0F6576,#0d4d45 55%,#129365);color:#fff}
+.ew{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ew .q{font-size:clamp(28px,3.6vw,42px);font-weight:900;line-height:1.1;color:#fff;margin:0 0 14px}
+.ew p{color:#d2e9e0;font-size:17.5px}
+.ew .hlogo{width:200px;background:#fff;border-radius:16px;padding:12px 16px;box-sizing:content-box;margin:8px 0 16px;display:block}
+.pil6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pil6 div{background:rgba(255,255,255,.08);border:1px solid rgba(220,240,230,.3);border-radius:20px;padding:16px;text-align:center;font-weight:700;color:#fff}
+.pil6 img{width:76px;height:76px;display:block;margin:0 auto 8px}
+.ew .btn{background:#fff;color:#0D627B;margin-top:10px}
+@media(max-width:860px){.ew{grid-template-columns:1fr}}@media(max-width:420px){.pil6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="enfoque"><div class="wrap ew">
+  <div>
+    <h2 class="q">¿Cuál es el enfoque de bienestar de tu empresa?</h2>
+    <p>Una capacitación abre la conversación. Para que el bienestar se vuelva cultura, en Entorno y Compañía contamos con <b style="color:#fff">Huoli</b>, nuestro programa de Medicina de Estilo de Vida con 6 pilares clave para impactar la vida de las personas, dentro y fuera del trabajo.</p>
+    <img class="hlogo" src="../portafolio/img/huoli-logo.webp" alt="Huoli, salud y bienestar integral" width="520" height="151">
+    <p>Con Huoli Wellbeing empezamos con un diagnóstico de tu organización, diseñamos intervenciones grupales y hacemos seguimiento de hábitos y ausentismo.</p>
+    <div class="cta"><a class="btn" data-wa="Hola, quiero conocer Huoli Wellbeing para complementar el programa de salud mental de mi empresa." href="#contacto">Sumar Huoli a mi programa</a><a class="btn ghost" style="color:#fff" href="../portafolio/#huoli">Conocer Huoli</a></div>
+  </div>
+  <div class="pil6" aria-label="Los 6 pilares de Huoli">
+    <div><img src="../portafolio/img/i-alimentacion.webp" alt="">Alimentación</div><div><img src="../portafolio/img/i-actividad.webp" alt="">Actividad física</div><div><img src="../portafolio/img/i-sueno.webp" alt="">Sueño</div>
+    <div><img src="../portafolio/img/i-estres.webp" alt="">Manejo del estrés</div><div><img src="../portafolio/img/i-proteccion.webp" alt="">Evitar tóxicos</div><div><img src="../portafolio/img/i-social.webp" alt="">Conexiones sociales</div>
+  </div>
+</div></section>
+
+<style>
+#prioritaria{background:#fff;padding-top:clamp(28px,4vw,44px);padding-bottom:clamp(28px,4vw,44px)}
+.pri{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,32px);align-items:center;border:2px solid #129365;border-radius:28px;padding:clamp(20px,3vw,32px);background:linear-gradient(120deg,#E6F1EE,#fff)}
+.pri>img{width:96px;height:96px}
+.pri small{display:inline-block;background:#129365;color:#fff;border-radius:999px;padding:4px 12px;font-weight:900;font-size:13px;letter-spacing:.02em}
+.pri h2{font-size:clamp(24px,2.8vw,32px);margin:8px 0 8px}.pri p{margin:0 0 6px;color:var(--mut);font-size:16px}
+.pri .steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;padding:0;list-style:none;font-weight:700;color:#0D627B;font-size:15px}
+.pri .steps li::before{content:"✓ ";color:#129365}
+.pri .emg{font-size:14px;margin-top:10px}
+.pri .btn{white-space:nowrap}
+.lineas{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px}.lineas h3{margin:0 0 12px;font-size:18px}
+.lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ln{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:15px}.ln b{color:#0D627B;font-size:16.5px}.ln p{margin:4px 0 8px!important;font-size:15px!important}.ln a{color:#129365;font-weight:700}.ln.em{border-color:#c0392b}.ln.em b{color:#c0392b}
+@media(max-width:860px){.lg{grid-template-columns:1fr}}
+@media(max-width:860px){.pri{grid-template-columns:1fr}.pri>img{width:72px;height:72px}}
+</style>
+<section class="band" id="prioritaria"><div class="wrap"><div class="pri">
+  <img src="../portafolio/img/i-mental.webp" alt="">
+  <div>
+    <small>APOYO DE ATENCIÓN PRIORITARIA</small>
+    <h2>Atención prioritaria en salud mental por telemedicina</h2>
+    <p>Cuando un colaborador necesita apoyo pronto, escríbenos por WhatsApp. Nuestro equipo revisa la solicitud y la redirige a la red de apoyo adecuada.</p>
+    <ul class="steps"><li>Solicitud por WhatsApp</li><li>Validación del caso</li><li>Redirección a la red de apoyo</li></ul>
+    <p class="emg">Servicio por telemedicina, sujeto a validación previa.</p>
+  </div>
+  <a class="btn wa" data-direct href="https://wa.me/573134130279?text=Hola%2C%20necesito%20solicitar%20el%20apoyo%20de%20atenci%C3%B3n%20prioritaria%20en%20salud%20mental%20por%20telemedicina%20para%20un%20colaborador." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg> Solicitar apoyo por WhatsApp</a>
+  <div class="lineas">
+    <h3>Líneas de ayuda gratuitas</h3>
+    <div class="lg">
+      <div class="ln"><b>Línea 106</b><p>Escucha activa, contención emocional, primeros auxilios psicológicos y crisis.</p><a href="tel:106">Llamar al 106</a> · <a href="https://www.minsalud.gov.co/salud/publica/salud-mental/Paginas/linea-106.aspx" target="_blank" rel="noopener">Más detalles en el Ministerio de Salud</a></div>
+      <div class="ln"><b>Línea Púrpura Distrital</b><p>Para mujeres, 24 horas, los 7 días.</p><a href="tel:018000112137">01 8000 112 137</a> · <a href="https://wa.me/573007551846" target="_blank" rel="noopener">WhatsApp 300 755 1846</a></div>
+      <div class="ln em"><b>Emergencias: 123</b><p>Si hay riesgo inmediato para la vida, llama de inmediato.</p><a href="tel:123">Llamar al 123</a></div>
+    </div>
+  </div>
+
+</div></div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:12px;margin-top:24px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block}
+.gal img:first-child{grid-column:span 2;grid-row:span 2}
+@media(max-width:860px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}}
+</style>
+<section class="band" id="fotos"><div class="wrap">
+  <h2>Así se aprende haciendo</h2><p class="lead">Talleres reales con equipos reales: práctica, conversación y movimiento.</p>
+  <div class="gal">
+    <img src="img/hero.webp" alt="Taller grupal en la sala de capacitación" width="900" height="1000">
+    <img src="img/g-1.webp" alt="Equipo participando en una capacitación" width="800" height="600">
+    <img src="img/g-3.webp" alt="Pausa activa al aire libre" width="800" height="600">
+    <img src="img/g-2.webp" alt="Facilitadora presentando el enfoque de medicina de estilo de vida" width="800" height="600">
+    <img src="img/g-4.webp" alt="Ejercicio de respiración en grupo" width="800" height="600">
+  </div>
+</div></section>
+
+<style>
+#arma{background:linear-gradient(120deg,#2C4B5B,#0D627B);color:#fff}
+#arma h2{color:#fff}#arma .lead{color:#d2e6ea}
+.aw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.aw>img{width:100%;aspect-ratio:7/9;object-fit:cover;border-radius:28px}
+.opt{margin-top:22px}.opt b{display:block;font-size:16px;margin-bottom:10px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chips2 button{font:inherit;font-size:15px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.chips2 button[aria-pressed=true]{background:#fff;color:#0D627B;border-color:#fff}
+#arma .btn.wa{margin-top:26px}
+.sum{margin-top:16px;font-size:15px;color:#d2e6ea;min-height:22px}
+@media(max-width:860px){.aw{grid-template-columns:1fr}.aw>img{max-width:360px}}
+</style>
+<section class="band" id="arma"><div class="wrap aw">
+  <div>
+    <h2>Arma tu programa</h2><p class="lead">Elige para quién es y cómo lo quieres. Con eso te enviamos una propuesta a la medida.</p>
+    <div class="opt"><b>¿Para quién?</b><div class="chips2" data-g="Participantes"><button type="button" aria-pressed="false">Líderes y jefes de área</button><button type="button" aria-pressed="false">Equipos operativos</button><button type="button" aria-pressed="false">Área comercial</button><button type="button" aria-pressed="false">Equipos administrativos</button><button type="button" aria-pressed="false">Toda la empresa</button></div></div>
+    <div class="opt"><b>¿Qué formato?</b><div class="chips2" data-g="Formato"><button type="button" aria-pressed="false">Taller intensivo</button><button type="button" aria-pressed="false">Ciclo de sesiones</button><button type="button" aria-pressed="false">Programa completo (3 ejes)</button></div></div>
+    <div class="opt"><b>¿Dónde?</b><div class="chips2" data-g="Modalidad"><button type="button" aria-pressed="false">Presencial en mi empresa</button><button type="button" aria-pressed="false">Virtual</button><button type="button" aria-pressed="false">Híbrido</button></div></div>
+    <p class="sum" id="sum" aria-live="polite"></p>
+    <a class="btn wa" id="arma-go" data-wa="Hola, quiero una propuesta del programa de salud mental y habilidades blandas." href="#contacto">Solicitar propuesta</a>
+  </div>
+  <img src="img/facilitadora.webp" alt="Facilitadora de Entorno y Compañía dirigiendo un taller" width="700" height="900">
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:22px}
+.st img{width:56px;height:56px}.st h3{margin:10px 0 6px;font-size:19px}.st p{margin:0;color:var(--mut);font-size:15.5px}
+.huo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:clamp(36px,5vw,64px);background:linear-gradient(165deg,#0F6576,#0d4d45 55%,#129365);color:#fff;border-radius:28px;overflow:hidden}
+.huo>img{width:100%;height:100%;object-fit:cover;min-height:280px}.huo div{padding:28px 28px 28px 0}.huo h3{color:#fff;font-size:26px}.huo p{color:#d2e9e0}
+.huo .hlogo{width:180px;background:#fff;border-radius:14px;padding:10px 14px;box-sizing:content-box;margin-bottom:14px}
+.huo .btn{background:#fff;color:#0D627B}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.huo{grid-template-columns:1fr}.huo div{padding:0 24px 28px}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="como"><div class="wrap">
+  <h2>Cómo trabajamos</h2><p class="lead">Partimos de la realidad de tu equipo, no de un taller de catálogo.</p>
+  <div class="steps">
+    <div class="st"><img src="../portafolio/img/i-auditiva.webp" alt=""><h3>Escuchamos</h3><p>Conversamos con tu área de talento humano o SST y revisamos la información disponible, como la batería de riesgo psicosocial.</p></div>
+    <div class="st"><img src="../portafolio/img/i-seguimiento.webp" alt=""><h3>Diseñamos a la medida</h3><p>Elegimos ejes, temas y formato según el perfil de los participantes y los retos de tu empresa.</p></div>
+    <div class="st"><img src="../portafolio/img/i-social.webp" alt=""><h3>Vivimos los talleres</h3><p>Sesiones prácticas con juegos de rol, casos reales y espacios seguros de reflexión.</p></div>
+    <div class="st"><img src="../portafolio/img/i-cardio.webp" alt=""><h3>Acompañamos</h3><p>Compartimos recomendaciones y articulamos con tu sistema de vigilancia epidemiológica y el SG-SST.</p></div>
+  </div>
+</div></section>
+
+<style>
+#contacto .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.clients{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.clients span{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;color:var(--az)}
+.contact{background:linear-gradient(135deg,#2C4B5B,#0D627B);color:#fff;border-radius:24px;padding:28px}.contact h3{font-size:26px;color:#fff}.contact p{margin:6px 0}.contact a:not(.btn){color:#fff}
+.contact .btn{margin-top:16px;width:100%;justify-content:center}.contact .loc{margin:6px 0 10px;min-height:40px;width:auto;padding:6px 16px;font-size:14px}.csoc{gap:10px}.contact .csoc a{width:48px;height:48px;color:#0D627B;--sbg:#fff;background:#fff}.csoc svg{width:24px;height:24px}.csoc a:hover{color:#bff0d2}.contact .btn.ghost{color:#fff;margin-top:10px}
+@media(max-width:860px){#contacto .wrap{grid-template-columns:1fr}}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line);text-align:center}
+</style>
+<section class="band" id="contacto"><div class="wrap">
+  <div><h2>Agendemos una cita de 20 minutos</h2><p class="lead">Una conversación corta para entender mejor las necesidades de tu equipo: clima laboral, conflictos, estrés, resultados de la batería psicosocial o un tema puntual. Con esa información diseñamos la propuesta contigo.</p>
+  <ul class="agenda"><li><b>20 minutos</b> para conocer el contexto de tu empresa</li><li>Revisamos qué temas y formato le sirven a tu equipo</li><li>Sales con una ruta clara para tu programa</li></ul>
+  <a class="btn wa" data-wa="Hola, quiero agendar una cita de 20 minutos para contarles las necesidades de mi equipo en salud mental y habilidades blandas." href="#contacto" style="margin-top:6px">Agendar cita de 20 minutos</a>
+  <style>.agenda{list-style:none;padding:0;margin:18px 0 20px;display:grid;gap:8px;font-size:17px}.agenda li::before{content:"✓ ";color:#129365;font-weight:900}</style><p class="lead" style="margin-top:14px"><a href="../portafolio/" style="color:var(--ve);font-weight:700">Ver el portafolio general de servicios →</a></p></div>
+  <div class="contact"><h3>Hablemos</h3>
+    <p>Centro médico: Transversal 19 A # 98-28, piso 4, Bogotá</p>
+    <a class="btn ghost loc" href="https://www.google.com/maps/search/?api=1&amp;query=Transversal+19A+%2398-28+Bogot%C3%A1+Entorno+y+Compa%C3%B1%C3%ADa" target="_blank" rel="noopener">Ver ubicación</a>
+    <p>Correo: <a href="mailto:gestioncomercial@entornoycia.co">gestioncomercial@entornoycia.co</a></p>
+    <p>WhatsApp: <span id="watxt"></span></p>
+    <a class="btn wa" data-wa="Hola, quiero información sobre el portafolio de salud mental." href="#contacto">Escribir por WhatsApp</a>
+    <a class="btn ghost" href="https://entornoycia.simedi.com.co/certificado/" target="_blank" rel="noopener">Certificados y citas</a>
+    <a class="btn ghost pdf" href="Portafolio-Salud-Mental-Entorno-y-Compania.pdf" download>Descargar portafolio en PDF</a>
+    <p style="margin-top:18px;font-weight:900;letter-spacing:.02em">SÍGUENOS EN:</p><span class="soc csoc"><a href="https://www.instagram.com/entornoyciaips/" target="_blank" rel="noopener" aria-label="Instagram de Entorno y Compañía"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/entorno-cia/posts/" target="_blank" rel="noopener" aria-label="LinkedIn de Entorno y Compañía"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor"/><path d="M7.5 10v6.5M7.5 7.4v.1M11 16.5V10m0 3c0-1.8 1-3 2.6-3s2.4 1.1 2.4 3v3.5" fill="none" stroke="var(--sbg,#fff)" stroke-width="2" stroke-linecap="round"/></svg></a><a href="https://web.facebook.com/Entornoycia/" target="_blank" rel="noopener" aria-label="Facebook de Entorno y Compañía"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M13.2 20.5V13h2.4l.4-2.8h-2.8V8.6c0-.8.3-1.3 1.4-1.3H16V4.8a19 19 0 0 0-2.1-.1c-2.1 0-3.5 1.3-3.5 3.6v1.9H8V13h2.4v7.5" fill="var(--sbg,#fff)"/></svg></a></span></div>
+</div></section>
+<style>
+
+@media(max-width:860px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.follow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px;padding:26px 16px;margin:0 0 18px;border-radius:22px;background:linear-gradient(120deg,#2C4B5B,#0D627B 55%,#129365)}
+.follow b{color:#fff;font-size:20px;font-weight:900;letter-spacing:.02em}
+.follow .soc{gap:12px}.follow .soc a{width:56px;height:56px;background:#fff;color:#0D627B;--sbg:#fff;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .2s}.follow .soc a:hover{transform:translateY(-3px);color:#129365}.follow .soc svg{width:28px;height:28px}
+.follow .soc a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+</style>
+<footer><div class="follow"><b>SÍGUENOS EN:</b><span class="soc"><a href="https://www.instagram.com/entornoyciaips/" target="_blank" rel="noopener" aria-label="Instagram de Entorno y Compañía"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/entorno-cia/posts/" target="_blank" rel="noopener" aria-label="LinkedIn de Entorno y Compañía"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor"/><path d="M7.5 10v6.5M7.5 7.4v.1M11 16.5V10m0 3c0-1.8 1-3 2.6-3s2.4 1.1 2.4 3v3.5" fill="none" stroke="var(--sbg,#fff)" stroke-width="2" stroke-linecap="round"/></svg></a><a href="https://web.facebook.com/Entornoycia/" target="_blank" rel="noopener" aria-label="Facebook de Entorno y Compañía"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M13.2 20.5V13h2.4l.4-2.8h-2.8V8.6c0-.8.3-1.3 1.4-1.3H16V4.8a19 19 0 0 0-2.1-.1c-2.1 0-3.5 1.3-3.5 3.6v1.9H8V13h2.4v7.5" fill="var(--sbg,#fff)"/></svg></a></span></div>ENTORNO Y COMPAÑÍA · La IPS de las Buenas Empresas · Seguridad y Salud en el Trabajo desde 1997 · Cobertura en 68 ciudades y municipios</footer>
+
+<script>
+{
+const WA='573134130279';
+const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const w=document.getElementById('watxt');if(w)w.textContent='+57 '+WA.slice(2,5)+' '+WA.slice(5,8)+' '+WA.slice(8);
+const T=[
+ ['proteccion','Riesgo psicosocial y acoso laboral','Ley 1010 de 2006','Qué es el acoso laboral, cómo prevenirlo, rutas de actuación y el papel del comité de convivencia.'],
+ ['seguimiento','Batería de riesgo psicosocial','Resolución 2764 de 2022','Aplicación de la batería oficial, análisis de resultados y plan de intervención para tu empresa.'],
+ ['energia','Síndrome de burnout y fatiga laboral','','Señales de alerta, factores del trabajo que lo provocan y estrategias para prevenir el agotamiento.'],
+ ['estres','Manejo del estrés','','Técnicas prácticas de respiración, pausa y regulación para responder mejor bajo presión.'],
+ ['atencion','Primeros auxilios psicológicos','','Cómo acompañar a un compañero en una situación de crisis y activar las rutas de atención.'],
+ ['proteccion','Sustancias psicoactivas','','Prevención del consumo de alcohol y drogas en el trabajo y construcción de la política de la empresa.'],
+ ['social','Violencia y discriminación','Ley 2365 de 2024','Entornos laborales de respeto, prevención del acoso sexual y de toda forma de discriminación.'],
+ ['bienestar','Discapacidad en el mundo laboral','','Inclusión, ajustes razonables y comunicación sin barreras para equipos diversos.'],
+ ['social','Trabajo en equipo','','Confianza, roles claros y corresponsabilidad para lograr metas comunes.'],
+ ['auditiva','Comunicación asertiva para líderes de área','','Conversaciones difíciles, retroalimentación y acuerdos claros con el equipo.']];
+document.getElementById('temaslist').innerHTML=T.map(t=>`<article class="tm"><img src="../portafolio/img/i-${t[0]}.webp" alt="">${t[2]?`<span class="law">${t[2]}</span>`:''}<h3>${t[1]}</h3><p>${t[3]}</p><a href="${waLink('Hola, quiero la capacitación de '+t[1]+' para mi empresa.')}">Pedir este tema →</a></article>`).join('');
+const go=document.getElementById('arma-go'),sum=document.getElementById('sum');
+function upd(){const parts=[...document.querySelectorAll('#arma .chips2')].map(g=>{const v=[...g.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent);return v.length?g.dataset.g+': '+v.join(', '):''}).filter(Boolean);
+ sum.textContent=parts.length?'Tu selección · '+parts.join(' · '):'';
+ go.href=waLink('Hola, quiero una propuesta del programa de salud mental y habilidades blandas.'+(parts.length?'\n'+parts.join('\n'):''));}
+document.getElementById('arma').addEventListener('click',e=>{const b=e.target.closest('.chips2 button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');upd()});
+document.querySelectorAll('[data-wa]').forEach(a=>{if(a.id!=='arma-go')a.href=waLink(a.dataset.wa)});upd();
+}
+</script>
+<style>
+.wf .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:520px){.wf .two{grid-template-columns:1fr}}
+.wf input[type=email]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line,#d5dedc);background:var(--soft,#fff);color:var(--ink,#22323a);min-height:48px}
+.wf{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,30,38,.55)}
+.wf.on{display:flex}
+.wf form{background:var(--bg,#fff);color:var(--ink,#22323a);width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:22px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.wf h3{margin:0 0 6px;font-size:24px;color:var(--az,#2C4B5B)}.wf .sub{margin:0 0 16px;color:var(--mut,#4d626b);font-size:15px}
+.wf .svc{background:#E6F1EE;color:#0D627B;border-radius:12px;padding:10px 14px;font-weight:700;font-size:15px;margin-bottom:16px}
+.wf label{display:block;font-weight:700;font-size:15px;margin:12px 0 6px;color:var(--az,#2C4B5B)}
+.wf select,.wf input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line,#d5dedc);background:var(--soft,#fff);color:var(--ink,#22323a);min-height:48px}
+.wf .chk{display:flex;gap:10px;align-items:center;font-weight:400;margin-top:10px}.wf .chk input{width:22px;height:22px}
+.wf .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.wf .row .btn{flex:1 1 180px;justify-content:center}
+.wf .x{background:none;border:2px solid var(--line,#d5dedc);color:var(--az,#2C4B5B)}
+.wf input[type=number]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line,#d5dedc);background:var(--soft,#fff);color:var(--ink,#22323a);min-height:48px}
+.wf fieldset{border:0;padding:0;margin:14px 0 0}.wf legend{font-weight:700;font-size:15px;color:var(--az,#2C4B5B);margin-bottom:4px}.wf .hint{font-size:13.5px;color:var(--mut,#4d626b);margin:0 0 8px}
+.wf .pks{display:flex;flex-wrap:wrap;gap:6px}.wf .pks label{display:flex;align-items:center;gap:6px;margin:0;font-weight:700;font-size:14px;border:1.5px solid #0D627B;color:#0D627B;border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer}.wf .pks input{width:18px;height:18px;accent-color:#129365}
+.wf .err{color:#b3261e;font-size:14px;min-height:20px;margin-top:8px}
+</style>
+<div class="wf" id="wf" role="dialog" aria-modal="true" aria-labelledby="wf-t">
+<form id="wf-f" novalidate>
+  <h3 id="wf-t">Antes de escribirnos</h3>
+  <p class="sub">Con estos datos te atendemos más rápido por WhatsApp.</p>
+  <div class="svc" id="wf-svc"></div>
+  <div class="two"><div><label for="wf-name">Nombre completo</label><input id="wf-name" type="text" autocomplete="name" required placeholder="Nombre y apellido"></div>
+  <div><label for="wf-cargo">Cargo</label><input id="wf-cargo" type="text" autocomplete="organization-title" required placeholder="Ej.: Coordinadora de SST"></div></div>
+  <label for="wf-mail">Correo electrónico</label><input id="wf-mail" type="email" autocomplete="email" required placeholder="nombre@empresa.com">
+  <div id="wf-actw">
+  <label for="wf-act">Actividad económica principal de tu empresa</label>
+  <select id="wf-act" required>
+    <option value="">Elige una opción</option>
+    <option>Agricultura, ganadería, caza, silvicultura y pesca</option>
+    <option>Explotación de minas y canteras</option>
+    <option>Industrias manufactureras</option>
+    <option>Suministro de electricidad, gas, vapor y aire acondicionado</option>
+    <option>Construcción</option>
+    <option>Transporte y almacenamiento</option>
+    <option>Alojamiento y servicios de comida</option>
+    <option>Información y comunicaciones</option>
+    <option>Actividades financieras y de seguros</option>
+    <option>Actividades inmobiliarias</option>
+    <option>Actividades profesionales, científicas y técnicas</option>
+    <option>Educación</option>
+    <option>Actividades de atención de la salud humana y de asistencia social</option>
+    <option>Actividades artísticas, de entretenimiento y recreación</option>
+    <option>Otras actividades de servicios</option>
+    <option>Profesional independiente o contratista</option>
+    <option>No la sé / es una solicitud particular</option>
+  </select></div>
+  <div id="wf-emp"><label for="wf-n">Cantidad total de colaboradores</label>
+  <input id="wf-n" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej.: 45">
+  <fieldset><legend>¿Necesitas evaluar otros cargos o perfiles?</legend><p class="hint">Opcional. Escríbelos separados por coma.</p>
+  <div class="pks" id="wf-pks" hidden></div>
+  <input id="wf-otro" type="text" placeholder="Ej.: conductores, trabajo en alturas, administrativos"></fieldset></div>
+  <label for="wf-from">¿Desde qué ciudad nos escribes?</label><p class="hint" style="margin:-2px 0 6px">Digita la primera letra de la ciudad y elígela de la lista.</p>
+  <input id="wf-from" type="text" list="wf-cities" autocomplete="address-level2" required placeholder="Ej.: Bogotá">
+  <label for="wf-to">¿En qué ciudad necesitas el servicio?</label><p class="hint" style="margin:-2px 0 6px">Digita la primera letra de la ciudad y elígela de la lista.</p>
+  <input id="wf-to" type="text" list="wf-cities" required placeholder="Ej.: Medellín">
+  <label class="chk"><input id="wf-same" type="checkbox"> Es la misma ciudad desde la que escribo</label>
+  <datalist id="wf-cities"><option>Bogotá</option><option>Medellín</option><option>Cali</option><option>Barranquilla</option><option>Cartagena</option><option>Santa Marta</option><option>Bucaramanga</option><option>Cúcuta</option><option>Ibagué</option><option>Villavicencio</option><option>Pereira</option><option>Manizales</option><option>Armenia</option><option>Neiva</option><option>Pasto</option><option>Popayán</option><option>Montería</option><option>Sincelejo</option><option>Valledupar</option><option>Tunja</option><option>Yopal</option><option>Arauca</option><option>Florencia</option><option>Mocoa</option><option>Leticia</option><option>Palmira</option><option>La Dorada</option><option>San José del Guaviare</option><option>Puerto Carreño</option><option>Puerto Inírida</option><option>Mitú</option></datalist>
+  <label class="chk"><input id="wf-ok" type="checkbox"> Autorizo a Entorno y Compañía a tratar mis datos para responder esta solicitud (Ley 1581 de 2012).</label>
+  <p class="hint" style="margin-top:6px">Enviaremos una copia de tu solicitud a nuestro equipo comercial: gestioncomercial@entornoycia.co</p>
+  <div class="err" id="wf-err" role="alert"></div>
+  <div class="row"><button type="button" class="btn x" id="wf-c">Cancelar</button><button type="submit" class="btn wa">Continuar a WhatsApp</button></div>
+  <a class="btn wa" id="wf-go" href="#" style="display:none;width:100%;justify-content:center;margin-top:12px">Abrir WhatsApp</a>
+</form></div>
+<script>
+{
+const wf=document.getElementById('wf'),f=document.getElementById('wf-f'),act=document.getElementById('wf-act'),from=document.getElementById('wf-from'),to=document.getElementById('wf-to'),same=document.getElementById('wf-same'),err=document.getElementById('wf-err'),go=document.getElementById('wf-go'),svc=document.getElementById('wf-svc');
+let target=null,last=null;
+const emp=document.getElementById('wf-emp'),num=document.getElementById('wf-n'),pks=document.getElementById('wf-pks'),otro=document.getElementById('wf-otro');
+const nm=document.getElementById('wf-name'),ml=document.getElementById('wf-mail'),cg=document.getElementById('wf-cargo'),ok=document.getElementById('wf-ok');
+const IND='Profesional independiente o contratista';let indep=false,part=false;const actw=document.getElementById('wf-actw');
+const setInd=()=>{const on=part||indep||act.value===IND;emp.style.display=on?'none':'';actw.style.display=part?'none':'';};
+act.addEventListener('change',setInd);
+try{const s=JSON.parse(localStorage.getItem('eyc-wa')||'{}');if(s.a)act.value=s.a;if(s.nm)nm.value=s.nm;if(s.ml)ml.value=s.ml;if(s.cg)cg.value=s.cg;if(s.f)from.value=s.f;if(s.t)to.value=s.t}catch(_){}
+same.addEventListener('change',()=>{if(same.checked)to.value=from.value;to.disabled=same.checked});
+from.addEventListener('input',()=>{if(same.checked)to.value=from.value});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href*="wa.me/573134130279"]');if(!a||a.id==='wf-go'||a.hasAttribute('data-direct'))return;
+  e.preventDefault();target=a.href;last=a;
+  const msg=decodeURIComponent((target.split('text=')[1]||'').replace(/\+/g,' '));
+  svc.textContent=msg||'Solicitud por WhatsApp';go.style.display='none';err.textContent='';
+  indep=/profesional independiente/i.test(msg);part=/pago particular/i.test(msg);
+  const names=[...document.querySelectorAll('#tabs button')].map(b=>b.textContent.trim()).filter(n=>n&&!/independientes|particular/i.test(n)&&!msg.includes(n));
+  pks.innerHTML='';
+  otro.value='';setInd();
+  wf.classList.add('on');(part||act.value?from:act).focus();
+});
+const close=()=>{wf.classList.remove('on');last&&last.focus()};
+document.getElementById('wf-c').addEventListener('click',close);
+wf.addEventListener('click',e=>{if(e.target===wf)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wf.classList.contains('on'))close()});
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(same.checked)to.value=from.value;
+  const isInd=part||indep||act.value===IND;
+  if(!nm.value.trim()||!cg.value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ml.value.trim())){err.textContent='Escribe tu nombre completo, tu cargo y un correo válido.';return}
+  if(!ok.checked){err.textContent='Para continuar, autoriza el tratamiento de tus datos.';return}
+  if((!part&&!act.value)||!from.value.trim()||!to.value.trim()||(!isInd&&!(+num.value>=1))){err.textContent=isInd?'Completa los tres datos para continuar.':'Completa los datos marcados para continuar, incluida la cantidad de colaboradores.';return}
+  try{localStorage.setItem('eyc-wa',JSON.stringify({a:act.value,f:from.value.trim(),t:to.value.trim(),nm:nm.value.trim(),ml:ml.value.trim(),cg:cg.value.trim()}))}catch(_){}
+  const [base,q]=target.split('?text=');const msg=decodeURIComponent(q||'');
+  let full=msg+'\n'+(part?'':'\nActividad económica: '+act.value);
+  if(!isInd){full+='\nTotal de colaboradores: '+Math.round(+num.value);
+    const extra=[...pks.querySelectorAll('input:checked')].map(i=>i.value);if(otro.value.trim())extra.push(otro.value.trim());
+    if(extra.length)full+='\nTambién necesito: '+extra.join(', ');}
+  full+='\nEscribo desde: '+from.value.trim()+'\nNecesito el servicio en: '+to.value.trim();
+  full+='\n\nNombre: '+nm.value.trim()+'\nCargo: '+cg.value.trim()+'\nCorreo: '+ml.value.trim();
+  try{fetch('https://formsubmit.co/ajax/gestioncomercial@entornoycia.co',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Solicitud desde el portafolio: '+msg.slice(0,70),_template:'table',_captcha:'false',_replyto:ml.value.trim(),Nombre:nm.value.trim(),Cargo:cg.value.trim(),Correo:ml.value.trim(),Solicitud:full,Pagina:location.href})}).catch(()=>{})}catch(_){}
+  const url=base+'?text='+encodeURIComponent(full);
+  go.href=url;go.style.display='flex';err.textContent='';
+  if(window.top===window.self){location.href=url}else{go.focus()}
+});
+}
+</script>
+
+<script>
+/* Los botones de solicitud llevan al formulario único, con el tipo ya elegido y el origen medido. */
+(() => {
+  const FORM = '../solicitud-';
+  const PAG = location.pathname.includes('/personas/') ? 'personas' : location.pathname.includes('/salud-mental/') ? 'salud' : 'empresas';
+  const tipo = (txt, need) => {
+    const t = (txt || '').toLowerCase();
+    if (PAG === 'personas') {
+      const N = { arl: 'P1', prestacion: 'P1', laboral: 'P6', prequirurgico: 'P2', escolar: 'P3' };
+      if (N[need]) return [N[need], ''];
+      if (t.includes('huoli')) return ['P5', 'yo'];
+      if (/laboratorio|vacuna|optometr|audiometr/.test(t)) return ['P7', ''];
+      return ['', 'yo'];
+    }
+    if (PAG === 'salud') return ['E5', ''];
+    if (/huoli care|huoli family/.test(t)) return ['P5', 'yo'];
+    if (/wellbeing|sg-sst|asesor/.test(t)) return ['E5', ''];
+    if (/paquete/.test(t)) return ['E6', ''];
+    if (/psicosocial|profesiograma|periódicos|post-incapacidad|seguimiento a recomendaciones|alcohol/.test(t)) return ['E5', ''];
+    if (/jornada|ingreso y egreso|ocupacionales/.test(t)) return ['E3', ''];
+    if (/laboratorio|vacuna|optometr|audiometr|examen médico ocupacional/.test(t)) return ['E2', ''];
+    return ['', 'empresa'];
+  };
+  const url = (txt, need, extra) => {
+    const [t, para] = tipo(txt, need), q = new URLSearchParams({ origen: 'portafolio' });
+    if (t) q.set('tipo', t);
+    if (para) q.set('para', para);
+    if (extra) for (const [k, v] of Object.entries(extra)) q.set(k, v);
+    return FORM + (t[0] === 'P' || para === 'yo' ? 'personas' : 'empresas') + '/?' + q.toString();
+  };
+  const esUrgente = (a) => /apoyo|crisis/i.test(a.textContent + ' ' + (a.dataset.wa || '') + ' ' + decodeURIComponent(a.getAttribute('href') || '')) && !a.dataset.wa;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-wa], a#pk-go, a[href*="wa.me/573134130279?text="]');
+    if (!a || esUrgente(a)) return;
+    if (a.closest('#contacto') && /Escribir por WhatsApp/.test(a.textContent)) { e.preventDefault(); e.stopImmediatePropagation(); open('https://wa.me/573134130279', '_blank', 'noopener'); return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    let txt = a.dataset.wa || '';
+    if (!txt) { try { txt = new URL(a.href).searchParams.get('text') || ''; } catch (x) {} }
+    let extra = null;
+    if (a.id === 'pk-go') { txt = 'paquete ' + txt; const h = a.parentElement && a.parentElement.querySelector('.ph h3'); if (h) extra = { paquete: h.textContent.trim() }; }
+    location.href = url(txt, a.dataset.need, extra);
+  }, true);
+  document.querySelectorAll('a[data-wa]').forEach((a) => { if (a.closest('#contacto') && /Escribir por WhatsApp/.test(a.textContent)) { a.href = 'https://wa.me/573134130279'; a.target = '_blank'; a.rel = 'noopener'; } else a.href = url(a.dataset.wa, a.dataset.need); });
+})();
+</script>
+</body>
+</html>

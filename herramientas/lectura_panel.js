@@ -17,5 +17,10 @@ for (const f of ['solicitud-empresas', 'solicitud-personas']) {
 const p = path.join(raiz, 'panel-comercial', 'index.html');
 const antes = fs.readFileSync(p, 'utf8');
 if (!/^const LECTURA = .*$/m.test(antes)) throw new Error('No se encontró LECTURA en el panel');
+// Conserva las preguntas anteriores para poder leer correos ya enviados
+for (const [titulo, v] of Object.entries(JSON.parse(antes.match(/^const LECTURA = (.*);$/m)[1]))) {
+  const n = lectura[titulo] = lectura[titulo] || v;
+  n.e = { ...v.e, ...n.e };
+}
 fs.writeFileSync(p, antes.replace(/^const LECTURA = .*$/m, () => 'const LECTURA = ' + JSON.stringify(lectura) + ';'));
 console.log(Object.keys(lectura).length + ' servicios actualizados en el panel');

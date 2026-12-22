@@ -493,7 +493,7 @@ const FIJAS = { 'Ciudad del servicio': 'ciudadServicio', 'Escribe desde': 'ciuda
 const huella = (s) => { let h = 5381, g = 52711; for (const c of s) { const n = c.codePointAt(0); h = (h * 33 ^ n) >>> 0; g = (g * 31 ^ n) >>> 0; } return 't' + h.toString(36) + g.toString(36); };
 // Lee el texto de una solicitud («- Pregunta: respuesta»), con o sin saltos de línea
 function leerTexto(seg) {
-  const code = seg.match(/^Solicitud (SE-\d{6}(?:-\d{4,})?)/)[1];
+  const code = seg.match(/^Solicitud (SE-\d{6}(?:-\d-\d{6}|-\d{4,})?)/)[1];
   const titulo = Object.keys(LECTURA).sort((a, b) => b.length - a.length).find((t) => seg.replace(/^[\s\S]*?- Servicio:\s*/, '').startsWith(t));
   if (!titulo) throw 0;
   const L = LECTURA[titulo], marcas = [];
@@ -513,10 +513,10 @@ function leerTexto(seg) {
 $('impLeer').addEventListener('click', () => {
   const txt = $('impTxt').value.replace(/\u00a0/g, ' ');
   // Un tramo por solicitud. Los correos anteriores al 22 dic de 2026 traen además un código EYC1:
-  const enc = txt.split(/(?=Solicitud SE-\d{6}(?:-\d{4,})?\s*- Servicio:)/).flatMap((s) => { const c = [...s.matchAll(/EYC1:([A-Za-z0-9+/=]+)/g)].map((m) => () => JSON.parse(deB64(m[1]))); return c.length ? c : /^Solicitud SE-/.test(s) && s.includes('- Servicio:') ? [() => leerTexto(s)] : []; });
+  const enc = txt.split(/(?=Solicitud SE-\d{6}(?:-\d-\d{6}|-\d{4,})?\s*- Servicio:)/).flatMap((s) => { const c = [...s.matchAll(/EYC1:([A-Za-z0-9+/=]+)/g)].map((m) => () => JSON.parse(deB64(m[1]))); return c.length ? c : /^Solicitud SE-/.test(s) && s.includes('- Servicio:') ? [() => leerTexto(s)] : []; });
   pendientes = []; const errores = [];
   enc.forEach((c, i) => { try { const r = normaliza(c()); if (!TIPOS[r.tipo]) throw 0; pendientes.push(r); } catch (e) { errores.push(i + 1); } });
-  const yaEsta = new Set(filas.flatMap((d) => [d.uid, d.code]));
+  const yaEsta = new Set(filas.flatMap((d) => [d.uid, d.code, d.portal]).filter(Boolean));
   const nuevos = pendientes.filter((r) => { const k = claveDe(r); if (yaEsta.has(k)) return false; yaEsta.add(k); return true; }).sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
   const repetidos = pendientes.length - nuevos.length;
   pendientes = nuevos;
@@ -530,7 +530,7 @@ $('impGuardar').addEventListener('click', async () => {
   $('impGuardar').disabled = true; let n = 0;
   for (const r of pendientes) {
     const t = TIPOS[r.tipo];
-    const d = { code: siguienteCodigo(r.fecha), uid: claveDe(r), origen: 'formulario', tipo: r.tipo, ruta: t.r, quien: r.quien, canal: 'Formulario web', nombre: r.nombre || '', canalPref: r.canalPref || '', wa4: r.wa4 || '', correo: r.correo || '', ciudadOrigen: r.ciudadOrigen || '', ciudadServicio: r.ciudadServicio || '', asesor: r.asesor || '', medio: r.medio || '', notas: r.notas || '', campos: r.campos || {}, copia: !!r.copia, estado: 'Nueva', seguimiento: SEG[r.tipo] ? masDias(SEG[r.tipo]) : (t.r === 'asesorada' ? masDias(2) : ''), fecha: r.fecha || hoy(), creado: Date.now(), actualizado: Date.now() };
+    const d = { code: siguienteCodigo(r.fecha), uid: claveDe(r), portal: /^SE-\d{6}-/.test(r.code || '') ? r.code : '', origen: 'formulario', tipo: r.tipo, ruta: t.r, quien: r.quien, canal: 'Formulario web', nombre: r.nombre || '', canalPref: r.canalPref || '', wa4: r.wa4 || '', correo: r.correo || '', ciudadOrigen: r.ciudadOrigen || '', ciudadServicio: r.ciudadServicio || '', asesor: r.asesor || '', medio: r.medio || '', notas: r.notas || '', campos: r.campos || {}, copia: !!r.copia, estado: 'Nueva', seguimiento: SEG[r.tipo] ? masDias(SEG[r.tipo]) : (t.r === 'asesorada' ? masDias(2) : ''), fecha: r.fecha || hoy(), creado: Date.now(), actualizado: Date.now() };
     d.completo = completo(r.tipo, d.campos, d);
     if (await guardarDoc(d)) n++; else break;
   }
@@ -546,7 +546,7 @@ const quienTxt = (d) => [d.nombre, d.campos?.empresa].filter(Boolean).join(' · 
 function filtradas() {
   const q = $('fBuscar').value.toLowerCase(), r = $('fRuta').value, t = $('fTipo').value, e = $('fEstado').value;
   return filas.filter((d) => (!r || d.ruta === r) && (!t || d.tipo === t) && (!e || d.estado === e) &&
-    (!q || [d.code, d.nombre, d.campos?.empresa, d.ciudadServicio, d.ciudadOrigen, d.wa4, d.referencia, d.notas, d.asesor].join(' ').toLowerCase().includes(q)));
+    (!q || [d.code, d.portal, d.nombre, d.campos?.empresa, d.ciudadServicio, d.ciudadOrigen, d.wa4, d.referencia, d.notas, d.asesor].join(' ').toLowerCase().includes(q)));
 }
 const abiertos = new Set(); let pendiente = false;
 function detalle(d) {
@@ -565,7 +565,7 @@ function pintar() {
   $('vacioHist').hidden = filas.length > 0;
   $('filas').innerHTML = filtradas().map((d) => {
     const venc = d.seguimiento && d.seguimiento <= h && !CERRADAS.includes(d.estado);
-    return `<tr data-id="${esc(d.id)}"><td>${esc(d.fecha)}<br><span class="origen">${esc(d.code || '')}</span></td><td>${esc(TIPOS[d.tipo]?.d || d.tipo)}<br><span class="origen">${esc(d.tipo)}${d.origen === 'formulario' ? ' · formulario' : ''}</span></td><td><span class="ruta r-${esc(d.ruta)}">${esc(RUTAS[d.ruta] || d.ruta)}</span></td><td>${esc(quienTxt(d))}</td><td>${esc(d.ciudadServicio)}</td><td>${esc(d.canalPref || d.canal || '')}${d.wa4 ? (String(d.wa4).length > 4 ? ' · ' : ' · …') + esc(d.wa4) : ''}</td>
+    return `<tr data-id="${esc(d.id)}"><td>${esc(d.fecha)}<br><span class="origen">${esc(d.code || '')}${d.portal && d.portal !== d.code ? '<br>Portal: ' + esc(d.portal) : ''}</span></td><td>${esc(TIPOS[d.tipo]?.d || d.tipo)}<br><span class="origen">${esc(d.tipo)}${d.origen === 'formulario' ? ' · formulario' : ''}</span></td><td><span class="ruta r-${esc(d.ruta)}">${esc(RUTAS[d.ruta] || d.ruta)}</span></td><td>${esc(quienTxt(d))}</td><td>${esc(d.ciudadServicio)}</td><td>${esc(d.canalPref || d.canal || '')}${d.wa4 ? (String(d.wa4).length > 4 ? ' · ' : ' · …') + esc(d.wa4) : ''}</td>
       <td><select data-f="estado" aria-label="Estado"${soloLectura ? ' disabled' : ''}>${ESTADOS.map((x) => `<option${x === d.estado ? ' selected' : ''}>${x}</option>`).join('')}</select></td>
       <td><input type="date" data-f="seguimiento" value="${esc(d.seguimiento)}" aria-label="Fecha de seguimiento"${venc ? ' class="vence"' : ''}${soloLectura ? ' disabled' : ''}></td>
       <td><button class="link" data-ver type="button">${abiertos.has(d.id) ? 'Ocultar' : 'Ver y responder'}</button></td></tr>${abiertos.has(d.id) ? detalle(d) : ''}`;
@@ -627,7 +627,7 @@ $('filas').addEventListener('change', async (e) => {
 });
 
 // exportar
-const CSVCOLS = [['fecha', 'Fecha'], ['code', 'Código'], ['tipo', 'Tipo'], ['ruta', 'Ruta'], ['origen', 'Origen'], ['canal', 'Canal de entrada'], ['nombre', 'Nombre'], ['canalPref', 'Canal preferido'], ['wa4', 'WhatsApp'], ['correo', 'Correo'], ['ciudadOrigen', 'Ciudad origen'], ['ciudadServicio', 'Ciudad servicio'], ['asesor', 'Asesor'], ['medio', 'Cómo nos conoció'], ['estado', 'Estado'], ['seguimiento', 'Seguimiento'], ['completo', 'Datos completos'], ['copia', 'Pidió copia'], ['notas', 'Notas']];
+const CSVCOLS = [['fecha', 'Fecha'], ['code', 'Código'], ['portal', 'Código del portal'], ['tipo', 'Tipo'], ['ruta', 'Ruta'], ['origen', 'Origen'], ['canal', 'Canal de entrada'], ['nombre', 'Nombre'], ['canalPref', 'Canal preferido'], ['wa4', 'WhatsApp'], ['correo', 'Correo'], ['ciudadOrigen', 'Ciudad origen'], ['ciudadServicio', 'Ciudad servicio'], ['asesor', 'Asesor'], ['medio', 'Cómo nos conoció'], ['estado', 'Estado'], ['seguimiento', 'Seguimiento'], ['completo', 'Datos completos'], ['copia', 'Pidió copia'], ['notas', 'Notas']];
 function csv() {
   const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const head = CSVCOLS.map((c) => q(c[1])).concat(q('Empresa'), q('Detalle'));

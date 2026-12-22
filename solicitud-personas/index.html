@@ -222,7 +222,6 @@ async function pedirCodigo(id, respaldo) {
     return /^SE-\d{6}-\d{4,}$/.test(j.codigo) ? j.codigo : respaldo();
   } catch (e) { return respaldo(); }
 }
-const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
 const val = (id) => $(id).value.trim();
 
 // Enlaces con tipo y origen: ?tipo=P3&origen=instagram
@@ -268,12 +267,11 @@ $('form').addEventListener('submit', async (e) => {
   let ok = false;
   try {
     const fd = new FormData();
-    fd.append('_subject', 'Solicitud ' + cod + ' · ' + st.op[1] + ' · ' + (campos.empresa || reg.nombre));
+    fd.append('_subject', 'PORTAL - Solicitud ' + cod + ' · ' + st.op[1] + ' · ' + (campos.empresa || reg.nombre));
     fd.append('_template', 'box'); fd.append('_captcha', 'false');
     if (correo) fd.append('_replyto', correo);
     if (reg.copia && correo) fd.append('_cc', correo);
     fd.append('Solicitud', resumen);
-    fd.append('Código para el panel comercial', 'EYC1:' + b64(JSON.stringify(reg)));
     if (archivo) fd.append('attachment', archivo, archivo.name);
     const r = await fetch('https://formsubmit.co/ajax/' + MAILTO, { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
     const j = await r.json().catch(() => ({}));

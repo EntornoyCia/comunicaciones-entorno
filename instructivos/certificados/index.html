@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Descargar certificados médicos</title>
+<meta name="claude:search" content="Instructivo interactivo con voz para que las empresas clientes de una IPS descarguen del portal web los certificados médicos ocupacionales, las recomendaciones y los laboratorios de sus colaboradores. Seis pasos narrados, con una simulación del portal donde se hace clic y se practica. También: concepto de aptitud, tutorial guiado, paso a paso, manual de usuario.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1d24);--ink:light-dark(#2c4b5b,#e4eef1);--mute:light-dark(#566b76,#a3b7c0);--line:light-dark(#d5dedc,#2b434d);--tur:light-dark(#0d627b,#5cc0da);--ver:#129365;--soft:light-dark(#e6f1ee,#17322f);--piz:light-dark(#2c4b5b,#16303c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:900;text-wrap:balance}
+p{margin:0}img{max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--tur)}
+:focus-visible{outline:3px solid #5fe0ae;outline-offset:3px}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+
+/* Escenario */
+.esc{background:var(--piz);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px 10px}
+.top img{height:36px;width:auto;display:block}
+.top a{color:#fff;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+.pasos{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.pasos button{width:100%;min-height:44px;background:none;border:0;padding:8px 0;text-align:left;color:#c9dae1;font-size:14px;line-height:1.2;display:flex;flex-direction:column;gap:7px}
+.pasos i{display:block;width:100%;height:6px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden}
+.pasos i b{display:block;height:100%;width:0;background:#3fcf98;border-radius:9px}
+.pasos .hecho i b{width:100%}
+.pasos [aria-current]{color:#fff;font-weight:700}
+.dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);padding-block:clamp(16px,2.6vw,36px) clamp(28px,4vw,52px);align-items:center}
+.txt{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.txt small{font-size:15px;color:#a8e6cd;font-weight:700}
+.txt h1{font-size:clamp(32px,4.2vw,50px)}
+.voz{font-size:18px;color:#d6e4e9;min-height:7.6em}
+.voz span{cursor:pointer;border-radius:5px;transition:background .2s,color .2s;padding:1px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.voz .on{background:#a8e6cd;color:#12313d;box-shadow:0 0 0 3px #a8e6cd}
+.tel{display:inline-flex;align-items:center;gap:12px;color:#fff;font-size:clamp(28px,3.4vw,38px);font-weight:900;line-height:1.1;text-decoration:none;min-height:52px;border-radius:10px;white-space:nowrap}
+.tel svg{width:46px;height:46px;padding:9px;border-radius:50%;background:#25d366;fill:#fff;flex:none}
+.tel.suena svg{animation:tel .7s infinite}@keyframes tel{50%{transform:scale(1.14)}}
+.nota{font-size:15px;color:#d6e4e9;border-top:1px solid rgba(255,255,255,.22);padding-top:12px;width:100%}
+.nota a{color:#fff;font-weight:700}
+.btn{border:0;border-radius:12px;min-height:52px;padding:12px 22px;font-weight:900;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#a8e6cd;color:#12313d;text-decoration:none}
+.btn.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn svg,.ctl svg{width:22px;height:22px;fill:currentColor;flex:none}
+.inicio{display:flex;flex-wrap:wrap;gap:12px}
+.ctl{display:flex;gap:10px;align-items:center;width:100%;flex-wrap:wrap}
+.red{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;flex:none}
+.red.pl{background:#a8e6cd;color:#12313d;width:60px;height:60px}
+.red:disabled{opacity:.35;cursor:default}
+.vel{width:auto;padding:0 16px;border-radius:99px;height:44px;font-weight:700;font-size:15px}
+.ctl .btn{margin-left:auto}
+
+.sub{display:none}
+
+/* Simulación: siempre clara, como el portal */
+.pc{color-scheme:light;background:#fff;color:#2c4b5b;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px -18px rgba(0,0,0,.55);font-size:15px;line-height:1.4}
+.barra{display:flex;align-items:center;gap:7px;background:#e3eaed;padding:10px 14px}
+.barra i{width:11px;height:11px;border-radius:50%;background:#b3c2c9}
+.barra span{margin-left:8px;flex:1;background:#fff;border-radius:99px;padding:4px 14px;font-size:14px;color:#566b76}
+.pant{height:470px;overflow:auto;position:relative;scroll-behavior:smooth}
+.pie{font-size:13px;color:#c9dae1;margin-top:10px;text-align:center}
+.web header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px}
+.web header img{height:32px;width:auto}
+.web .cta{background:#14a514;color:#fff;border:0;border-radius:9px;padding:8px 14px;font-weight:700;line-height:1.15;min-height:46px;font-size:15px}
+.web .foto{height:390px;background:linear-gradient(90deg,rgba(18,49,61,.72),rgba(18,49,61,.05) 75%),url(img/consulta.webp) 60% 30%/cover;color:#fff;padding:92px 26px}
+.web .foto b{font-size:34px;line-height:1.05;display:block;max-width:7em}
+.por{background:#eaf5fb;min-height:100%}
+.por>header{background:#fff;border-bottom:2px solid #6fdcec;padding:14px 18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.por>header img{height:30px;width:auto}
+.por>header b{color:#1d2f7c;font-size:17px}
+.cuerpo{padding:18px}
+.caja{background:#fff;border:4px solid #dbe5ea;border-radius:6px;padding:14px}
+.faja{background:#62bdf7;color:#16364a;font-weight:700;text-align:center;padding:7px 10px;border-radius:3px;margin-bottom:12px}
+.login{max-width:300px;margin:44px auto 0}
+.campo{display:block;font-size:14px;font-weight:700;border-radius:6px}
+.campo span{display:block;border:1px solid #b9c8cf;background:#fff;border-radius:4px;min-height:34px;padding:6px 10px;font-weight:400;font-size:15px;margin-top:3px;overflow-wrap:anywhere}
+.login .campo{margin-bottom:12px}
+.pb{border:1px solid #a9c9d6;background:linear-gradient(#f4fafc,#d3e6ee);color:#23566b;border-radius:99px;padding:8px 16px;font-weight:700;font-size:14px;min-height:38px}
+span.pb{display:inline-block}
+.menu{display:grid;gap:0}
+.menu div{display:flex;flex-wrap:wrap;gap:8px;padding:11px 4px;border-bottom:1px solid #e1eaee}
+.menu div:last-child{border:0}
+.saludo{text-align:center;font-size:14px;margin-bottom:14px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.form .a{grid-column:1/-1}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.ex label{display:flex;gap:9px;align-items:center;font-size:14px;min-height:38px;cursor:pointer;line-height:1.2}
+.ex input{width:19px;height:19px;accent-color:#129365;flex:none;margin:0}
+.res{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:15px}
+.res dt{color:#566b76}.res dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.mail{padding:22px}.mail h3{font-size:21px;margin-bottom:14px}
+.de{display:flex;gap:12px;align-items:center;margin-bottom:16px;font-size:14px}
+.de i{width:42px;height:42px;border-radius:50%;background:#129365;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900;flex:none}
+.mail .res{margin-top:14px;padding-top:14px;border-top:1px solid #dbe5ea}
+.fin{display:grid;place-items:center;text-align:center;min-height:470px;padding:28px;background:#e6f1ee}
+.fin svg{width:120px;height:120px}
+.fin b{display:block;font-size:26px;line-height:1.15;margin:16px 0 8px}
+.foco{position:relative;z-index:1;outline:4px solid #ff5a4f!important;outline-offset:4px;border-radius:9px}
+button.foco,label.foco{animation:lat 1.3s infinite}
+@keyframes lat{50%{outline-offset:9px;outline-color:rgba(255,90,79,.35)}}
+.pulsa{transform:scale(.93);transition:transform .15s}
+
+.adj{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid #b9c8cf;background:#f4fafc;border-radius:9px;padding:10px 14px;margin-top:16px;min-height:48px;font-weight:700}
+.pdf{display:inline-grid;place-items:center;background:#c8342b;color:#fff;border-radius:5px;font-size:12px;font-weight:900;padding:6px 5px;line-height:1}
+.con-f details{border:1px solid #cfdde2;border-radius:9px;background:#fff;margin-bottom:10px}
+.con-f summary{padding:13px 14px;font-weight:700;font-size:16px;cursor:pointer}
+.con-f details p{padding:0 14px 14px;font-size:15px}
+
+.bus{display:grid;gap:12px}
+.bus>div{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.bus>div+div{border-top:1px solid #dbe5ea;padding-top:12px;grid-template-columns:1fr auto}
+.bus .pb{min-width:116px;text-align:center}
+.lis{margin-top:14px;border:1px solid #cfdde2;border-radius:6px;background:#fff}
+.lis>div{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;padding:8px 6px;border-top:1px solid #e1eaee;font-size:14px;line-height:1.3}
+.lis>div:first-child{border:0;background:#62bdf7;color:#16364a;font-weight:700;font-size:13px}
+.lis.lab>div{grid-template-columns:1fr 62px}
+.lis span b{display:block}
+.ico{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0;margin:auto}
+.ico svg{width:30px;height:30px}
+.cab{text-align:center;font-size:12px}
+
+/* Debajo */
+.sec2{padding-block:clamp(36px,5vw,68px)}
+.sec2 h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:22px}
+.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:0 32px}
+.lista li{border-top:1px solid var(--line);padding:16px 0 20px}
+.lista h3{font-size:20px;color:var(--tur);margin-bottom:6px}
+.ayu{background:var(--soft)}
+.con{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 40px}
+.con h3{font-size:18px}.con strong{display:block;font-size:28px;font-weight:900;color:var(--tur);line-height:1.3;margin-top:4px}
+.con a{overflow-wrap:anywhere}
+.con .wa{margin-top:10px;background:#0f7a53;color:#fff}.con .cor{display:block;font-size:21px;font-weight:900;margin-top:6px;line-height:1.3}
+.hor{margin-top:26px;color:var(--mute)}
+
+@media(max-width:900px){
+ .dos{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:14px}
+ .pasos span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .pasos button{justify-content:center}
+ .guia .txt{display:contents}
+ .guia .txt small{order:0;margin-bottom:-14px}.guia .txt h1{order:1}.guia .tel{order:1}.guia .sim{order:2}.guia .voz{order:3;min-height:0}.guia .nota{order:4}
+ .guia .ctl{order:5;position:sticky;bottom:0;background:var(--piz);padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:5}
+ .voz .on{background:none;color:#fff;box-shadow:none}
+ .sub{display:block;flex:0 0 100%;font-size:17px;line-height:1.35;font-weight:700;color:#a8e6cd}
+ .por>header{padding:10px 18px;gap:4px 14px}.por>header img{height:24px}.por>header b{font-size:15px}.login{margin-top:14px}
+ .guia .txt h1{font-size:30px}
+ .pant{height:330px}.web .foto{height:290px;padding-block:60px}.fin{min-height:360px}
+}
+@media(max-width:480px){
+ .top img{height:29px}
+ .bus>div:first-child{grid-template-columns:1fr 1fr}.bus>div:first-child .pb{grid-column:1/-1}
+ .form,.ex{grid-template-columns:minmax(0,1fr)}.form .a{grid-column:auto}
+ .vel{padding:0 12px}.red{width:44px;height:44px}.red.pl{width:52px;height:52px}
+ .ctl{gap:8px}.ctl .btn{padding:10px 14px}
+ .inicio .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="esc"><div class="in">
+  <div class="top"><img src="img/logo-h-blanco.webp" alt="Entorno y Compañía, la IPS de las Buenas Empresas"><a href="#ayuda">¿Necesitas ayuda?</a></div>
+  <ol class="pasos" id="pasos" aria-label="Pasos del instructivo"></ol>
+  <main class="dos" id="dos">
+    <div class="txt">
+      <small id="num">Instructivo para empresas</small>
+      <h1 id="tit" tabindex="-1">Descarga los certificados de tus colaboradores</h1>
+      <a class="tel" id="tel" href="https://wa.me/573158663400?text=Hola%2C%20tengo%20una%20duda%20para%20descargar%20certificados" target="_blank" rel="noopener" aria-label="WhatsApp 315 866 3400" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>315 866 3400</a>
+      <p class="voz" id="voz"></p>
+      <div class="nota" id="nota"></div>
+      <div class="inicio" id="inicio">
+        <button class="btn" id="oir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Escuchar y ver (2 minutos)</button>
+        <button class="btn sec" id="leer">Ir a mi ritmo, sin voz</button>
+      </div>
+      <div class="ctl" id="ctl" hidden>
+        <p class="sub" id="sub" aria-hidden="true" hidden></p>
+        <button class="red" id="ant" aria-label="Paso anterior"><svg viewBox="0 0 24 24"><path d="M15.5 4 7.5 12l8 8 2-2-6-6 6-6z"/></svg></button>
+        <button class="red pl" id="play" aria-label="Escuchar"></button>
+        <button class="red vel" id="vel" aria-label="Velocidad de la voz: normal">1x</button>
+        <button class="btn" id="sig">Siguiente</button>
+      </div>
+    </div>
+    <div class="sim">
+      <div class="pc"><div class="barra"><i></i><i></i><i></i><span id="url"></span></div><div class="pant" id="pant" tabindex="0" role="region" aria-label="Simulación de la pantalla"></div></div>
+      <p class="pie" id="pie">Simulación para practicar: nada de lo que hagas aquí se envía. Los datos son de ejemplo.</p>
+    </div>
+  </main>
+</div></div>
+
+<section class="sec2"><div class="in">
+  <h2>Los 6 pasos, para tenerlos a la mano</h2>
+  <ol class="lista" id="lista"></ol>
+</div></section>
+
+<section class="sec2 ayu" id="ayuda"><div class="in">
+  <h2>¿Te quedó una duda? Te acompañamos</h2>
+  <div class="con">
+    <div><h3>WhatsApp</h3><strong>315 866 3400</strong><a class="btn wa" id="wa" href="https://wa.me/573158663400?text=Hola%2C%20tengo%20una%20duda%20para%20descargar%20certificados" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Escríbenos por WhatsApp</a></div>
+    <div><h3>Correo de gestión comercial</h3><a class="cor" href="mailto:gestioncomercial@entornoycia.co">gestioncomercial@<wbr>entornoycia.co</a></div>
+    <div><h3>Visítanos</h3><p>Transversal 19 A # 98-28, piso 4, Bogotá</p><a href="https://entornoycia.co/" target="_blank" rel="noopener">entornoycia.co</a></div>
+  </div>
+  <p class="hor">¿Necesitas programar exámenes? <a href="https://entornoycia.github.io/comunicaciones-entorno/instructivos/remisiones-web/">Mira cómo agendar remisiones web</a>.</p>
+  <p class="hor" style="margin-top:8px">Te atendemos de lunes a viernes, de 7:00 a. m. a 4:00 p. m.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const IC={play:'<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',pausa:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'};
+
+/* ---------- Pantallas de la simulación ---------- */
+const campo=(id,l,v,c='')=>`<div class="campo ${c}" id="${id}">${l}<span>${v}</span></div>`;
+const portal=h=>`<div class="por"><header><img src="img/logo-h.webp" alt=""><b>Certificado en línea</b></header><div class="cuerpo">${h}</div></div>`;
+const REC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5z" fill="#fff" stroke="#23566b" stroke-width="1.8"/><path d="M9 2.5h6v3.4H9z" fill="#23566b"/><path d="M8 10h8M8 13.5h8M8 17h5" stroke="#23566b" stroke-width="1.6"/></svg>';
+const BAJA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1b7fb8"/><path d="M12 6v9M8 11.5l4 4 4-4M7.5 18h9" fill="none" stroke="#fff" stroke-width="2"/></svg>';
+const buscador=(t,b)=>`<div class="caja" id="${b}-caja"><div class="faja">${t}</div><div class="bus"><div id="${b}-fec">${campo('','Fecha inicial','2026/11/01')}${campo('','Fecha final','2026/11/30')}<button class="pb" id="${b}-bf">Fechas</button></div><div id="${b}-ide">${campo('','Número de identificación','1234567890')}<button class="pb" id="${b}-bi">Identificación</button></div></div></div>`;
+const GENTE=[['Pepito Suárez Pérez','1234567890','Ingreso','2026/11/10'],['Persona Ejemplo Uno','1111111111','Periódico','2026/11/12'],['Persona Ejemplo Dos','2222222222','Egreso','2026/11/18']];
+const opcion=(t,on)=>on===t?`<button class="pb" id="b-men">${t}</button>`:`<span class="pb">${t}</span>`;
+const menu=on=>portal(`<p class="saludo">Bienvenido: <b>Tu empresa</b></p><div class="caja menu">${[['Salida segura','Cambio de clave'],['Certificados'],['Consulta','Tiempo real','Documentos'],['Remisiones','C. costo'],['Laboratorios','Paraclínicos','Historias']].map(f=>`<div>${f.map(t=>opcion(t,on)).join('')}</div>`).join('')}</div>`);
+const hoja=(id,t,h)=>`<div class="mail" id="${id}"><p style="font-size:14px;margin-bottom:12px"><span class="pdf">PDF</span> Documento de ejemplo</p><div class="faja">${t}</div><dl class="res" style="border:0;padding:0;margin:0 0 14px"><dt>Paciente</dt><dd>Pepito Suárez Pérez</dd><dt>Identificación</dt><dd>1234567890</dd><dt>Empresa</dt><dd>Tu empresa</dd><dt>Tipo de examen</dt><dd>Ingreso</dd><dt>Fecha</dt><dd>2026/11/10</dd></dl>${h}</div>`;
+const P={
+web:`<div class="web"><header><img src="img/logo-h.webp" alt="Entorno y Compañía"><button class="cta" id="b-cert">Certificados<br>y Citas</button></header><div class="foto"><b>Centro médico</b></div></div>`,
+login:portal(`<div class="caja login"><div class="faja">Acceder</div>${campo('c-usu','Usuario','miempresa')}${campo('c-cla','Contraseña','••••••••')}<button class="pb" id="b-ent">Entrar</button></div>`),
+menu:menu('Certificados'),
+buscar:portal(buscador('Descarga de certificados','q')),
+lista:portal(`<div class="faja" style="margin:0">Resultados de la búsqueda</div><div class="lis" id="t-res"><div><span class="cab">Con&shy;cepto</span><span>Persona, tipo y fecha</span><span class="cab">Reco&shy;menda&shy;ciones</span></div>${GENTE.map((g,i)=>`<div><button class="ico" data-m="pdf" ${i?'':'id="i-pdf"'} aria-label="Descargar el concepto de ${g[0]}"><span class="pdf">PDF</span></button><span><b>${g[0]}</b>${g[1]} · ${g[2]} · ${g[3]}</span><button class="ico" data-m="rec" ${i?'':'id="i-rec"'} aria-label="Descargar las recomendaciones de ${g[0]}">${REC}</button></div>`).join('')}</div>`),
+doc:hoja('d-con','Evaluación médico ocupacional','<div class="faja">Concepto de aptitud laboral</div><p>Aquí aparece el concepto que dio el médico.</p>'),
+rec:hoja('d-rec','Recomendaciones','<p>Aquí aparecen las recomendaciones para la persona y para la empresa.</p>'),
+menulab:menu('Laboratorios'),
+lab:portal(buscador('Descarga de resultados de laboratorio','l').replace(/<button class="pb" id="[^"]*">([^<]*)<\/button>/g,'<span class="pb">$1</span>')+`<div class="lis lab"><div><span>Persona y fecha</span><span class="cab">Des&shy;cargar</span></div>${GENTE.slice(0,2).map((g,i)=>`<div><span><b>${g[0]}</b>${g[1]} · ${g[3]}</span><button class="ico" ${i?'':'id="i-lab"'} aria-label="Descargar el laboratorio de ${g[0]}">${BAJA}</button></div>`).join('')}</div>`),
+fin:`<div class="fin"><div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#129365"/><path d="M34 62l18 18 36-40" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Ya sabes cómo hacerlo</b>Ahora te toca a ti, en el portal real.</div></div>`};
+
+/* ---------- Contenido: para otro instructivo se cambian P y PASOS ----------
+   voz: [segundo en que empieza, frase]
+   foco: [segundo, id que se resalta, pantalla nueva (opcional)]
+   clic: botón que lleva al siguiente paso
+   muestra: botón que cambia la pantalla sin salir del paso: [segundo, pantalla, id que se resalta] */
+const WEB='https://entornoycia.co/';
+const PASOS=[
+{t:'Descarga los certificados de tus colaboradores',audio:'inicio',url:'entornoycia.co',p:'web',voz:[[0,'¡Hola! Te damos la bienvenida a Entorno y Compañía.'],[3.56,'Aquí vas a aprender a descargar los certificados médicos ocupacionales de tus colaboradores desde nuestro portal web.'],[10.32,'Ten a la mano el usuario y la contraseña de tu empresa.'],[13.33,'¡Empecemos!']],nota:'Sube el volumen o usa audífonos. También puedes seguirlo solo con el texto.',foco:[]},
+{c:'Entrar',t:'Entra a nuestra página web',url:'entornoycia.co',p:'web',clic:'b-cert',voz:[[0,'Paso uno.'],[.8,'Entra a nuestra página web: entornoycia.co.'],[5.44,'Arriba, a la derecha, vas a ver un botón verde que dice «Certificados y Citas».'],[10.84,'Haz clic ahí.']],nota:`¿Quieres hacerlo de una vez? <a href="${WEB}" target="_blank" rel="noopener">Abre entornoycia.co</a> y sigue los pasos desde aquí.`,foco:[[0,'b-cert']],res:'Entra a entornoycia.co y haz clic en el botón verde «Certificados y Citas», arriba a la derecha.'},
+{c:'Acceder',t:'Escribe tu usuario y contraseña',url:'Portal de Entorno y Compañía',p:'login',clic:'b-ent',voz:[[0,'Paso dos.'],[.92,'Se abre el portal.'],[2.48,'Escribe el usuario y la contraseña que le asignamos a tu empresa, y haz clic en «Entrar».'],[7.68,'Recuerda: esos datos son solo de tu empresa. No los compartas.']],nota:'¿No puedes entrar? <a href="https://wa.me/573158663400?text=Hola%2C%20tengo%20una%20duda%20para%20descargar%20certificados" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y te ayudamos. También puedes <a href="https://entornoycia.simedi.com.co/certificado/" target="_blank" rel="noopener">abrir el portal</a> directamente.',foco:[[0,'b-ent'],[3.2,'c-usu'],[3.76,'c-cla'],[6,'b-ent']],res:'Escribe el usuario y la contraseña asignados a tu empresa y haz clic en «Entrar». No los compartas.'},
+{c:'Certificados',t:'Busca la opción Certificados',audio:'menu',url:'Portal de Entorno y Compañía',p:'menu',clic:'b-men',voz:[[0,'Paso tres.'],[1.28,'Ya estás en el perfil de tu empresa.'],[3.44,'En el menú, busca la opción «Certificados», y haz clic.']],nota:'Cuando termines todo, cierra tu sesión con «Salida segura». Está en este mismo menú.',foco:[[0,'b-men']],res:'En el menú de tu empresa, haz clic en «Certificados». Al terminar, cierra con «Salida segura».'},
+{c:'Buscar',t:'Busca el certificado',audio:'buscar',url:'Portal de Entorno y Compañía',p:'buscar',clic:'q-bi',voz:[[0,'Paso cuatro.'],[1.2,'Busca el certificado.'],[2.93,'Puedes hacerlo de dos formas: con el número de identificación de la persona, o con un rango de fechas.'],[9.16,'Escribe el dato, y haz clic en el botón que está al lado.']],nota:'Las fechas se escriben así: año/mes/día. Por ejemplo, 2026/11/30.',foco:[[0,'q-caja'],[4.96,'q-ide'],[7.36,'q-fec'],[9.16,'q-ide'],[10.24,'q-bi']],res:'Escribe el número de identificación y haz clic en «Identificación», o escribe la fecha inicial y la final y haz clic en «Fechas».'},
+{c:'Descargar',t:'Descarga el concepto y las recomendaciones',audio:'descargar',url:'Portal de Entorno y Compañía',p:'lista',muestra:{pdf:[13,'doc','d-con'],rec:[13,'rec','d-rec']},voz:[[0,'Paso cinco.'],[1.28,'Aparece la lista de resultados.'],[3.44,'A la izquierda, el ícono de PDF descarga el concepto.'],[7.36,'A la derecha, el otro ícono descarga las recomendaciones.'],[11.04,'Haz clic en el que necesites, y guarda el documento.']],nota:'Guarda los documentos en un lugar seguro: tienen información de salud de tus colaboradores.',foco:[[0,'t-res'],[3.44,'i-pdf'],[7.36,'i-rec'],[11.04,'i-pdf'],[13,'d-con','doc']],res:'El ícono de PDF, a la izquierda, descarga el concepto. El de la derecha descarga las recomendaciones.'},
+{c:'Laboratorios',t:'Descarga los laboratorios',audio:'laboratorios',url:'Portal de Entorno y Compañía',p:'menulab',clic:'i-lab',muestra:{'b-men':[12.72,'lab','l-ide']},voz:[[0,'Paso seis.'],[0.88,'Este paso es solo para las empresas que cuentan con médico especialista en seguridad y salud en el trabajo.'],[7.76,'Para descargar los laboratorios, vuelve al menú y elige la opción «Laboratorios».'],[12.72,'Busca por número de identificación o por fechas, y haz clic en el ícono de descarga que está al final de cada registro.']],nota:'¿Tu empresa no cuenta con este médico especialista? Entonces ya terminaste: <a href="#final">ve al final</a>.',foco:[[0,'b-men'],[12.72,'l-ide','lab'],[14.64,'l-fec','lab'],[15.76,'i-lab','lab']],res:'Solo para empresas con médico especialista en seguridad y salud en el trabajo. En el menú, elige «Laboratorios», busca igual que antes y descarga con el ícono al final de cada registro.'},
+{t:'¡Lo lograste!',audio:'final',tel:[7.12,11],url:'Portal de Entorno y Compañía',p:'fin',voz:[[0,'¡Lo lograste!'],[1.28,'Ya sabes descargar los certificados de tu empresa.'],[4.24,'Si te queda alguna duda, escríbenos por WhatsApp al 315 866 3400.'],[11.08,'Con gusto te acompañamos.']],nota:`<a href="${WEB}" target="_blank" rel="noopener">Ir a entornoycia.co</a> para descargar tu primer certificado, o <a href="#ayuda">ver los contactos</a>.`,foco:[]}];
+const N=PASOS.length-1;
+$('pasos').style.setProperty('--n',N-1);
+
+/* ---------- Motor ---------- */
+const au=new Audio();au.preload='auto';
+let k=0,conVoz=false,vel=1,pant='',foco='',reloj=0,cargado=-1;
+const url=i=>i===0?'':i===N?'#final':'#paso-'+i;
+
+$('pasos').innerHTML=PASOS.slice(1,N).map((s,i)=>`<li><button data-i="${i+1}" aria-label="Paso ${i+1}: ${s.t}"><i><b></b></i><span>${i+1}. ${s.c}</span></button></li>`).join('');
+$('lista').innerHTML='<li><h3>Antes de empezar</h3><p>Ten a la mano el usuario y la contraseña de tu empresa, y el número de identificación de la persona o las fechas de los exámenes.</p></li>'+PASOS.slice(1,N).map((s,i)=>`<li><h3>${i+1}. ${s.t}</h3><p>${s.res}</p></li>`).join('');
+
+function pinta(p){if(p===pant)return;pant=p;foco='';$('pant').innerHTML=P[p];$('pant').scrollTop=0}
+function enfoca(id){
+  if(id===foco)return;foco=id;
+  $('pant').querySelectorAll('.foco').forEach(e=>e.classList.remove('foco'));
+  const e=id&&$(id);if(!e)return;e.classList.add('foco');if(e.tagName==='DETAILS')e.open=true;
+  const c=$('pant'),r=e.getBoundingClientRect(),q=c.getBoundingClientRect();
+  if(r.top<q.top+14||r.bottom>q.bottom-14)c.scrollTop+=r.height>q.height-40?r.top-q.top-16:r.top-q.top-(q.height-r.height)/2;
+}
+function sinc(t){
+  const s=PASOS[k];let f=null;
+  for(const x of s.foco)if(x[0]<=t)f=x;
+  if(f){pinta(f[2]||s.p);enfoca(f[1])}
+  let n=-1;s.voz.forEach((v,i)=>{if(v[0]<=t)n=i});
+  [...$('voz').children].forEach((e,i)=>e.classList.toggle('on',i===n&&(!au.paused||t>0)&&cargado===k&&!au.ended));
+  const o=$('voz').querySelector('.on');$('sub').hidden=!o;if(o&&$('sub').textContent!==o.textContent)$('sub').textContent=o.textContent;
+  $('tel').classList.toggle('suena',!!s.tel&&!au.paused&&t>=s.tel[0]&&t<s.tel[1]);
+  const b=$('pasos').querySelector(`[data-i="${k}"] b`);
+  if(b)b.style.width=(cargado===k&&au.duration?Math.min(100,t/au.duration*100):0)+'%';
+}
+function boton(){const s=!au.paused&&!au.ended;$('play').innerHTML=s?IC.pausa:IC.play;$('play').setAttribute('aria-label',s?'Pausar la voz':'Escuchar este paso')}
+function suena(desde){
+  clearTimeout(reloj);
+  if(cargado!==k){cargado=k;au.src='audio/'+(PASOS[k].audio||k)+'.mp3'}
+  au.playbackRate=vel;au.defaultPlaybackRate=vel;
+  if(desde!=null)au.currentTime=desde;
+  au.play().catch(()=>{boton()});
+}
+function ir(i,hash=true){
+  clearTimeout(reloj);au.pause();cargado=-1;
+  k=Math.max(0,Math.min(N,i));const s=PASOS[k];
+  $('num').textContent=k===0?'Instructivo para empresas':k===N?'Instructivo terminado':`Paso ${k} de ${N-1}`;
+  $('tit').textContent=s.t;
+  $('voz').innerHTML=s.voz.map(v=>`<span data-t="${v[0]}">${v[1]}</span>`).join(' ');
+  $('nota').innerHTML=s.nota;$('url').textContent=s.url;
+  $('tel').hidden=k!==N;
+  const ini=k===0&&!conVoz;
+  $('inicio').hidden=!ini;$('ctl').hidden=ini;$('dos').classList.toggle('guia',!ini);
+  $('ant').disabled=k===0;$('sig').textContent=k===N?'Repetir':k===0?'Empezar':'Siguiente';
+  $('pasos').querySelectorAll('button').forEach(b=>{const n=+b.dataset.i;b.classList.toggle('hecho',n<k);n===k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.querySelector('b').style.width=''});
+  pant='';foco='';pinta(s.p);sinc(0);boton();
+  if(hash){try{history.replaceState(null,'',url(k)||location.pathname+location.search)}catch(e){}}
+  if(conVoz)suena(0);
+}
+function sigue(){if(k===N){ir(0)}else ir(k+1)}
+
+au.addEventListener('timeupdate',()=>cargado===k&&sinc(au.currentTime));
+for(const x of['play','pause'])au.addEventListener(x,boton);
+au.addEventListener('ended',()=>{
+  $('tel').classList.remove('suena');boton();[...$('voz').children].forEach(e=>e.classList.remove('on'));$('sub').hidden=true;
+  if(!conVoz||k===N)return;
+  const b=PASOS[k].clic&&$(PASOS[k].clic);if(b)b.classList.add('pulsa');
+  reloj=setTimeout(()=>ir(k+1),1100);
+});
+$('oir').addEventListener('click',()=>{conVoz=true;ir(0);$('play').focus({preventScroll:true})});
+$('leer').addEventListener('click',()=>{conVoz=false;ir(1);$('tit').focus({preventScroll:true})});
+$('play').addEventListener('click',()=>{
+  if(!au.paused&&!au.ended){conVoz=false;clearTimeout(reloj);au.pause()}
+  else{conVoz=true;suena(cargado===k&&!au.ended?null:0)}
+});
+$('ant').addEventListener('click',()=>ir(k-1));
+$('sig').addEventListener('click',sigue);
+$('vel').addEventListener('click',()=>{vel=vel===1?1.25:vel===1.25?.8:1;au.playbackRate=au.defaultPlaybackRate=vel;$('vel').textContent=String(vel).replace('.',',')+'x';$('vel').setAttribute('aria-label','Velocidad de la voz: '+(vel===1?'normal':vel>1?'más rápida':'más lenta'))});
+$('pasos').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ir(+b.dataset.i)});
+$('voz').addEventListener('click',e=>{const s=e.target.closest('span');if(s&&(conVoz||cargado===k)){conVoz=true;suena(+s.dataset.t)}});
+$('pant').addEventListener('click',e=>{
+  if(!e.target.closest('button'))return;
+  const b=e.target.closest('button'),m=(PASOS[k].muestra||{})[b.dataset.m||b.id];
+  if(m){if(conVoz&&cargado===k&&!au.ended)suena(m[0]);else{pinta(m[1]);enfoca(m[2])}}
+  else ir(k===0?2:k+1);
+});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,#pant')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='ArrowRight'&&k<N)ir(k+1);if(e.key==='ArrowLeft'&&k>0)ir(k-1)});
+function deHash(){const m=location.hash.match(/^#paso-(\d+)$/);if(m&&+m[1]>0&&+m[1]<N)ir(+m[1],false);else if(location.hash==='#final')ir(N,false);else if(!pant)ir(0,false)}
+addEventListener('hashchange',deHash);deHash();
+}
+</script>
+</body>
+</html>

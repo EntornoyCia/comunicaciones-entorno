@@ -161,7 +161,7 @@ const ARCH = (et) => ['archivo', et, 'file', 'Foto o PDF, máximo 5 MB', 0];
 const EMP = ['empresa', 'Nombre de la empresa', 'text', 'Razón social', 1];
 const NIT = ['nit', 'NIT', 'nit', '900.000.000', 1];
 const CARGO = ['contacto', 'Tu cargo', 'text', 'Ej.: analista de gestión humana', 1];
-// Alcance de cada paquete, según entornoycia.co. Sin lista = el alcance lo confirma el equipo.
+// Alcance de cada paquete, según entornoycia.co y las observaciones del cliente (28 dic 2026). Sin lista = el alcance lo confirma el equipo.
 const ALCANCE = {
   'Básico administrativo': ['Examen médico ocupacional con énfasis osteomuscular (ingreso, periódico y egreso)', 'Optometría', 'Audiometría'],
   'Sector educación': ['Examen médico ocupacional con énfasis osteomuscular (ingreso, periódico y egreso)', 'Optometría', 'Audiometría', 'Prueba de voz'],
@@ -172,8 +172,8 @@ const ALCANCE = {
   'Riesgo eléctrico': ['Examen médico ocupacional con énfasis osteomuscular (ingreso, periódico y egreso)', 'Optometría', 'Audiometría', 'Espirometría', 'Glicemia', 'Perfil lipídico (colesterol total, LDL, HDL y triglicéridos)', 'Hemograma IV', 'Electrocardiograma (mayores de 40 años o según profesiograma)', 'Radiografía de tórax', 'Radiografía de columna lumbar', 'Panel V de drogas', 'Prueba psicosensométrica para electricistas', 'Valoración por psicología', 'Vacuna contra el tétanos'],
   'Anexos por riesgo químico': ['BUN', 'Creatinina', 'Transaminasas (TGO y TGP)', 'Fosfatasa alcalina', 'Proteína C reactiva', 'Plomo en sangre o pelo', 'Mercurio', 'Cromo', 'Cadmio', 'Arsénico', 'Colinesterasa eritrocitaria o sérica', 'Radiografía de tórax con lectura OIT/ILO (neumoconiosis)', 'Ácido hipúrico (exposición a solventes derivados del benceno, tolueno y xileno)', 'Metil hipúrico (exposición a solventes derivados del benceno, tolueno y xileno)', 'Complejo BTX en orina (exposición a solventes derivados del benceno, tolueno y xileno)', 'Anexo dermatológico', 'Anexo cardiovascular'],
   'Manipuladores de alimentos': ['Examen médico ocupacional con énfasis osteomuscular (ingreso, periódico y egreso)', 'Coprológico', 'Frotis de garganta', 'KOH de uñas de manos', 'Plan legal de capacitación continuo, de acuerdo con la Resolución 2674 de 2013 (10 horas)', 'Curso de manipulador de alimentos, virtual o presencial'],
-  'Servicios generales y doméstico': [],
-  'Salud y bienestar integral (Huoli)': [],
+  'Servicios generales y doméstico': ['Examen médico ocupacional con énfasis osteomuscular (ingreso, periódico y egreso)', 'Optometría', 'Coprológico', 'Frotis de garganta', 'KOH de uñas de manos'],
+  'Salud y bienestar integral (Huoli)': ['Consulta de Medicina de Estilo de Vida', 'Pruebas paraclínicas con énfasis cardiovascular, metabólico y endocrino funcional', 'Valoración nutricional', 'Valoración osteomuscular funcional', 'Valoración por deportología', 'Brain Mapping'],
 };
 const PAQUETES = Object.keys(ALCANCE);
 // Nombres anteriores que todavía pueden llegar en enlaces (?paquete=)
@@ -235,7 +235,7 @@ function alcance(o) {
   const l = ALCANCE[o];
   if (!l) return '<p class="ayuda">Lo armamos a partir del profesiograma o de lo que nos cuentes en las notas.</p>';
   if (!l.length) return '<p class="ayuda">Nuestro equipo te confirma qué incluye según tu necesidad.</p>';
-  return `<details><summary>Ver qué incluye<span class="oculto"> ${esc(o)}</span></summary>${o === 'Anexos por riesgo químico' ? '<p class="ayuda">Exámenes que se agregan según la sustancia a la que se expone cada cargo:</p>' : ''}<ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>`;
+  return `<details><summary>Ver qué incluye<span class="oculto"> ${esc(o)}</span></summary>${o === 'Anexos por riesgo químico' ? '<p class="ayuda">Exámenes que se agregan según la sustancia a la que se expone cada cargo:</p>' : ''}<ul>${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${o.includes('Huoli') ? '<p class="ayuda" style="margin-top:8px">El alcance se define con el equipo de Entorno.</p>' : ''}</details>`;
 }
 function campo([id, et, ty, op, rq, ay]) {
   const lab = `<label for="c-${id}" class="${rq ? 'req' : ''}">${esc(et)}</label>`;

@@ -31,7 +31,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .band{break-inside:avoid;page-break-inside:avoid}#ruta{break-before:page;break-inside:auto}#evaluar,#arma,#contacto{break-before:page}
 .paso,.pc,.p3,.seg div,.tri a,.rc,.pair,.fase,.tl,.why>*,.pw>*,h2,.kicker,.lead{break-inside:avoid}h2,.kicker,.fase-h,.fh{break-after:avoid}p,li{orphans:3;widows:3}
 .rg{grid-template-columns:repeat(4,1fr)!important}.pairs{grid-template-columns:1fr 1fr!important}.pw,.why,.hero .wrap{grid-template-columns:1.1fr .9fr!important}.pasos{grid-template-columns:repeat(3,1fr)!important}.tri{grid-template-columns:repeat(3,1fr)!important}
-.tl{grid-template-columns:repeat(5,1fr)!important;gap:0!important;padding:34px 22px!important}.tl:before{left:10%!important;right:10%!important;top:84px!important;bottom:auto!important;width:auto!important;height:4px!important;background:linear-gradient(90deg,#129365,#0D627B)!important}.tl li{display:block!important;text-align:center!important;padding:0 8px!important}.tc{width:100px!important;height:100px!important;border-width:4px!important}.tc img{width:64px!important;height:64px!important}.tn{margin-top:16px!important}#fases .fase:nth-child(4){break-before:page;padding-top:70px}}
+.tl{grid-template-columns:repeat(5,1fr)!important;gap:0!important;padding:34px 22px!important}.tl:before{left:10%!important;right:10%!important;top:84px!important;bottom:auto!important;width:auto!important;height:4px!important;background:linear-gradient(90deg,#129365,#0D627B)!important}.tl li{display:block!important;text-align:center!important;padding:0 8px!important}.tc{width:100px!important;height:100px!important;border-width:4px!important}.tc img{width:64px!important;height:64px!important}.tn{margin-top:16px!important}#fases .fase:nth-child(3){break-before:page;padding-top:70px}}
 </style>
 </head>
 <body>
@@ -109,7 +109,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 .fh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .fh b{background:#0D627B;color:#fff;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:900;letter-spacing:.02em}
 .fh h3{margin:0;font-size:22px}.fh span{color:var(--mut);font-size:16px}
-.pasos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}@media(min-width:1100px){.pasos{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.pasos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}@media(min-width:1100px){.pasos{grid-template-columns:repeat(5,minmax(0,1fr))}.pasos:has(>:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .paso{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 18px 18px;display:flex;flex-direction:column}
 .paso img{width:58px;height:58px;margin-bottom:8px}
 .paso h4{margin:0 0 6px;font-size:17px;line-height:1.2;color:var(--az);}.paso p{margin:0;color:var(--mut);font-size:15px}
@@ -274,9 +274,10 @@ const FASES=[
   [5,'visual','Inspección de puestos de trabajo y correlación con la matriz de peligros biomecánicos','Visitamos los puestos y cruzamos lo observado con la matriz de peligros de tu empresa.']]],
  ['Fase 3','Intervenir','Corregir, educar y prevenir',[
   [6,'proteccion','Atención, control y mitigación del riesgo en el puesto de trabajo','Recomendaciones concretas para ajustar el puesto, los elementos y la organización de la tarea.'],
+  [6,'visual','Recomendaciones de diseño ergonómico de puestos de trabajo y procesos','Propuestas para rediseñar puestos, herramientas y flujos de trabajo desde la ergonomía, para que el riesgo se controle desde el origen.'],
   [7,'educacion','Educación en higiene postural para toda la población','Talleres prácticos de postura, manejo de cargas y uso de herramientas para todo el equipo.'],
   [8,'social','Educación individual en control de factores de riesgo biomecánico','Orientación uno a uno para los casos de morbilidad sentida, según su tarea y sus síntomas.'],
-  [9,'bienestar','Apoyo terapéutico preventivo para casos sintomáticos (terapia profiláctica)','Sesiones de fisioterapia preventiva antes de que el síntoma se convierta en lesión.'],
+  [9,'bienestar','Apoyo terapéutico preventivo para casos sintomáticos (terapia profiláctica)','Sesiones de fisioterapia preventiva y un plan de ejercicios en casa, antes de que el síntoma se convierta en lesión.'],
   [10,'actividad','Pausas activas priorizadas por segmento corporal','Rutinas enfocadas en los segmentos con más síntomas según el diagnóstico de morbilidad sentida.']]],
  ['Fase 4','Vigilar','Seguimiento epidemiológico y médico',[
   [11,'cardio','Implementación del programa de vigilancia epidemiológica','Estructuramos el PVE osteomuscular con indicadores, seguimiento y reportes para tu SG-SST.'],

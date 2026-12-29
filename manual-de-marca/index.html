@@ -73,8 +73,10 @@ td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
 .lock input{flex:1 1 220px;font:16px Lato,sans-serif;padding:12px 14px;border-radius:12px;border:0;min-height:46px;color:#0b1f27;background:#fff}
 .btn{font:900 16px Lato,sans-serif;padding:12px 20px;border-radius:12px;border:0;min-height:46px;cursor:pointer;background:#fff;color:#0D627B}
 .btn:focus-visible,.lock input:focus-visible,.chip button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.files{display:none;gap:14px;flex-wrap:wrap;margin-top:18px}
-.files.on{display:flex}
+.files{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.files:not(.on) .btn{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.btn-ic{display:inline-block;font-weight:900;padding:12px 20px;border-radius:12px;background:#0D627B;color:#fff;text-decoration:none}
+.btn-ic:focus-visible{outline:3px solid #129365;outline-offset:2px}
 .msg{min-height:24px;margin-top:10px;font-weight:700}
 .deep{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
 .dc{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -252,8 +254,9 @@ footer{font-size:14px;color:var(--mut)}
   <h3 style="margin-top:0">3.2 Elementos gráficos</h3>
   <p>Los recursos gráficos se derivan del planeta. Uno por pieza es suficiente: arco de entorno como marco, marca de agua al 10–15 % y trazo de camino para unir etapas.</p>
   <div class="plate"><img src="img/elementos.webp" alt="Arco de entorno, marca de agua y trazo de camino" loading="lazy"></div>
-  <h3>Iconografía</h3><p>30 iconos oficiales en cuatro grupos: los 6 pilares de la medicina de estilo de vida, 5 de servicios, 8 de la evaluación de capacidades por profesionales y 11 de hábitos de vida saludable. Línea continua y redondeada en azul turquesa y verde esmeralda, sobre círculo verde agua claro (#E6F1EE). Siempre con su círculo, al mismo tamaño entre sí y con un mínimo de 48 px; no se recolorean ni se mezclan con otros estilos. <a href="#descargas">El paquete completo se descarga con el código de acceso</a>.</p>
+  <h3>Iconografía</h3><p>30 iconos oficiales en cuatro grupos: los 6 pilares de la medicina de estilo de vida, 5 de servicios, 8 de la evaluación de capacidades por profesionales y 11 de hábitos de vida saludable. Línea continua y redondeada en azul turquesa y verde esmeralda, sobre círculo verde agua claro (#E6F1EE). Siempre con su círculo, al mismo tamaño entre sí y con un mínimo de 48 px; no se recolorean ni se mezclan con otros estilos. </p>
   <div class="plate"><img src="img/iconos.webp" alt="Los 30 iconos oficiales por grupo" loading="lazy"></div>
+  <p><a class="btn-ic" href="#descargas">Descargar el paquete de 30 iconos</a></p>
 </div></section>
 
 <section class="band" id="fotografia"><div class="wrap">
@@ -361,8 +364,8 @@ footer{font-size:14px;color:var(--mut)}
 </div></section>
 
 <section class="band dl" id="descargas"><div class="wrap">
-  <h2>Descargas del logo</h2>
-  <p>Los logos de Entorno y Compañía y de Huoli (PNG con fondo transparente) son de uso restringido. Ingrese el código de acceso que le entregó Entorno y Compañía.</p>
+  <h2>Descargas: logos e iconos</h2>
+  <p>Aquí se descargan los logos de Entorno y Compañía y de Huoli (PNG con fondo transparente) y el paquete de 30 iconos (ZIP). Son de uso restringido: ingrese el código de acceso que le entregó Entorno y Compañía y elija el archivo.</p>
   <div class="lock">
     <form id="f" autocomplete="off">
       <label for="code" style="flex-basis:100%;font-weight:700">Código de acceso</label>
@@ -411,11 +414,12 @@ document.getElementById('f').addEventListener('submit',async e=>{
     for(const k of ['vertical','horizontal','huoli','huoli-respaldo'])files[k]=await decrypt(k,code);
     unlocked=code;
     msg.textContent='Código correcto. Elija el archivo.';box.classList.add('on');
-  }catch(_){msg.textContent='El código no es válido. Revíselo e intente de nuevo.';box.classList.remove('on');}
+  }catch(_){msg.textContent='El código no es válido. Revíselo e intente de nuevo.';unlocked=null;for(const k in files)delete files[k];box.classList.remove('on');}
 });
 box.addEventListener('click',async e=>{
   const b=e.target.closest('button[data-k]');if(!b)return;
-  if(!files[b.dataset.k]){if(!unlocked)return;msg.textContent='Preparando el paquete…';try{files[b.dataset.k]=await decrypt(b.dataset.k,unlocked);}catch(_){msg.textContent='No se pudo preparar el archivo. Intente de nuevo.';return;}}
+  if(!unlocked){msg.textContent='Ingrese primero el código de acceso.';document.getElementById('code').focus();return;}
+  if(!files[b.dataset.k]){msg.textContent='Preparando el paquete…';try{files[b.dataset.k]=await decrypt(b.dataset.k,unlocked);}catch(_){msg.textContent='No se pudo preparar el archivo. Intente de nuevo.';return;}}
   if(!dl){const u=URL.createObjectURL(files[b.dataset.k]);const a=document.createElement('a');a.href=u;a.download=names[b.dataset.k];document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent='Descarga iniciada.';return;}
   try{await dl.save({filename:names[b.dataset.k],data:files[b.dataset.k]});msg.textContent='Archivo enviado a su equipo.';}
   catch(err){const c=err&&err.code;msg.textContent=c==='declined'?'Descarga cancelada.':c==='rate_limited'?'Espere un momento e intente de nuevo.':c==='host_unavailable'?'Abra el manual en un navegador o computador para descargar.':'La descarga no está disponible en esta vista.';}
